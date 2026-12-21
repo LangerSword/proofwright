@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "prCounter": 101,
+  "updatedAt": "2026-12-21T11:42:59.311Z",
+  "units": {
+    "np-src-pricing-shipping-L6-L11": {
+      "phase": "merged",
+      "author": {
+        "passes": 1,
+        "testFile": "test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts",
+        "sessionId": "subagent_session_1ff3c6e2-c207-4446-8ce7-3eeaf0e2a3f8",
+        "instruction": "Read `src/pricing/shipping.ts` lines 6–11 (blob `e19a7a4086bb5863`). Write `test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts` (imports via `../../src/pricing/shipping`), asserting only public behavior. Pin every numeric/string threshold at exactly T and T−1; assert exact return value per branch; exercise each side of every `||`/`&&` independently; cover every early return. No `typeof`-only assertions. Tests only — never edit `src/`. Report every literal found and the boundary cases chosen.",
+        "cli": {
+          "ok": true,
+          "outcome": "completed",
+          "exitCode": 0,
+          "exitClassification": "success",
+          "sessionId": "sess_8c22166a64557433",
+          "durationMs": 33609,
+          "testFile": "test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts",
+          "testFileExists": true,
+          "finalText": "UNIT_ID: np-src-pricing-shipping-L6-L11\nTESTS_FILE: test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts\nTEST_CASES_ADDED: 9\nTEST_EXIT_CODE: 0\nSRC_TOUCHED: no\nBLOCKED: no\nNOTES: Literals in `src/pricing/shipping.ts` lines 6–11: `0` (error boundary `orderCents < 0`), `RangeError` message `'orderCents must be >= 0'`, base `599`, threshold `5000` (base `0`), threshold `2000` (base `299`), express increment `999`, default `express = false`. Boundaries pinned at T and T−1: `-1`/`-100` vs `0`; `1999` vs `2000`; `4999` vs `5000`; also `5001`/`10000`. Each branch asserted with exact return values for both `express=false` (and omitted default) and `express=true`: 599 vs 299 vs 0, plus 999 added → 1598 / 1298 / 999. No unreachable branches. `npx tsc --noEmit` passes; `git status --porcelain` shows only the new `test/nightproof/` directory plus pre-existing untracked `.nightproof/`.",
+          "usage": {
+            "turn": {
+              "input_tokens": 71535,
+              "output_tokens": 2228,
+              "reasoning_output_tokens": 421,
+              "cached_input_tokens": 40448,
+              "cache_write_input_tokens": null,
+              "estimated_usd_micros": 5465,
+              "usd_origin": "local_estimate",
+              "priced_provider_calls": 5,
+              "provider_request_attempts": 6,
+              "failed_provider_requests": 1
+            },
+            "session": {
+              "input_tokens": 74860,
+              "output_tokens": 2279,
+              "reasoning_output_tokens": 469,
+              "cached_input_tokens": 42240,
+              "cache_write_input_tokens": null,
+              "estimated_usd_micros": 5696,
+              "usd_origin": "local_estimate",
+              "priced_provider_calls": 6,
+              "provider_request_attempts": 7,
+              "failed_provider_requests": 1
+            },
+            "estimatedUsd": 0.005696
+          },
+          "error": null
+        }
+      },
+      "history": [
+        {
+          "phase": "queued",
+          "at": "2026-12-21T11:42:14.658Z"
+        },
+        {
+          "phase": "authoring",
+          "at": "2026-12-21T11:42:14.658Z"
+        },
+        {
+          "phase": "mutating",
+          "at": "2026-12-21T11:42:51.809Z"
+        },
+        {
+          "phase": "gating",
+          "at": "2026-12-21T11:42:57.546Z"
+        },
+        {
+          "phase": "merged",
+          "at": "2026-12-21T11:42:57.551Z",
+          "note": "PR #101 merged (local artifact)"
+        }
+      ],
+      "updatedAt": "2026-12-21T11:42:59.311Z",
+      "probe": {
+        "pass": 1,
+        "sites": [
+          {
+            "id": "mut-5e82265397",
+            "siteId": "mut-5e82265397",
+            "operator": "ROR",
+            "file": "src/pricing/shipping.ts",
+            "line": 6,
+            "col": 17,
+            "from": "<",
+            "to": "<=",
+            "start": 198,
+            "end": 199,
+            "inRange": true
+          },
+          {
+            "id": "mut-1de4b449c6",
+            "siteId": "mut-1de4b449c6",
+            "operator": "ROR",
+            "file": "src/pricing/shipping.ts",
+            "line": 8,
+            "col": 17,
+            "from": ">=",
+            "to": ">",
+            "start": 287,
+            "end": 289,
+            "inRange": true
+          },
+          {
+            "id": "mut-94031a7ed1",
+            "siteId": "mut-94031a7ed1",
+            "operator": "ROR",
+            "file": "src/pricing/shipping.ts",
+            "line": 9,
+            "col": 22,
+            "from": ">=",
+            "to": ">",
+            "start": 328,
+            "end": 330,
+            "inRange": true
+          }
+        ],
+        "results": [
+          {
+            "id": "mut-5e82265397",
+            "pass": 1,
+            "line": 6,
+            "from": "<",
+            "to": "<=",
+            "killed": true,
+            "exitCode": 1,
+            "digest": "48930b4101a460dd",
+            "testFile": "test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts",
+            "status": "killed",
+            "invalid": false,
+            "operator": "ROR"
+          },
+          {
+            "id": "mut-1de4b449c6",
+            "pass": 1,
+            "line": 8,
+            "from": ">=",
+            "to": ">",
+            "killed": true,
+            "exitCode": 1,
+            "digest": "56dd0d3defbcd7d0",
+            "testFile": "test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts",
+            "status": "killed",
+            "invalid": false,
+            "operator": "ROR"
+          },
+          {
+            "id": "mut-94031a7ed1",
+            "pass": 1,
+            "line": 9,
+            "from": ">=",
+            "to": ">",
+            "killed": true,
+            "exitCode": 1,
+            "digest": "dad176d303d19a19",
+            "testFile": "test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts",
+            "status": "killed",
+            "invalid": false,
+            "operator": "ROR"
+          }
+        ],
+        "startedAt": "2026-12-21T11:42:51.810Z",
+        "baseline": {
+          "exitCode": 0,
+          "durationMs": 625,
+          "output": "unmutated test run passed",
+          "passed": true,
+          "status": "survived"
+        },
+        "verdict": "proven",
+        "killRate": 1,
+        "finishedAt": "2026-12-21T11:42:54.953Z"
+      },
+      "gate": {
+        "status": "OK",
+        "issues": [],
+        "checkedAt": "2026-12-21T11:42:57.547Z",
+        "projectKey": "night-proof-target",
+        "mode": "local"
+      },
+      "pr": {
+        "number": 101,
+        "branch": "nightproof/np-src-pricing-shipping-L6-L11",
+        "merged": true,
+        "mergedAt": "2026-12-21T11:42:57.551Z"
+      }
+    }
+  }
+}

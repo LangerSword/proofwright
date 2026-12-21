@@ -1,0 +1,31 @@
+== Scenario A: SIGKILL mid-probe (mutant 2/3) ==
+  PASS np-src-pricing-shipping-L6-L11 run exits 0 — exit 0
+  PASS U1 merged
+  PASS U1 ran 3 mutant runs
+[nf] run np-src-pricing-shipping-L6-L11: merged — completed, skipped (checkpoint not read, no step re-run)
+[nf] crash.injected: SIGKILL before mutant 2/3 (mut-b91540f781); 1 mutant(s) already recorded
+  PASS crash child died by SIGKILL — status=null signal=SIGKILL
+  PASS U2 recorded 1 mutant before the crash
+[nf] resume np-src-pricing-shipping-L6-L11: merged — completed, skipped (checkpoint not read, no step re-run)
+[nf] resume np-src-pricing-discount-L19-L22: checkpoint found — resuming from it
+[nf] resume np-src-pricing-discount-L19-L22: carried over [input, scout, author, author_tests, plan_mutants, adversary]; ran after resume [probe, gatekeeper, gate_check, merge_pr, reporter, chronicle, final]
+[nf] resume np-src-pricing-discount-L19-L22: workflow succeeded → np-src-pricing-discount-L19-L22: phase=merged authorPasses=1 verdict=proven killRate=1 mutants=3/3 gate=OK pr=#102 merged
+[nf] probe np-src-pricing-discount-L19-L22 pass 1: resuming — skipping 1/3 mutant(s) already recorded
+  PASS resume exits 0 — exit 0
+  PASS U1 skipped as merged, not resumed
+  PASS U2 resumed from a checkpoint
+  PASS U2 skipped the mutant already recorded
+  PASS U2 ran exactly 3 mutants with no id repeated — total 3, unique 3
+  PASS U2 merged after resume
+  PASS state.json: U1 and U2 merged
+  PASS state.json: U2 probe has 3 results
+
+== Scenario B: SIGKILL mid-author (Author step in flight) ==
+[nf] crash.injected: external SIGKILL in 300 ms during author pass 1 (while the fixture author is in flight)
+  PASS author-crash child died by SIGKILL — status=null signal=SIGKILL
+[nf] resume np-src-pricing-shipping-L6-L11: checkpoint found — resuming from it
+  PASS resume after author crash exits 0 — exit 0
+  PASS unit completed after the in-flight author step re-ran
+  PASS crash was injected once and the in-flight author pass re-ran after resume — crash.injected=1 author.fixture=1
+
+CRASH-RESUME OK

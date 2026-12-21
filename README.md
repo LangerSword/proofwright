@@ -1,0 +1,146 @@
+# Night Proof — coverage you can trust by morning
+
+**Night Proof** is a five-agent night-shift fleet that writes tests for uncovered code and only
+keeps the ones **proven to bite**: every candidate test is run against a real bug (a mutant) injected
+into the newly covered lines. A test that still passes while the code is broken is rejected as
+vacuous. Nothing merges without a SonarQube-green PR.
+
+Built for **WeMakeDevs Night Shift** (Sonar × Future AGI): agents run on **Omega**, every code
+change goes through **Tirion** (headless), and the merge gate is **SonarQube**.
+
+```
+Scout ──▶ Author ──▶ Adversary ──▶ Gatekeeper ──▶ Reporter
+  │         │            │              │             │
+queue     Tirion      inject ≤3         proof +      morning
+from      writes      mutants on        SonarQube    report +
+coverage  tests       covered lines     PR gate      JSONL log
+                       (kill/survive)   merge
+```
+
+## The proof rule
+
+A unit (one contiguous range of uncovered lines) passes only when:
+
+1. the new test file is **green on unmutated source** (baseline),
+2. **at least one valid mutant** was injected into the covered lines (relational, logical or
+   boolean-literal flip), and
+3. **every valid mutant was killed** (the new test fails when the code is broken).
+
+Invalid runs (error/timeout) never count as kills. No mutable sites → `unverifiable` (skipped, never
+merged as proven). A test that survives a mutant is bounced back to the Author with the mutant diff,
+up to **3 passes**; after that the unit is `rejected` and reported honestly.
+
+## Quickstart
+
+```bash
+# Node >= 22.18 (runs TypeScript directly)
+cd fleet
+npm install
+
+# 1) keyless dry run on the sample testbed (fixture author + local gate)
+NIGHT_PROOF_AUTHOR_MODE=fixture NIGHT_PROOF_GATE=local \
+  node src/cli.ts shift np-src-pricing-shipping-L6-L11 --mode scripted --epoch demo --root runs-demo
+
+# 2) real run: Omega's live agents + Tirion writes the tests
+node src/cli.ts shift --mode live --epoch night-1          # uses the full coverage queue
+
+# 3) the nightly schedule (Omega durable task, one run per night, deduped)
+node src/cli.ts schedule --mode live
+
+# 4) crash rehearsal (SIGKILL mid-mutant and mid-author, then resume)
+node scripts/crash-test.ts
+
+# inspect state / checkpoints / effects
+node src/cli.ts inspect
+```
+
+The target repo and its coverage file default to `../target-testbed` (the bundled sample testbed: a
+deterministic TypeScript library with Vitest tests and half-covered modules). Point them anywhere:
+
+```bash
+export NIGHT_PROOF_TARGET=/path/to/your/repo
+export NIGHT_PROOF_COVERAGE=/path/to/your/repo/coverage/coverage-final.json
+```
+
+## Configuration
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `NIGHT_PROOF_TARGET` | `../target-testbed` | target repo (a fork, your project, or the testbed) |
+| `NIGHT_PROOF_COVERAGE` | `<target>/coverage/coverage-final.json` | Istanbul/v8 coverage that builds the unit queue |
+| `NIGHT_PROOF_AUTHOR_MODE` | `tirion` | `tirion` (real) or `fixture` (keyless tests/crash rehearsal) |
+| `NIGHT_PROOF_GATE` | auto | `local` (proof gate + simulated Sonar) or `cloud` (real SonarQube + GitHub) |
+| `SONAR_TOKEN`, `SONAR_PROJECT_KEY`, `SONAR_HOST_URL` | — | SonarQube Cloud credentials (cloud mode) |
+| `GITHUB_TOKEN`, `GITHUB_REPO` (`owner/name`) | — | GitHub PAT + target repo (cloud mode) |
+| `NIGHT_PROOF_BASE_BRANCH` | `main` | base branch PRs target |
+| `NIGHT_PROOF_LLM_BASE_URL`, `NIGHT_PROOF_LLM_KEY` | — | OpenAI-compatible model endpoint for Tirion; if unset, read from `NIGHT_PROOF_LLM_KEY_FILE` or `$NIGHT_PROOF_AUTH_JSON` (`providers.nous`) |
+| `NIGHT_PROOF_LLM_MODEL` | `deepseek/deepseek-v4.1-flash-1214` | model id for both Omega agents and Tirion |
+| `NIGHT_PROOF_RUNS` | `./runs` | durable state root (state.json, checkpoints, JSONL log, worktrees) |
+| `NIGHT_PROOF_AUTH_JSON` | `/opt/data/auth.json` | Hermes/Nous auth file used when no explicit LLM env is set |
+| `TIRION_BIN` | `/opt/data/.local/bin/tirion` or `tirion` | Tirion CLI path |
+
+**Local vs cloud gate.** In `local` mode the proof gate is fully real; only the SonarQube PR gate
+and GitHub merge are stand-ins (a `runs/<unitId>/pr.json` artifact, PR numbers from counters). In
+`cloud` mode, each Author pass commits and pushes `nightproof/<unitId>`, opens a PR, the Gatekeeper
+polls `/api/qualitygates/project_status?projectKey=…&pullRequest=…` until it reports `OK` (failures
+fetch PR issues and route them to a fix round), and `merge_pr` uses the GitHub API and re-reads the
+PR to confirm the merge.
+
+## What is in here
+
+| Path | Purpose |
+|---|---|
+| `src/workflow.ts` | the per-unit state machine as an Omega `defineWorkflow` graph (branch + loop edges) |
+| `src/tools.ts` | re-entrant tool steps: `author_tests`, `plan_mutants`, `run_mutants`, `gate_check`, `merge_pr`, `reject_unit`, `chronicle` |
+| `src/roles.ts`, `playbook/NIGHTPROOF.md` | the five roles as Omega agents; frozen role cores + repo playbook |
+| `src/workers/tirion.ts`, `src/workers/tirion-entry.ts` | tested Tirion headless wrapper (`--prompt @file --format result-json`, exit codes, `--resume`) and the shell-worker entry the Author runs under Omega's `SubagentSupervisor` |
+| `src/core/` | coverage → unit queue, ts-morph mutation engine (ROR/LCR/BOL), Vitest runner, proof orchestrator |
+| `src/gates/` | SonarQube Cloud REST client, GitHub REST client (no gh CLI), git helpers |
+| `src/shift.ts`, `src/schedule.ts` | shift window loop (checkpoint skip, kill switch, hold), morning report, Omega durable nightly schedule |
+| `src/model.ts` | live OpenAI-compatible model or deterministic scripted model for keyless runs |
+| `scripts/crash-test.ts` | pull-the-plug rehearsal (SIGKILL mid-probe, SIGKILL mid-author, resume) |
+| `docs/` | design doc, Hermes teardown, role prompt pack, quality checklist, spike notes |
+| `fixtures/` | candidate test files used by fixture author mode (tests + crash rehearsal only) |
+| `../target-testbed` | the deterministic sample target repo (separate git repo) |
+
+## How Hermes shaped the design
+
+The fleet is not built on Hermes — it runs on Omega — but its operating rules were reverse
+engineered from Hermes' source (`docs/hermes-deep-teardown.md`, with file:line citations):
+
+- **frozen core + playbook + volatile state digest** in every role prompt, recomposed only at
+  checkpoints (from Hermes' stable/context/volatile prompt tiers);
+- **verification is a ledger, not a claim**: the Author's report is a self-report; only fresh,
+  attributed evidence counts (baseline exit, mutant attestations) — Hermes' verify-on-stop rule;
+- **bounded loops**: 3 passes per unit, 2 bounce caps, one fix round, then `needs-human` and move on
+  (from Hermes' loop guardrails + iteration budgets);
+- **isolated, resumable workers**: Tirion runs in a per-unit worktree under `SubagentSupervisor`;
+  attempt-scoped test files stop a stale CLI from poisoning a later pass (from Hermes' worktree
+  subagents and `continue` semantics);
+- **checkpointed handoffs**: per-superstep checkpoints + per-mutant state; the morning report is the
+  human handoff summary (from Hermes' compaction handoff);
+- **narrow memory, indexed skills**: repo conventions live in `playbook/NIGHTPROOF.md`, loaded by
+  the roles that need it, patched with lessons after each shift.
+
+## Evidence
+
+- `node scripts/crash-test.ts` → `CRASH-RESUME OK` (SIGKILL before mutant 2/3 resumes at mutant 2 and
+  does not re-run recorded mutants; SIGKILL mid-author re-runs the interrupted pass and completes).
+  Transcript: `evidence/crash-test.txt`.
+- Live single-unit run (real Omega agents + real Tirion + real mutation engine) — `evidence/live-run-1/`:
+  Tirion (33.6 s, 9 tests) → baseline green → 3/3 ROR mutants killed → gate OK → merged.
+- `evidence/morning-report-sample.md` — the report written by the integrated fleet (fixture-mode run
+  of 2 proven units + 1 vacuous unit rejected after three passes).
+- `/opt/data/night-proof/DESIGN.md` — the full design, scoring map, demo storyboard, and risks.
+
+## Limits / what still needs credentials
+
+- Live verification of the cloud gate (SonarQube PR status polling, GitHub PR create/merge) has not
+  been run here — there are no GitHub/SonarQube credentials in this environment; the client code is
+  unit-tested against mocked fetch.
+- The 6-hour shift assumes a queue deep enough to keep the crew working (the testbed expansion
+  targets ≥350 units); `shift --hold` keeps the window open with heartbeat log lines after the queue
+  drains.
+- `fixture` author mode exists only for keyless rehearsal; the submission run uses `tirion` mode.
+
+MIT licensed.
