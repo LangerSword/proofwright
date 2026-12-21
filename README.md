@@ -50,6 +50,7 @@ node src/cli.ts shift --mode live --epoch night-1          # uses the full cover
 
 # 3) the nightly schedule (Omega durable task, one run per night, deduped)
 node src/cli.ts schedule --mode live
+#    quick rehearsal: add --window-ms 1500 (the scheduled shift holds the window open until it closes)
 
 # 4) crash rehearsal (SIGKILL mid-mutant and mid-author, then resume)
 node scripts/crash-test.ts
