@@ -83,14 +83,19 @@ Full threat model: `docs/SECURITY.md`. Status of each control after this pass:
   Tirion runs with `allow-and-record` (ordinary workspace approvals allowed once, recorded; network
   denied unless explicitly allowed); vitest executes repo code with fleet privileges; cloud gate
   untested live; `NIGHT_PROOF_AUTH_JSON` fallback reads the Hermes portal key.
-- **REA on Hermes:** static analysis of the shipped web client `/opt/hermes/hermes_cli/web_dist`
-  completed — 39 JS files, 481,810 AST nodes, 1,009 findings, graph of 161 nodes / 854 edges with a
-  `/api/ws` WebSocket route, candidate RPC calls (`session.create`, `resume`, `file`, `config.set`,
-  `model.options`) and `localStorage` as the only persistence; no `eval`, `innerHTML`,
-  `document.cookie` or `postMessage` observed. Limitations: semantic coverage is partial (coverage
-  status `complete-within-view`, semantic graph truncated, 46 app unknowns / 43,268 semantic
-  unknowns) — facts are static observations, not runtime proof. Desktop web bundle
-  (`/opt/hermes/apps/desktop/dist-webapp`, 34 MB) analysis is running; see `docs/rea-hermes-client.md`.
+- **REA on Hermes:** static analysis of both shipped clients is complete.
+  - Web dashboard `/opt/hermes/hermes_cli/web_dist`: 39 JS files, 481,810 AST nodes, 1,009 findings;
+    161-node graph with a `/api/ws` WebSocket route, candidate RPC calls (`session.create`, `resume`,
+    `file`, `config.set`, `model.options`) and `localStorage` as the only persistence; no `eval`,
+    `innerHTML`, `document.cookie` or `postMessage` observed. Coverage `complete-within-view`,
+    semantic graph truncated, 46 app unknowns / 43,268 semantic unknowns.
+  - Desktop web bundle `/opt/hermes/apps/desktop/dist-webapp`: 454 JS files, 2,611,057 AST nodes,
+    5,662 findings; 1,526-node graph with `indexedDB` as the only observed persistence, 7 name-based
+    endpoint candidates (no route literals), and **no Electron IPC/main/preload surface** — this
+    artifact is the renderer bundle only; syntax complete 454/454, semantics complete 400 / limited 45
+    / not examined 9.
+  - Facts are static observations, not runtime proof; evidence ids and limitations are recorded in
+    `docs/rea-hermes-client.md`.
 - **Independent audit:** dispatched to a separate reviewer agent; findings to be appended
   (`audit-independent.md`).
 

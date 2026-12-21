@@ -51,9 +51,34 @@ not confirmed wire paths.
 
 ## Target 2 — Hermes desktop web bundle (`/opt/hermes/apps/desktop/dist-webapp`)
 
-Same command against the 34 MB desktop bundle (460-file inventory; includes Electron renderer assets,
-emojibase, frames, sprite). Status: **running** at the time of writing; results will be appended here
-and to `evidence/rea/desktop-webapp-summary.json` when the analyzer finishes.
+Same command against the 34 MB desktop web bundle (renderer assets; the Electron main/preload code is
+not in this artifact):
+
+| Fact | Value |
+|---|---|
+| Artifact sha256 | `e79f2e1df515a77e41afd8161716d5230bedd3ffbf805b26a9b448ddb1035961` |
+| Summary evidence id | `ev_28468a37be36e63d733e25ddfb898f3953f2215240144093d57157c9d2d40b9c` |
+| Parent analysis evidence id | `ev_1e12dea9b008b0f37aef4242cd02028e9a89439de15945a645b3b465c84ae1f2` |
+| Files / JS parsed | 460 relevant, 454 parsed (0 parse failures, 0 invalid UTF-8) |
+| Size | 19,849,474 text bytes; **2,611,057 AST nodes**; 5,662 findings |
+| Application graph | 1,526 nodes (454 assets, 217 modules, 7 endpoint candidates, 1 storage, 7 artifacts, 1 renderer, 839 unknown), 2,418 edges (1,347 contains, 891 imports, 170 exposes, 7 calls) |
+| Semantic graph | 56,545 nodes |
+| Electron extraction | all Electron counters 0 for this artifact (browser windows / preload / context bridge / IPC / utility processes) — this is the renderer web bundle, **not** the Electron main process |
+| Persistence | one `indexedDB` storage node (`self.indexedDB.open`) |
+| Endpoint candidates | 7 `network` candidates whose values are canvas/style property strings (`stroke`, `edge`, `class`, `font-size`, …) — name-based candidates, not URLs; no routes in the route inventory |
+| Source coverage | syntax complete 454/454; semantics complete 400, limited 45, not examined 9; 140 sources with unknowns; parent application coverage `partial` |
+
+**Observation:** the desktop client bundle is a large renderer app (UI kit, emoji assets, canvas/frame
+code) with browser-local persistence (`indexedDB`) and no server route literals of its own; Electron
+boundary facts are not observable from this artifact (they live in the desktop's Electron main/preload
+code, which REA reports as not present here).
+
+**Limitations:** 857 limitation entries and a `partial` application graph in the parent Evidence;
+candidate endpoints are inferred from call/property names, not confirmed network destinations.
+
+**Raw artefacts (not committed):** `rea/desktop-webapp-evidence.json` (127 MB),
+`rea/desktop-webapp-summary.json` (26 KB, copied to `evidence/rea/`), progress log
+`rea/desktop-webapp-err.txt`.
 
 ## What we changed in Night Proof because of the REA look
 

@@ -233,11 +233,13 @@ shipped Hermes clients (`docs/rea-hermes-client.md`).
 
 The fleet's operating rules come from Hermes, analysed two ways: source-level teardown of
 `/opt/hermes/agent/*` (`docs/hermes-deep-teardown.md`) and **REA** static analysis of the shipped
-Hermes web client bundle `/opt/hermes/hermes_cli/web_dist` (`docs/rea-hermes-client.md`). The REA pass
-parsed 39 JS files (481,810 AST nodes, 1,009 findings) and reconstructed the client graph: a WebSocket
-route `/api/ws`, candidate RPC calls (`session.create`, `resume`, `file` get, `config.set`,
-`model.options`), and `localStorage` as the only persistence — no `eval`, `innerHTML` or `document.cookie`
-sinks observed. Those confirm the client is a thin, typed RPC shell over the gateway, which matches the
+Hermes clients — the web dashboard `/opt/hermes/hermes_cli/web_dist` and the desktop web bundle
+`/opt/hermes/apps/desktop/dist-webapp` (`docs/rea-hermes-client.md`). Across both REA targets:
+39 + 454 JS files, 481,810 + 2,611,057 AST nodes, 1,009 + 5,662 findings. The dashboard graph shows a
+WebSocket route `/api/ws`, candidate RPC calls (`session.create`, `resume`, `file` get, `config.set`,
+`model.options`) and `localStorage` persistence; the desktop bundle is a large renderer app whose only
+observed persistence is `indexedDB` (Electron main/preload is outside this artifact). No `eval`,
+`innerHTML` or `document.cookie` sinks were observed in the dashboard bundle. Together they support the
 server-side design rule we ported: *treat every agent output as a proposal and verify at a boundary*.
 
 Ported rules: tiered prompts (frozen core + playbook + state digest); verification ledger with
