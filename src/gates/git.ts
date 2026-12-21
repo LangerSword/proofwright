@@ -4,8 +4,10 @@
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
+import { assertSafeUnitId } from "../safety.ts";
 
 export function branchName(unitId: string): string {
+  assertSafeUnitId(unitId);
   return `nightproof/${unitId}`;
 }
 
@@ -73,13 +75,21 @@ export function commitPaths(worktree: string, paths: string[], message: string):
 }
 
 /**
- * Push HEAD to a branch on GitHub using an x-access-token URL. No-op (ok) when no repo/token is
- * configured (local mode).
+ * Push HEAD to a unit branch. No-op (ok) when no URL can be resolved (local mode).
+ *
+ * The push is lease-protected: we read the branch's current remote sha first and pass it as
+ * `--force-with-lease`, so a re-run after a bounce or crash can update our own branch without
+ * clobbering a commit someone else pushed in the meantime. A fresh branch is pushed without force.
  */
-export function pushBranch(worktree: string, branch: string, repoSlug?: string, token?: string): GitResult {
-  if (repoSlug === undefined || token === undefined) {
+export function pushBranch(worktree: string, branch: string, repoSlug?: string, token?: string, remoteUrl?: string): GitResult {
+  const url = remoteUrl ?? (repoSlug !== undefined && token !== undefined ? `https://x-access-token:${token}@github.com/${repoSlug}.git` : undefined);
+  if (url === undefined) {
     return { ok: true, status: 0, stdout: "", stderr: "" };
   }
-  const url = `https://x-access-token:${token}@github.com/${repoSlug}.git`;
-  return git(worktree, ["push", "--force-with-lease", url, `HEAD:refs/heads/${branch}`]);
+  const ref = `refs/heads/${branch}`;
+  const refspec = `HEAD:${ref}`;
+  const ls = git(worktree, ["ls-remote", "--heads", url, ref]);
+  const remoteSha = ls.ok ? (ls.stdout.split(/\s+/)[0] ?? "") : "";
+  if (remoteSha === "") return git(worktree, ["push", url, refspec]);
+  return git(worktree, ["push", `--force-with-lease=${ref}:${remoteSha}`, url, refspec]);
 }

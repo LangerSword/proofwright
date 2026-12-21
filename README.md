@@ -102,7 +102,7 @@ PR to confirm the merge.
 | `src/shift.ts`, `src/schedule.ts` | shift window loop (checkpoint skip, kill switch, hold), morning report, Omega durable nightly schedule |
 | `src/model.ts` | live OpenAI-compatible model or deterministic scripted model for keyless runs |
 | `scripts/crash-test.ts` | pull-the-plug rehearsal (SIGKILL mid-probe, SIGKILL mid-author, resume) |
-| `docs/` | design doc, Hermes teardown, role prompt pack, quality checklist, spike notes |
+| `docs/` | `PRD.md`, `SECURITY.md`, `verification-report.md`, design doc, Hermes teardown, REA notes on the shipped Hermes clients, role prompt pack, quality checklist, spike notes |
 | `fixtures/` | candidate test files used by fixture author mode (tests + crash rehearsal only) |
 | `../target-testbed` | the deterministic sample target repo (separate git repo) |
 

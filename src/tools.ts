@@ -27,6 +27,7 @@ import { FLEET_ROOT, loadConfig } from "./config.ts";
 import { loadCoverage, mutate, sortMutantsForProof, runTestFile, type Mutant, type RunResult } from "./core/index.ts";
 import { createGitHubClient, type GitHubClient } from "./gates/github.ts";
 import { createSonarClient, type GateStatusResult, type SonarClient } from "./gates/sonar.ts";
+import { assertSafeUnitId, safeJoin } from "./safety.ts";
 import { branchName, changedPaths, commitPaths, ensureGitWorktree, git, pushBranch } from "./gates/git.ts";
 import {
   appendEffect,
@@ -66,9 +67,10 @@ function buildQueue(): Unit[] {
   }
   const uncovered = loadCoverage(cfg.coveragePath, { repoRoot: cfg.targetDir });
   return uncovered.map((u) => {
+    assertSafeUnitId(u.unitId);
     let srcHash: string | undefined;
     try {
-      const source = readFileSync(join(cfg.targetDir, u.file), "utf8").split("\n");
+      const source = readFileSync(safeJoin(cfg.targetDir, u.file), "utf8").split("\n");
       srcHash = sha256(source.slice(u.startLine - 1, u.endLine).join("\n"));
     } catch {
       // target file missing: leave srcHash undefined and let the Author step surface the error
@@ -128,6 +130,7 @@ export function refreshQueue(): Unit[] {
 /** Attempt-scoped test file: an orphaned CLI from an interrupted pass can only ever rewrite its own
  * pass's file, never the test a later pass recorded. This is what makes the Author step re-entrant. */
 export function testFileFor(unitId: string, pass: number): string {
+  assertSafeUnitId(unitId);
   return `test/nightproof/${unitId}.pass${pass}.test.ts`;
 }
 
@@ -214,7 +217,7 @@ function applySiteToText(original: string, site: MutantSite): string | null {
 }
 
 function planSites(unit: Unit, worktree: string): MutantSite[] {
-  const source = readFileSync(join(worktree, unit.file), "utf8");
+  const source = readFileSync(safeJoin(worktree, unit.file), "utf8");
   const candidates = sortMutantsForProof(
     mutate(source, unit.file, [unit.startLine, unit.endLine], { repoRoot: worktree, projectDir: worktree })
   ).filter((m) => m.inRange !== false && m.line >= unit.startLine && m.line <= unit.endLine);
@@ -501,7 +504,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
         const copy = join(runsRoot(), "mutants", unitId, `pass${pass}`, site.id);
         rmSync(copy, { recursive: true, force: true });
         copyTree(worktree, copy);
-        const targetPath = join(copy, unit.file);
+        const targetPath = safeJoin(copy, unit.file);
         const original = readFileSync(targetPath, "utf8");
         const mutated = applySiteToText(original, site);
         if (mutated === null) {
