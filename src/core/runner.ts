@@ -17,6 +17,22 @@ export interface RunnerOptions {
   extraArgs?: string[];
 }
 
+const TEST_ENV_ALLOWLIST = ['PATH', 'HOME', 'TMPDIR', 'TEMP', 'TMP', 'LANG', 'LC_ALL', 'SHELL', 'USER', 'TZ'];
+
+/**
+ * Environment for a target-repo test process. Target tests (and any code they import) may be
+ * LLM-written, so they get an allowlist of harmless OS variables plus deterministic CI flags —
+ * never the fleet's tokens, keys or NIGHT_PROOF_* configuration.
+ */
+export function testProcessEnv(): NodeJS.ProcessEnv {
+  const env: NodeJS.ProcessEnv = { CI: '1', NO_COLOR: '1', FORCE_COLOR: '0', NODE_NO_WARNINGS: '1' };
+  for (const key of TEST_ENV_ALLOWLIST) {
+    const value = process.env[key];
+    if (value !== undefined) env[key] = value;
+  }
+  return env;
+}
+
 export interface VitestAssertionResult {
   fullName?: string;
   title?: string;
@@ -197,7 +213,7 @@ export function runTestFile(opts: RunnerOptions): Promise<RunResult> {
 
     const child = spawn(bin, args, {
       cwd: targetDir,
-      env: { ...process.env, CI: '1', NO_COLOR: '1', FORCE_COLOR: '0' },
+      env: testProcessEnv(),
       stdio: ['ignore', 'pipe', 'pipe'],
       detached: process.platform !== 'win32',
     });
@@ -223,9 +239,12 @@ export function runTestFile(opts: RunnerOptions): Promise<RunResult> {
       const report = readReport(jsonPath);
       const classified = classifyRun({ exitCode, timedOut, report });
       const stderrTail = stderr.trim().split('\n').slice(-3).join(' | ');
+      const baseMessage = classified.errorMessage ?? (classified.status === 'error' && stderrTail ? stderrTail : undefined);
+      // Keep room for the vitest stderr tail: a bare "exited with code 1" message is not actionable.
       const errorMessage =
-        classified.errorMessage ??
-        (classified.status === 'error' && stderrTail ? stderrTail : undefined);
+        classified.status === 'error' && stderrTail && baseMessage !== undefined && !baseMessage.includes(stderrTail)
+          ? `${baseMessage.slice(0, 220)} — stderr: ${stderrTail.slice(0, 260)}`
+          : baseMessage;
       resolve(
         finish(
           {

@@ -116,11 +116,11 @@ not pretend otherwise — it parks a unit whose mutants still survive after the 
 |---|---|---|
 | FR-1 | Build a unit queue from Istanbul/v8 `coverage-final.json` (LCov fallback), ignoring tests/config | 367 units from the testbed; unit ids validated (`src/safety.ts`) |
 | FR-2 | Run a five-role Omega workflow per unit (Scout → Author → Adversary → Gatekeeper → Reporter) with branch/loop/fallback edges | graph in `src/workflow.ts`; loop edge caps at 3 passes |
-| FR-3 | Author: Tirion headless in a per-unit worktree via `SubagentSupervisor`; attempt-scoped test files; succeeded-session reuse | live run wrote 9 tests in 33.6 s; session skip path tested by crash rehearsal |
+| FR-3 | Author: Tirion headless in a per-unit worktree via `SubagentSupervisor`; attempt-scoped test files; succeeded-session reuse | live run wrote 9 tests in 33.6 s; succeeded-session reuse is covered by the spike's admission tests (not yet re-exercised in a live shift) |
 | FR-4 | Adversary: ts-morph mutator (ROR/LCR/BOL) restricted to unit lines, ≤3 sites; mutant applied to a copy; Vitest run per mutant; invalid runs excluded | demo: 6 injected / 3 killed / 3 survived; live: 3/3 killed |
 | FR-5 | Proof gate: baseline green; ≥1 valid mutant; all valid killed; no mutable sites → `unverifiable` | enforced in `run_mutants` + `gate_check` |
 | FR-6 | Bounce: surviving mutant → new pass with feedback; after 3 passes → `needs-human` ("weak test or equivalent mutant") | live `titleCase` run: 3 passes → parked |
-| FR-7 | Gate: local stand-in or cloud SonarQube PR gate poll + PR issue fetch; failure → `needs-human` | local simulated-fail test passes; cloud path unit-tested against mocked fetch |
+| FR-7 | Gate: local stand-in or cloud SonarQube PR gate poll + PR issue fetch; failure → `needs-human` | local simulated-fail test passes; cloud client mocked tests now live in `tests/gates/` (68 tests) |
 | FR-8 | Merge: idempotent; cloud GitHub squash merge + re-read; local artifact | live local merge #101; merge idempotency covered by code path + gates tests |
 | FR-9 | Durable state: `runs/state.json` atomic, per-superstep checkpoints, per-mutant results, append-only JSONL | crash rehearsal `CRASH-RESUME OK` |
 | FR-10 | Shift runner: window loop, terminal-unit skip, kill switch, optional hold, morning report | 4-unit live shift; schedule tick in fixture mode |

@@ -63,6 +63,8 @@ export interface ProbeState {
   verdict?: "proven" | "vacuous" | "unverifiable" | "broken";
   reason?: string;
   killRate?: number;
+  /** The Adversary agent's mutation plan note for this pass (advisory, recorded). */
+  planNote?: string;
   startedAt?: string;
   finishedAt?: string;
 }
@@ -82,6 +84,8 @@ export interface GateState {
   projectKey: string;
   mode?: "local" | "cloud";
   sonarStatus?: string;
+  /** The Gatekeeper agent's decision note (advisory, recorded). */
+  note?: string;
 }
 
 export interface PullRequestState {

@@ -6,7 +6,7 @@ import { functionModel, lastToolOutputs } from "@future-agi/omega-core/testing";
 
 export type ModelMode = "live" | "scripted";
 
-const AUTH_PATH = "/opt/data/auth.json";
+const AUTH_PATH = process.env.NIGHT_PROOF_AUTH_JSON ?? "/opt/data/auth.json";
 const LIVE_MODEL = "deepseek/deepseek-v4.1-flash-1214";
 
 export interface SpikeModel {

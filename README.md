@@ -2,8 +2,8 @@
 
 **Night Proof** is a five-agent night-shift fleet that writes tests for uncovered code and only
 keeps the ones **proven to bite**: every candidate test is run against a real bug (a mutant) injected
-into the newly covered lines. A test that still passes while the code is broken is rejected as
-vacuous. Nothing merges without a SonarQube-green PR.
+into the newly covered lines. A test that still passes while the code is broken is bounced back or
+parked, never merged. Nothing merges without a SonarQube-green PR.
 
 Built for **WeMakeDevs Night Shift** (Sonar × Future AGI): agents run on **Omega**, every code
 change goes through **Tirion** (headless), and the merge gate is **SonarQube**.
@@ -26,12 +26,12 @@ A unit (one contiguous range of uncovered lines) passes only when:
    boolean-literal flip), and
 3. **every valid mutant was killed** (the new test fails when the code is broken).
 
-Invalid runs (error/timeout) never count as kills. No mutable sites → `unverifiable` (skipped, never
-merged as proven). A test that survives a mutant is bounced back to the Author with the mutant diff,
-up to **3 passes**; if mutants still survive after that, the unit is parked as `needs-human` (weak
-test or equivalent mutant) and reported honestly — never merged. (A surviving mutant can be
-*equivalent* — it changes the source without changing behaviour; accusing the test would be wrong,
-so the fleet parks the unit for triage instead.)
+Invalid runs (error/timeout) never count as kills. No mutable sites → `unverifiable` (pre-screened in
+the shift loop and parked before an Author pass, never merged as proven). A test that survives a
+mutant is bounced back to the Author with the mutant diff, up to **3 passes**; if mutants still
+survive after that, the unit is parked as `needs-human` (weak test or equivalent mutant) and reported
+honestly — never merged. (A surviving mutant can be *equivalent* — it changes the source without
+changing behaviour; accusing the test would be wrong, so the fleet parks the unit for triage instead.)
 
 ## Quickstart
 
@@ -39,6 +39,7 @@ so the fleet parks the unit for triage instead.)
 # Node >= 22.18 (runs TypeScript directly)
 cd fleet
 npm install
+# optional: cp .env.example .env and fill in your tokens (.env is gitignored and loaded by the CLI)
 
 # 1) keyless dry run on the sample testbed (fixture author + local gate)
 NIGHT_PROOF_AUTHOR_MODE=fixture NIGHT_PROOF_GATE=local \
@@ -84,10 +85,13 @@ export NIGHT_PROOF_COVERAGE=/path/to/your/repo/coverage/coverage-final.json
 
 **Local vs cloud gate.** In `local` mode the proof gate is fully real; only the SonarQube PR gate
 and GitHub merge are stand-ins (a `runs/<unitId>/pr.json` artifact, PR numbers from counters). In
-`cloud` mode, each Author pass commits and pushes `nightproof/<unitId>`, opens a PR, the Gatekeeper
-polls `/api/qualitygates/project_status?projectKey=…&pullRequest=…` until it reports `OK` (failures
-fetch PR issues and route them to a fix round), and `merge_pr` uses the GitHub API and re-reads the
-PR to confirm the merge.
+`cloud` mode, each Author pass commits and pushes `nightproof/<unitId>` (the worktree keeps the
+target's git history, so the branch starts at `main` and GitHub can build the PR), opens a PR, the
+Gatekeeper polls `/api/qualitygates/project_status?projectKey=…&pullRequest=…` until it reports `OK`
+(a failure fetches the PR's issues and parks the unit as `needs-human` with them — the one fix round
+is not wired yet), and `merge_pr` uses the GitHub API and re-reads the PR to confirm the merge.
+Auto-detect picks `cloud` only when `SONAR_TOKEN`, `GITHUB_TOKEN` and `GITHUB_REPO` are all set;
+otherwise it runs `local` (set `NIGHT_PROOF_GATE=cloud` to force cloud).
 
 ## What is in here
 
@@ -115,7 +119,7 @@ engineered from Hermes' source (`docs/hermes-deep-teardown.md`, with file:line c
   checkpoints (from Hermes' stable/context/volatile prompt tiers);
 - **verification is a ledger, not a claim**: the Author's report is a self-report; only fresh,
   attributed evidence counts (baseline exit, mutant attestations) — Hermes' verify-on-stop rule;
-- **bounded loops**: 3 passes per unit, 2 bounce caps, one fix round, then `needs-human` and move on
+- **bounded loops**: 3 passes per unit, 2 bounce caps, then `needs-human` and move on
   (from Hermes' loop guardrails + iteration budgets);
 - **isolated, resumable workers**: Tirion runs in a per-unit worktree under `SubagentSupervisor`;
   attempt-scoped test files stop a stale CLI from poisoning a later pass (from Hermes' worktree
@@ -133,17 +137,23 @@ engineered from Hermes' source (`docs/hermes-deep-teardown.md`, with file:line c
 - Live single-unit run (real Omega agents + real Tirion + real mutation engine) — `evidence/live-run-1/`:
   Tirion (33.6 s, 9 tests) → baseline green → 3/3 ROR mutants killed → gate OK → merged.
 - `evidence/morning-report-sample.md` — the report written by the integrated fleet (fixture-mode run
-  of 2 proven units + 1 vacuous unit rejected after three passes).
+  of 1 proven unit + 1 vacuous unit parked as needs-human after three passes).
 - `/opt/data/night-proof/DESIGN.md` — the full design, scoring map, demo storyboard, and risks.
+- `docs/audit-independent.md` + the resolution notes in `docs/verification-report.md` — the
+  adversarial review that found the orphan-branch cloud bug and the hardening done in response.
 
 ## Limits / what still needs credentials
 
 - Live verification of the cloud gate (SonarQube PR status polling, GitHub PR create/merge) has not
   been run here — there are no GitHub/SonarQube credentials in this environment; the client code is
   unit-tested against mocked fetch.
-- The 6-hour shift assumes a queue deep enough to keep the crew working (the testbed now has 147
-  modules and 367 uncovered units; at ~50–80 s per unit a full shift spans the window); `shift --hold`
-  keeps the window open with heartbeat log lines after the queue drains.
+- The 6-hour shift assumes a queue deep enough to keep the crew working (the testbed has 147 modules
+  and 367 uncovered units, of which 284 have mutable sites; the other 83 are parked as unverifiable
+  by the shift's pre-screen in ~10 s each without an Author pass). At ~50–80 s per unit a full shift
+  spans the window; `shift --hold` keeps the window open with heartbeat log lines after the queue
+  drains.
+- Fleet tests that need the sibling `../target-testbed` checkout skip automatically in a standalone
+  clone (the unit/worktree tests and the gate-client tests run anywhere).
 - `fixture` author mode exists only for keyless rehearsal; the submission run uses `tirion` mode.
 
 MIT licensed.

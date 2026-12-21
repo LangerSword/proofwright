@@ -37,6 +37,13 @@ export interface FleetConfig {
   authorTimeoutMs: number;
 }
 
+function positiveNumberEnv(name: string, fallback: number): number {
+  const raw = envStr(name);
+  if (raw === undefined) return fallback;
+  const value = Number(raw);
+  return Number.isFinite(value) && value > 0 ? value : fallback;
+}
+
 export function loadConfig(): FleetConfig {
   const targetDir = resolve(envStr("NIGHT_PROOF_TARGET") ?? join(FLEET_ROOT, "..", "target-testbed"));
   const coveragePath = resolve(envStr("NIGHT_PROOF_COVERAGE") ?? join(targetDir, "coverage", "coverage-final.json"));
@@ -61,9 +68,9 @@ export function loadConfig(): FleetConfig {
     sonarProjectKey: envStr("SONAR_PROJECT_KEY"),
     githubToken,
     githubRepo,
-    gatePollTimeoutMs: Number(envStr("NIGHT_PROOF_GATE_TIMEOUT_MS") ?? 300_000),
-    gatePollIntervalMs: Number(envStr("NIGHT_PROOF_GATE_POLL_MS") ?? 10_000),
-    authorTimeoutMs: Number(envStr("NIGHT_PROOF_AUTHOR_TIMEOUT_MS") ?? 420_000)
+    gatePollTimeoutMs: positiveNumberEnv("NIGHT_PROOF_GATE_TIMEOUT_MS", 300_000),
+    gatePollIntervalMs: positiveNumberEnv("NIGHT_PROOF_GATE_POLL_MS", 10_000),
+    authorTimeoutMs: positiveNumberEnv("NIGHT_PROOF_AUTHOR_TIMEOUT_MS", 420_000)
   };
 }
 

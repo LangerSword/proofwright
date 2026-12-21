@@ -66,7 +66,8 @@ describe('runner classification', () => {
   });
 });
 
-describe('runner against the testbed', () => {
+// Needs the sibling target-testbed checkout (its node_modules + validators test); skipped in a standalone fleet clone.
+describe.skipIf(!fs.existsSync(testbedDir))('runner against the testbed', () => {
   it('reports a passing test file as survived', async () => {
     const result = await runTestFile({ targetDir: testbedDir, testFile: 'test/validators.test.ts', timeoutMs: 60_000 });
     expect(result.status).toBe('survived');

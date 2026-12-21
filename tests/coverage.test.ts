@@ -20,7 +20,8 @@ const testbedDir = path.resolve(here, '..', '..', 'target-testbed');
 const fixtureJson = path.join(coreDir, 'fixtures', 'coverage-final.json');
 const fixtureLcov = path.join(coreDir, 'fixtures', 'lcov.info');
 
-describe('coverage queue reader', () => {
+// Needs the sibling target-testbed checkout (its sources + coverage report); skipped in a standalone fleet clone.
+describe.skipIf(!fs.existsSync(testbedDir))('coverage queue reader', () => {
   it('turns the testbed coverage report into ranked units', () => {
     const units = loadCoverage(fixtureJson, { repoRoot: testbedDir });
     const stats = queueStats(units);

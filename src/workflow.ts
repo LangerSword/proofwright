@@ -65,11 +65,15 @@ export function unitWorkflow(agents: FleetAgents, tools: Record<string, ToolDefi
           test: "{{nodes.author_tests.content}}"
         }
       }),
-      toolStep("probe", tool("run_mutants"), { arguments: { unitId: "{{input.unitId}}" } }),
+      toolStep("probe", tool("run_mutants"), {
+        arguments: { unitId: "{{input.unitId}}", plan: "{{nodes.adversary.content}}" }
+      }),
       agentStep("gatekeeper", agents.gatekeeper, {
         input: { unit: "{{input}}", proof: "{{nodes.probe.content}}" }
       }),
-      toolStep("gate_check", tool("gate_check"), { arguments: { unitId: "{{input.unitId}}" } }),
+      toolStep("gate_check", tool("gate_check"), {
+        arguments: { unitId: "{{input.unitId}}", verdictNote: "{{nodes.gatekeeper.content}}" }
+      }),
       toolStep("merge_pr", tool("merge_pr"), { arguments: { unitId: "{{input.unitId}}" } }),
       toolStep("reject_unit", tool("reject_unit"), { arguments: { unitId: "{{input.unitId}}" } }),
       agentStep("reporter", agents.reporter, {

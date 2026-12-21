@@ -5,14 +5,27 @@
 //   node src/cli.ts resume   [u-01 u-02 ...] [--mode ...] [--root DIR]     (same path as run; named for the demo)
 //   node src/cli.ts schedule [--now ISO] [--mode ...] [--root DIR]         (nightly window: plan, drain, advance)
 //   node src/cli.ts inspect  [--root DIR]
-import { resolve } from "node:path";
+import { existsSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { FLEET_ROOT } from "./config.ts";
 import { note } from "./log.ts";
 import { createModel, resolveMode } from "./model.ts";
+import { assertSafeUnitId } from "./safety.ts";
 import { tick } from "./schedule.ts";
 import { checkpointPath, effectsPath, loadState, readJsonLines, runsRoot } from "./store.ts";
 import { TERMINAL_PHASES, type Phase } from "./types.ts";
 import { loadQueue } from "./tools.ts";
 import { checkpointSummary, readCheckpoint, runUnit } from "./workflow.ts";
+
+// Load .env (if present) before any config is read; variables already set in the environment win.
+const envFile = join(FLEET_ROOT, ".env");
+if (existsSync(envFile) && typeof process.loadEnvFile === "function") {
+  try {
+    process.loadEnvFile(envFile);
+  } catch {
+    // malformed .env: fall through to the process environment
+  }
+}
 
 const argv = process.argv.slice(2);
 const command = argv[0] ?? "help";
@@ -32,6 +45,20 @@ for (let i = 1; i < argv.length; i++) {
 if (flags.root !== undefined) process.env.NIGHT_PROOF_RUNS = resolve(flags.root);
 
 const message = (error: unknown): string => (error instanceof Error ? error.message : String(error));
+
+function positiveNumber(flag: string, raw: string): number {
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value <= 0) throw new Error(`--${flag} must be a positive number, got ${JSON.stringify(raw)}`);
+  return value;
+}
+
+function nonNegativeInt(flag: string, raw: string): number {
+  const value = Number(raw);
+  if (!Number.isFinite(value) || value < 0 || !Number.isInteger(value)) {
+    throw new Error(`--${flag} must be a non-negative integer, got ${JSON.stringify(raw)}`);
+  }
+  return value;
+}
 
 function stateLine(unitId: string): string {
   const rec = loadState().units[unitId];
@@ -89,13 +116,14 @@ async function commandShift(): Promise<void> {
   note(`model: ${modeInfo.mode} — ${model.label}`);
   note(`state root: ${runsRoot()}`);
   const epochId = flags.epoch ?? `shift-${new Date().toISOString().slice(0, 10)}`;
+  assertSafeUnitId(epochId);
   const windowMs =
     flags["window-ms"] !== undefined
-      ? Number(flags["window-ms"])
+      ? positiveNumber("window-ms", flags["window-ms"])
       : flags["window-minutes"] !== undefined
-        ? Number(flags["window-minutes"]) * 60_000
+        ? positiveNumber("window-minutes", flags["window-minutes"]) * 60_000
         : undefined;
-  const maxUnits = flags["max-units"] === undefined ? undefined : Number(flags["max-units"]);
+  const maxUnits = flags["max-units"] === undefined ? undefined : nonNegativeInt("max-units", flags["max-units"]);
   const hold = flags.hold === "true" || flags.hold === "1";
   const summary = await runShift({
     epochId,
@@ -103,6 +131,7 @@ async function commandShift(): Promise<void> {
     ...(windowMs === undefined ? {} : { windowMs }),
     ...(maxUnits === undefined ? {} : { maxUnits }),
     ...(positional.length === 0 ? {} : { unitIds: positional }),
+    ...(flags["crash-at"] === undefined ? {} : { crashAt: flags["crash-at"] }),
     hold
   });
   note(`shift ${summary.epochId}: ${summary.status} — attempted ${summary.attempted}, merged ${summary.merged}, rejected ${summary.rejected}, needs-human ${summary.needsHuman}, skipped ${summary.skipped}, ${(summary.durationMs / 1000).toFixed(1)} s`);
@@ -117,7 +146,7 @@ async function commandSchedule(): Promise<void> {
   const now = flags.now ?? new Date().toISOString();
   note(`model: ${modeInfo.mode} — ${createModel(modeInfo.mode).label}`);
   note(`state root: ${runsRoot()}`);
-  const result = await tick({ now, mode: modeInfo.mode, ...(flags["window-ms"] === undefined ? {} : { windowMs: Number(flags["window-ms"]) }) });
+  const result = await tick({ now, mode: modeInfo.mode, ...(flags["window-ms"] === undefined ? {} : { windowMs: positiveNumber("window-ms", flags["window-ms"]) }) });
   note(`due: ${result.dueReason ?? "n/a"} epoch=${result.epochId ?? "n/a"}`);
   note(`plan #1: queued=${result.firstPlan.queued} alreadyQueued=${result.firstPlan.alreadyQueued} skipped=${result.firstPlan.skipped}`);
   note(`plan #2 (same night, repeated cron firing): queued=${result.secondPlan.queued} alreadyQueued=${result.secondPlan.alreadyQueued} skipped=${result.secondPlan.skipped}`);
@@ -168,7 +197,7 @@ else {
   console.log(`usage:
   node src/cli.ts run      [unitId ...] [--mode auto|live|scripted] [--crash-at probe:2|author] [--root DIR]
   node src/cli.ts resume   [unitId ...] [--mode auto|live|scripted] [--root DIR]
-  node src/cli.ts shift    [unitId ...] [--epoch ID] [--window-minutes N|--window-ms N] [--max-units N] [--hold] [--mode ...] [--root DIR]
+  node src/cli.ts shift    [unitId ...] [--epoch ID] [--window-minutes N|--window-ms N] [--max-units N] [--hold] [--crash-at probe:2|author] [--mode ...] [--root DIR]
   node src/cli.ts schedule [--now ISO] [--mode auto|live|scripted] [--root DIR]
   node src/cli.ts inspect  [--root DIR]`);
 }

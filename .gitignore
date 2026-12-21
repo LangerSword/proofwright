@@ -6,3 +6,7 @@ dist/
 *.log
 .DS_Store
 .nightproof/
+# real secrets live here; .env.example is the committed template
+.env
+.env.*
+!.env.example

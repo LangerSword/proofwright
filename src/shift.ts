@@ -4,8 +4,11 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { tool, type ToolDefinition } from "@future-agi/omega-core";
 import { note } from "./log.ts";
+import { loadConfig } from "./config.ts";
+import { mutate, sortMutantsForProof } from "./core/index.ts";
+import { assertSafeUnitId, safeJoin } from "./safety.ts";
 import type { SpikeModel } from "./model.ts";
-import { TERMINAL_PHASES, type Phase } from "./types.ts";
+import { TERMINAL_PHASES, type Phase, type Unit } from "./types.ts";
 import { appendEvent, atomicWriteJson, loadState, readJsonLines, runsRoot, setPhase } from "./store.ts";
 import { loadQueue, refreshQueue } from "./tools.ts";
 import { readCheckpoint, runUnit, type RunUnitResult } from "./workflow.ts";
@@ -45,10 +48,13 @@ export interface RunShiftOptions {
   maxUnits?: number;
   /** When true, keep the shift open (heartbeat log lines) until the window closes even if the queue drains. */
   hold?: boolean;
+  /** Test seam: "probe:2" / "author" kills the process during a unit (passed to runUnit). */
+  crashAt?: string;
 }
 
 function shiftFile(epochId: string): string {
-  return join(runsRoot(), "shifts", `${epochId}.json`);
+  assertSafeUnitId(epochId);
+  return safeJoin(runsRoot(), `shifts/${epochId}.json`);
 }
 
 function unitLine(unitId: string): ShiftUnitLine {
@@ -63,8 +69,23 @@ function unitLine(unitId: string): ShiftUnitLine {
   };
 }
 
+/** Quick pre-screen: a unit whose lines contain no mutable site can never be proven. */
+function mutableSiteCount(unit: Unit): { ok: boolean; count: number } {
+  try {
+    const cfg = loadConfig();
+    const source = readFileSync(safeJoin(cfg.targetDir, unit.file), "utf8");
+    const sites = sortMutantsForProof(
+      mutate(source, unit.file, [unit.startLine, unit.endLine], { repoRoot: cfg.targetDir, projectDir: cfg.targetDir })
+    ).filter((m) => m.inRange !== false && m.line >= unit.startLine && m.line <= unit.endLine);
+    return { ok: true, count: sites.length };
+  } catch {
+    return { ok: false, count: 0 };
+  }
+}
+
 /** Writes the morning report from durable state only — a restart can always regenerate it. */
 export function writeMorningReport(epochId: string, summary: ShiftSummary): string {
+  assertSafeUnitId(epochId);
   const state = loadState();
   const ist = (iso: string): string =>
     new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(new Date(iso));
@@ -76,7 +97,6 @@ export function writeMorningReport(epochId: string, summary: ShiftSummary): stri
   let testsWritten = 0;
   let testsProven = 0;
   let testsRewritten = 0;
-  let testsRejected = 0;
   let injected = 0;
   let killed = 0;
   let survived = 0;
@@ -88,8 +108,7 @@ export function writeMorningReport(epochId: string, summary: ShiftSummary): stri
       testsWritten += passes;
       testsRewritten += Math.max(0, passes - 1);
     }
-    if (rec.phase === "merged") testsProven += 1;
-    if (rec.phase === "rejected") testsRejected += 1;
+    if (rec.probe?.verdict === "proven") testsProven += 1;
     const valid = rec.probe?.results.filter((r) => r.invalid !== true) ?? [];
     const bad = rec.probe?.results.filter((r) => r.invalid === true) ?? [];
     injected += valid.length;
@@ -104,9 +123,12 @@ export function writeMorningReport(epochId: string, summary: ShiftSummary): stri
   lines.push(
     `Shift ${ist(summary.startedAt)}–${ist(summary.endedAt)} IST · ${hours} h ${String(minutes).padStart(2, "0")} m unattended · ${summary.attempted} units attempted · ${summary.merged} PRs merged · ${summary.needsHuman} needs-human · ${summary.rejected} rejected · status ${summary.status}`
   );
-  const parkedUnresolved = records.filter(
-    (entry) => entry.line.phase === "rejected" || (entry.line.phase === "needs-human" && (entry.rec?.history.filter((h) => h.phase === "needs-human" && h.note !== undefined).at(-1)?.note ?? "").includes("survived after"))
-  ).length;
+  const triageReason = (entry: (typeof records)[number]): string => {
+    const rec = entry.rec;
+    const note = rec?.history.filter((h) => h.phase === "needs-human" && h.note !== undefined).at(-1)?.note;
+    return note ?? rec?.probe?.reason ?? rec?.gate?.issues.join("; ") ?? entry.line.note ?? "triage";
+  };
+  const parkedUnresolved = records.filter((entry) => entry.line.phase === "rejected" || (entry.line.phase === "needs-human" && triageReason(entry).includes("survived after"))).length;
   lines.push(`Tests written ${testsWritten} · proven by mutant kill ${testsProven} · rewritten after bounce ${testsRewritten} · parked unresolved ${parkedUnresolved}`);
   lines.push(`Mutants injected ${injected} · killed ${killed} · survived ${survived} · invalid runs ${invalid}`);
 
@@ -121,11 +143,6 @@ export function writeMorningReport(epochId: string, summary: ShiftSummary): stri
   );
 
   const needsYou = records.filter((entry) => entry.line.phase === "needs-human");
-  const triageReason = (entry: (typeof records)[number]): string => {
-    const rec = entry.rec;
-    const note = rec?.history.filter((h) => h.phase === "needs-human" && h.note !== undefined).at(-1)?.note;
-    return note ?? rec?.probe?.reason ?? rec?.gate?.issues.join("; ") ?? entry.line.note ?? "triage";
-  };
   lines.push(
     needsYou.length === 0
       ? "Needs you: (nothing)"
@@ -136,9 +153,9 @@ export function writeMorningReport(epochId: string, summary: ShiftSummary): stri
   );
 
   const wrong = records
-    .filter((entry) => entry.line.phase === "rejected" || entry.rec?.gate?.status === "FAILED")
-    .map((entry) => `${entry.line.unitId}: ${entry.rec?.probe?.reason ?? entry.rec?.gate?.issues.join("; ") ?? entry.line.note ?? "closed"}`);
-  lines.push(wrong.length === 0 ? "What went wrong: (nothing rejected)" : `What went wrong: ${wrong.slice(0, 6).join(" · ")}${wrong.length > 6 ? ` · +${wrong.length - 6} more` : ""}`);
+    .filter((entry) => entry.line.phase === "rejected" || entry.rec?.gate?.status === "FAILED" || (entry.line.phase === "needs-human" && triageReason(entry).includes("survived after")))
+    .map((entry) => `${entry.line.unitId}: ${triageReason(entry)}`);
+  lines.push(wrong.length === 0 ? "What went wrong: (nothing rejected or parked unresolved)" : `What went wrong: ${wrong.slice(0, 6).join(" · ")}${wrong.length > 6 ? ` · +${wrong.length - 6} more` : ""}`);
 
   const reports = readJsonLines<{ unitId: string; line: string }>(join(runsRoot(), "report-lines.jsonl"));
   if (reports.length > 0) {
@@ -148,7 +165,7 @@ export function writeMorningReport(epochId: string, summary: ShiftSummary): stri
       lines.push(`- ${entry.unitId}: ${entry.line.replace(/\s+/g, " ").slice(0, 240)}`);
     }
   }
-  const path = join(runsRoot(), "reports", `${epochId}.md`);
+  const path = safeJoin(runsRoot(), `reports/${epochId}.md`);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${lines.join("\n")}\n`);
   return path;
@@ -160,6 +177,7 @@ export function writeMorningReport(epochId: string, summary: ShiftSummary): stri
  */
 export async function runShift(options: RunShiftOptions): Promise<ShiftSummary> {
   const { epochId, model } = options;
+  assertSafeUnitId(epochId);
   const windowMs = options.windowMs ?? SHIFT_WINDOW_MS;
   const cached = readShiftCache(epochId);
   if (cached !== undefined) {
@@ -183,7 +201,7 @@ export async function runShift(options: RunShiftOptions): Promise<ShiftSummary> 
     needsHuman: 0,
     skipped: 0,
     units: [],
-    reportPath: join(runsRoot(), "reports", `${epochId}.md`)
+    reportPath: safeJoin(runsRoot(), `reports/${epochId}.md`)
   };
 
   appendEvent({ event: "shift.start", epochId, queue: queue.map((unit) => unit.unitId), windowMs });
@@ -213,11 +231,23 @@ export async function runShift(options: RunShiftOptions): Promise<ShiftSummary> 
       break;
     }
 
+    // Pre-screen: units with no mutable site in their uncovered lines can never be proven — park
+    // them before spending an Author pass (about 23% of the sample testbed queue).
+    const prescreen = mutableSiteCount(unit);
+    if (prescreen.ok && prescreen.count === 0) {
+      const reason = "no mutable sites in the covered lines (unverifiable) — skipped before authoring";
+      setPhase(unit.unitId, "needs-human", reason);
+      appendEvent({ event: "queue.prescreen", epochId, unitId: unit.unitId, verdict: "unverifiable", reason });
+      summary.units.push({ unitId: unit.unitId, phase: "needs-human", verdict: "unverifiable", killRate: 0, passes: 0, note: reason });
+      note(`shift ${epochId}: skip ${unit.unitId} — ${reason}`);
+      continue;
+    }
+
     summary.attempted += 1;
     const resuming = readCheckpoint(unit.unitId) !== undefined;
     note(`shift ${epochId}: unit ${unit.unitId} — ${resuming ? "resuming from checkpoint" : "fresh start"}`);
     try {
-      const run: RunUnitResult = await runUnit(unit, { model });
+      const run: RunUnitResult = await runUnit(unit, { model, ...(options.crashAt === undefined ? {} : { crashAt: options.crashAt }) });
       const line = unitLine(unit.unitId);
       if (run.status !== "succeeded") {
         setPhase(unit.unitId, "needs-human", `workflow ended ${run.status}`);
@@ -237,6 +267,26 @@ export async function runShift(options: RunShiftOptions): Promise<ShiftSummary> 
       summary.units.push({ ...unitLine(unit.unitId), phase: "needs-human", note: `run failed: ${message}` });
       note(`shift ${epochId}: unit ${unit.unitId} failed — ${message}`);
     }
+  }
+
+  // Headline counts come from durable state for the whole queue, so a resumed shift reports every
+  // terminal unit (including the ones skipped as already done in this process).
+  {
+    const state = loadState();
+    let mergedCount = 0;
+    let rejectedCount = 0;
+    let needsHumanCount = 0;
+    for (const unit of queue) {
+      const rec = state.units[unit.unitId];
+      if (rec === undefined) continue;
+      if (rec.phase === "merged") mergedCount += 1;
+      else if (rec.phase === "rejected") rejectedCount += 1;
+      else if (rec.phase === "needs-human") needsHumanCount += 1;
+    }
+    summary.merged = mergedCount;
+    summary.rejected = rejectedCount;
+    summary.needsHuman = needsHumanCount;
+    summary.attempted = mergedCount + rejectedCount + needsHumanCount;
   }
 
   // Optional hold: a real night shift stays on duty until the window closes even after the queue drains.
@@ -279,7 +329,7 @@ function readShiftCache(epochId: string): ShiftSummary | undefined {
 }
 
 /** The one tool the scheduled Reporter may call. Same epoch twice returns the cached summary. */
-export function createOpenShiftWindowTool(options: { model: SpikeModel; windowMs?: number; unitIds?: string[] }): ToolDefinition {
+export function createOpenShiftWindowTool(options: { model: SpikeModel; windowMs?: number; unitIds?: string[]; hold?: boolean }): ToolDefinition {
   return tool({
     name: "open_shift_window",
     description:
@@ -287,7 +337,13 @@ export function createOpenShiftWindowTool(options: { model: SpikeModel; windowMs
     inputSchema: { epochId: "string" },
     mutating: true,
     execute: async ({ epochId }: { epochId: string }) => {
-      const summary = await runShift({ epochId, model: options.model, ...(options.windowMs === undefined ? {} : { windowMs: options.windowMs }), ...(options.unitIds === undefined ? {} : { unitIds: options.unitIds }) });
+      const summary = await runShift({
+        epochId,
+        model: options.model,
+        hold: options.hold ?? true,
+        ...(options.windowMs === undefined ? {} : { windowMs: options.windowMs }),
+        ...(options.unitIds === undefined ? {} : { unitIds: options.unitIds })
+      });
       return summary as unknown as Record<string, never>;
     }
   });

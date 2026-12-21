@@ -1,8 +1,9 @@
 // Git side-effects for the Author/Gatekeeper steps. All calls are synchronous, bounded, and never
-// prompt for credentials. Tokens are used only in the push URL and are redacted from any text we
-// return or log.
+// prompt for credentials. A token is handed to git through a throwaway GIT_ASKPASS helper (never on
+// the command line, never in a URL), and any text we return or log passes through redactGitText.
 import { spawnSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { chmodSync, existsSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { assertSafeUnitId } from "../safety.ts";
 
@@ -32,14 +33,50 @@ export function git(cwd: string, args: string[], env?: NodeJS.ProcessEnv): GitRe
   return {
     ok: run.status === 0,
     status: run.status,
-    // Keep the leading status column of `git status --porcelain` intact (trim leading spaces only via trimEnd).
+    // trimEnd keeps the porcelain status column (a leading space) intact.
     stdout: redactGitText((run.stdout ?? "").trimEnd()),
     stderr: redactGitText((run.stderr ?? "").trim())
   };
 }
 
-/** Create (or switch to) the unit branch in a worktree, making an initial commit if needed. */
-export function ensureGitWorktree(worktree: string, branch: string): GitResult {
+export interface Askpass {
+  path: string;
+  env: NodeJS.ProcessEnv;
+  cleanup: () => void;
+}
+
+/**
+ * Throwaway GIT_ASKPASS helper: answers the username prompt with `x-access-token` and the password
+ * prompt with the token read from an env var. The token never appears in git's argv or in a URL.
+ */
+export function createAskpass(token: string): Askpass {
+  const dir = mkdtempSync(join(tmpdir(), "nightproof-askpass-"));
+  const script = join(dir, "askpass.sh");
+  writeFileSync(
+    script,
+    [
+      "#!/bin/sh",
+      'case "$1" in',
+      '  *Username*|*username*) printf "%s\\n" "x-access-token" ;;',
+      '  *) printf "%s\\n" "$NIGHT_PROOF_GIT_TOKEN" ;;',
+      "esac",
+      ""
+    ].join("\n")
+  );
+  chmodSync(script, 0o700);
+  return {
+    path: script,
+    env: { GIT_ASKPASS: script, NIGHT_PROOF_GIT_TOKEN: token, GIT_TERMINAL_PROMPT: "0" },
+    cleanup: () => rmSync(dir, { recursive: true, force: true })
+  };
+}
+
+/**
+ * Create (or switch to) the unit branch in a worktree. When the worktree carries the target's git
+ * history (the normal case) the branch starts at `baseBranch`, so the PR shares history with main;
+ * a worktree without `.git` is initialised as a standalone repo (fixture/local use only).
+ */
+export function ensureGitWorktree(worktree: string, branch: string, baseBranch = "main"): GitResult {
   if (!existsSync(join(worktree, ".git"))) {
     const init = git(worktree, ["init", "-q"]);
     if (!init.ok) return init;
@@ -50,21 +87,33 @@ export function ensureGitWorktree(worktree: string, branch: string): GitResult {
   }
   git(worktree, ["config", "user.name", "Night Proof"]);
   git(worktree, ["config", "user.email", "nightproof@example.invalid"]);
-  return git(worktree, ["checkout", "-q", "-B", branch]);
+  // A branch that already exists (e.g. resumed worktree) is checked out as-is — never reset, or we
+  // would wipe the Author's commits. A new branch starts at baseBranch so the PR shares history.
+  const hasBranch = git(worktree, ["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`]).ok;
+  if (hasBranch) return git(worktree, ["checkout", "-q", branch]);
+  const hasBase = git(worktree, ["rev-parse", "--verify", "--quiet", `refs/heads/${baseBranch}`]).ok;
+  if (hasBase) return git(worktree, ["checkout", "-q", "-b", branch, baseBranch]);
+  return git(worktree, ["checkout", "-q", "-b", branch]);
 }
 
 /** Paths changed relative to the worktree's base commit (tracked modifications + untracked files). */
 export function changedPaths(worktree: string): string[] {
-  const res = git(worktree, ["status", "--porcelain"]);
+  const res = git(worktree, ["status", "--porcelain=v1", "-z"]);
   if (!res.ok) return [];
-  return res.stdout
-    .split(/\r?\n/)
-    .filter((line) => line.trim() !== "")
-    .map((line) => {
-      const path = line.slice(3).trim();
-      const arrow = path.indexOf(" -> ");
-      return arrow >= 0 ? path.slice(arrow + 4) : path;
-    });
+  const tokens = res.stdout.split("\0").filter((token) => token !== "");
+  const paths: string[] = [];
+  for (let i = 0; i < tokens.length; i++) {
+    const entry = tokens[i]!;
+    const status = entry.slice(0, 2);
+    const path = entry.slice(3);
+    if (path !== "") paths.push(path);
+    if (status.includes("R") || status.includes("C")) i += 1; // skip the original-path token of a rename/copy
+  }
+  return paths;
+}
+
+export function isTracked(worktree: string, path: string): boolean {
+  return git(worktree, ["ls-files", "--error-unmatch", "--", path]).ok;
 }
 
 export function commitPaths(worktree: string, paths: string[], message: string): GitResult {
@@ -77,19 +126,32 @@ export function commitPaths(worktree: string, paths: string[], message: string):
 /**
  * Push HEAD to a unit branch. No-op (ok) when no URL can be resolved (local mode).
  *
+ * Auth: with a repo slug + token the remote URL is plain https and the token is supplied through a
+ * throwaway GIT_ASKPASS helper (never argv). `remoteUrl` is for tests (e.g. a local bare repo).
+ *
  * The push is lease-protected: we read the branch's current remote sha first and pass it as
- * `--force-with-lease`, so a re-run after a bounce or crash can update our own branch without
- * clobbering a commit someone else pushed in the meantime. A fresh branch is pushed without force.
+ * `--force-with-lease=<ref>:<sha>`, so a re-run after a bounce or crash can update our own branch
+ * without clobbering a commit someone else pushed in the meantime.
  */
 export function pushBranch(worktree: string, branch: string, repoSlug?: string, token?: string, remoteUrl?: string): GitResult {
-  const url = remoteUrl ?? (repoSlug !== undefined && token !== undefined ? `https://x-access-token:${token}@github.com/${repoSlug}.git` : undefined);
+  let url = remoteUrl;
+  let askpass: Askpass | undefined;
+  if (url === undefined && repoSlug !== undefined && token !== undefined) {
+    url = `https://github.com/${repoSlug}.git`;
+    askpass = createAskpass(token);
+  }
   if (url === undefined) {
     return { ok: true, status: 0, stdout: "", stderr: "" };
   }
-  const ref = `refs/heads/${branch}`;
-  const refspec = `HEAD:${ref}`;
-  const ls = git(worktree, ["ls-remote", "--heads", url, ref]);
-  const remoteSha = ls.ok ? (ls.stdout.split(/\s+/)[0] ?? "") : "";
-  if (remoteSha === "") return git(worktree, ["push", url, refspec]);
-  return git(worktree, ["push", `--force-with-lease=${ref}:${remoteSha}`, url, refspec]);
+  const env = askpass?.env;
+  try {
+    const ref = `refs/heads/${branch}`;
+    const refspec = `HEAD:${ref}`;
+    const ls = git(worktree, ["ls-remote", "--heads", url, ref], env);
+    const remoteSha = ls.ok ? (ls.stdout.split(/\s+/)[0] ?? "") : "";
+    if (remoteSha === "") return git(worktree, ["push", url, refspec], env);
+    return git(worktree, ["push", `--force-with-lease=${ref}:${remoteSha}`, url, refspec], env);
+  } finally {
+    askpass?.cleanup();
+  }
 }

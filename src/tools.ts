@@ -26,9 +26,9 @@ import { note } from "./log.ts";
 import { FLEET_ROOT, loadConfig } from "./config.ts";
 import { loadCoverage, mutate, sortMutantsForProof, runTestFile, type Mutant, type RunResult } from "./core/index.ts";
 import { createGitHubClient, type GitHubClient } from "./gates/github.ts";
-import { createSonarClient, type GateStatusResult, type SonarClient } from "./gates/sonar.ts";
+import { createSonarClient, SonarHttpError, type GateStatusResult, type SonarClient } from "./gates/sonar.ts";
 import { assertSafeUnitId, safeJoin } from "./safety.ts";
-import { branchName, changedPaths, commitPaths, ensureGitWorktree, git, pushBranch } from "./gates/git.ts";
+import { branchName, changedPaths, commitPaths, ensureGitWorktree, git, isTracked, pushBranch } from "./gates/git.ts";
 import {
   appendEffect,
   appendEvent,
@@ -57,7 +57,7 @@ function armExternalKill(delayMs: number): void {
   child.unref();
 }
 
-const WORKTREE_SKIP = new Set(["node_modules", ".git", "coverage", "dist", ".nightproof"]);
+const WORKTREE_SKIP = new Set(["node_modules", "coverage", "dist", ".nightproof"]);
 
 /** Scout's artifact: the ranked coverage-gap queue over the target repo. */
 function buildQueue(): Unit[] {
@@ -134,13 +134,13 @@ export function testFileFor(unitId: string, pass: number): string {
   return `test/nightproof/${unitId}.pass${pass}.test.ts`;
 }
 
-function copyTree(src: string, dest: string): void {
+function copyTree(src: string, dest: string, options: { keepGit?: boolean } = {}): void {
   cpSync(src, dest, {
     recursive: true,
     filter: (source) => {
       const rel = relative(src, source);
       if (!rel) return true;
-      return !rel.split(/[\\/]/).some((segment) => WORKTREE_SKIP.has(segment));
+      return !rel.split(/[\\/]/).some((segment) => WORKTREE_SKIP.has(segment) || (options.keepGit !== true && segment === ".git"));
     }
   });
   const realModules = join(src, "node_modules");
@@ -153,18 +153,43 @@ function copyTree(src: string, dest: string): void {
   }
 }
 
-/** The Author's per-unit worktree: a copy of the target that the coding CLI may edit. */
+/** The Author's per-unit worktree: a copy of the target (with its git history) that the CLI may edit. */
 export function ensureWorktree(unit: Unit): string {
   const cfg = loadConfig();
   const dir = join(runsRoot(), "worktrees", unit.unitId);
-  const marker = join(dir, ".nightproof-worktree");
+  const marker = join(dir, ".nightproof", "worktree.json");
   if (!existsSync(marker)) {
     mkdirSync(dirname(dir), { recursive: true });
-    copyTree(cfg.targetDir, dir);
-    writeFileSync(marker, `${new Date().toISOString()}\n`);
+    // keepGit: the unit branch must share history with `main`, or a PR cannot be built from it.
+    copyTree(cfg.targetDir, dir, { keepGit: true });
+    mkdirSync(dirname(marker), { recursive: true });
+    writeFileSync(marker, `${JSON.stringify({ createdAt: new Date().toISOString(), unitId: unit.unitId })}\n`);
   }
-  ensureGitWorktree(dir, branchName(unit.unitId));
+  ensureGitWorktree(dir, branchName(unit.unitId), cfg.baseBranch);
   return dir;
+}
+
+/**
+ * Revert files the Author was not allowed to touch: tracked files are checked out from HEAD,
+ * untracked files/directories are removed (after path confinement). The caller re-reads changedPaths
+ * and fails the pass if anything remains.
+ */
+export function revertIllegalPaths(worktree: string, paths: string[]): void {
+  for (const path of paths) {
+    if (isTracked(worktree, path)) {
+      git(worktree, ["checkout", "--", path]);
+    } else {
+      try {
+        rmSync(safeJoin(worktree, path), { recursive: true, force: true });
+      } catch {
+        // leftover paths are reported by the caller's second changedPaths check
+      }
+    }
+  }
+}
+
+export function isAllowedChange(path: string): boolean {
+  return path.startsWith("test/") || path === ".nightproof" || path.startsWith(".nightproof/");
 }
 
 function parseCliJson(record: SubagentSessionRecord): Record<string, unknown> | undefined {
@@ -242,6 +267,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
     inputSchema: { unitId: "string", instruction: "string" },
     mutating: true,
     execute: async ({ unitId, instruction }: { unitId: string; instruction: string }) => {
+      assertSafeUnitId(unitId);
       const unit = requireUnit(loadQueue(), unitId);
       setPhase(unitId, "authoring");
       const before = updateUnit(unitId, () => {});
@@ -361,11 +387,14 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
         if (finished.status !== "succeeded" || cli?.ok !== true) {
           throw new Error(`tirion session ${finished.id} ended ${finished.status}: ${String(cli?.error ?? finished.error ?? finished.result?.stderr ?? "no detail").slice(0, 400)}`);
         }
-        // Trust boundary: only test files may change. Anything else is reverted and fails the pass.
-        const illegal = changedPaths(worktree).filter((p) => !p.startsWith("test/") && !p.startsWith(".nightproof/") && p !== ".nightproof");
+        // Trust boundary: only test files may change. Anything else is reverted (tracked files checked
+        // out, untracked files removed) and fails the pass; a second pass confirms nothing survived.
+        const illegal = changedPaths(worktree).filter((p) => !isAllowedChange(p));
         if (illegal.length > 0) {
-          for (const path of illegal) git(worktree, ["checkout", "--", path]);
-          throw new Error(`tirion touched files outside tests/: ${illegal.join(", ")}`);
+          revertIllegalPaths(worktree, illegal);
+          const remaining = changedPaths(worktree).filter((p) => !isAllowedChange(p));
+          if (remaining.length > 0) throw new Error(`tirion touched files outside tests/ and they could not be reverted: ${remaining.join(", ")}`);
+          throw new Error(`tirion touched files outside tests/: ${illegal.join(", ")} (reverted)`);
         }
         if (!existsSync(join(worktree, testFile))) {
           throw new Error(`tirion finished without writing ${testFile}`);
@@ -421,6 +450,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
     description: "Plan up to three mutation sites inside the unit's uncovered lines with the ts-morph mutator. Read-only.",
     inputSchema: { unitId: "string" },
     execute: async ({ unitId }: { unitId: string }) => {
+      assertSafeUnitId(unitId);
       const unit = requireUnit(loadQueue(), unitId);
       const worktree = ensureWorktree(unit);
       const sites = planSites(unit, worktree);
@@ -434,9 +464,10 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
     description:
       "Inject each planned mutant into a copy of the worktree, run only the new test file with Vitest, and record killed/survived. " +
       "Re-entrant per mutant: recorded results are never re-run.",
-    inputSchema: { unitId: "string" },
+    inputSchema: { unitId: "string", plan: "string" },
     mutating: true,
-    execute: async ({ unitId }: { unitId: string }) => {
+    execute: async ({ unitId, plan }: { unitId: string; plan?: string }) => {
+      assertSafeUnitId(unitId);
       const unit = requireUnit(loadQueue(), unitId);
       const current = updateUnit(unitId, () => {});
       if (current.author.testFile === undefined || current.author.passes === 0) {
@@ -448,9 +479,12 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
       setPhase(unitId, "mutating");
 
       const firstEntry = current.probe === undefined || current.probe.pass !== pass;
+      const planNote = typeof plan === "string" && plan.trim() !== "" ? plan.trim().slice(0, 600) : undefined;
       updateUnit(unitId, (r) => {
         if (r.probe === undefined || r.probe.pass !== pass) {
-          r.probe = { pass, sites: [], results: [], startedAt: new Date().toISOString() };
+          r.probe = { pass, sites: [], results: [], startedAt: new Date().toISOString(), ...(planNote === undefined ? {} : { planNote }) };
+        } else if (planNote !== undefined && r.probe.planNote === undefined) {
+          r.probe.planNote = planNote;
         }
       });
       const sites = planSites(unit, worktree);
@@ -471,7 +505,15 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
         updateUnit(unitId, (r) => {
           r.probe!.baseline = baseline;
         });
-        appendEvent({ event: "baseline", unitId, pass, status: base.status, exitCode: base.exitCode ?? -1, durationMs: base.durationMs });
+        appendEvent({
+          event: "baseline",
+          unitId,
+          pass,
+          status: base.status,
+          exitCode: base.exitCode ?? -1,
+          durationMs: base.durationMs,
+          error: base.status === "error" || base.status === "timeout" ? (base.errorMessage ?? "").slice(0, 500) : null
+        });
         note(`probe ${unitId} pass ${pass}: baseline test ${base.status} (exit ${base.exitCode ?? -1})`);
       }
       rec = updateUnit(unitId, () => {});
@@ -585,8 +627,9 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
     name: "gate_check",
     description:
       "Verify the proof (baseline green, verdict proven, at least one valid mutant, all valid mutants killed) and, in cloud mode, poll the SonarQube PR gate until it reports OK or fails. Returns gateStatus OK or FAILED with issues.",
-    inputSchema: { unitId: "string" },
-    execute: async ({ unitId }: { unitId: string }) => {
+    inputSchema: { unitId: "string", verdictNote: "string" },
+    execute: async ({ unitId, verdictNote }: { unitId: string; verdictNote?: string }) => {
+      assertSafeUnitId(unitId);
       const rec = updateUnit(unitId, () => {});
       setPhase(unitId, "gating");
       const issues: string[] = [];
@@ -619,6 +662,8 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
               if (status.status !== "NONE") break;
             } catch (error) {
               pollError = messageOf(error);
+              // Bad credentials or a missing project will not heal by waiting: surface immediately.
+              if (error instanceof SonarHttpError && [401, 403, 404].includes(error.status)) break;
             }
             await sleep(cfg.gatePollIntervalMs);
           }
@@ -644,8 +689,17 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
       }
 
       const status: "OK" | "FAILED" = issues.length === 0 ? "OK" : "FAILED";
+      const gateNote = typeof verdictNote === "string" && verdictNote.trim() !== "" ? verdictNote.trim().slice(0, 600) : undefined;
       updateUnit(unitId, (r) => {
-        r.gate = { status, issues, checkedAt: new Date().toISOString(), projectKey, mode: cfg.gateMode, ...(sonarStatus === undefined ? {} : { sonarStatus }) };
+        r.gate = {
+          status,
+          issues,
+          checkedAt: new Date().toISOString(),
+          projectKey,
+          mode: cfg.gateMode,
+          ...(sonarStatus === undefined ? {} : { sonarStatus }),
+          ...(gateNote === undefined ? {} : { note: gateNote })
+        };
       });
       appendEvent({ event: "gate", unitId, status, mode: cfg.gateMode, sonarStatus: sonarStatus ?? null, issues });
       note(`gate ${unitId}: ${status}${issues.length === 0 ? (cfg.gateMode === "cloud" ? " (proof complete; SonarQube PR gate OK)" : " (proof complete; SonarQube PR gate simulated OK in local mode)") : ` — ${issues.join("; ")}`}`);
@@ -660,7 +714,14 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
     inputSchema: { unitId: "string" },
     mutating: true,
     execute: async ({ unitId }: { unitId: string }) => {
+      assertSafeUnitId(unitId);
       const rec = updateUnit(unitId, () => {});
+      // Defence in depth: the workflow edge routes only proven, gate-OK units here, but a direct tool
+      // call must never merge without the proof and the gate on record.
+      const validResults = rec.probe?.results.filter((r) => r.invalid !== true) ?? [];
+      const proofOk = rec.probe?.baseline?.passed === true && rec.probe?.verdict === "proven" && validResults.length > 0 && validResults.every((r) => r.killed);
+      if (!proofOk) throw new Error(`merge refused: unit ${unitId} has no complete proof (verdict ${rec.probe?.verdict ?? "missing"})`);
+      if (rec.gate?.status !== "OK") throw new Error(`merge refused: unit ${unitId} gate status is ${rec.gate?.status ?? "missing"}`);
       if (rec.pr?.merged === true) {
         appendEvent({ event: "merge.skipped", unitId, pr: rec.pr.number });
         note(`merge ${unitId}: PR #${rec.pr.number} already merged — skipped`);
@@ -696,7 +757,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
       updateUnit(unitId, (r) => {
         r.pr = pr;
       });
-      const artifact = join(runsRoot(), unitId, "pr.json");
+      const artifact = safeJoin(runsRoot(), `${unitId}/pr.json`);
       mkdirSync(dirname(artifact), { recursive: true });
       writeFileSync(artifact, `${JSON.stringify({ unitId, ...pr, gate: rec.gate?.status ?? null, verdict: rec.probe?.verdict ?? null, mode: "local" }, null, 2)}\n`);
       setPhase(unitId, "merged", `PR #${number} merged (local artifact)`);
@@ -714,6 +775,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
     inputSchema: { unitId: "string" },
     mutating: true,
     execute: async ({ unitId }: { unitId: string }) => {
+      assertSafeUnitId(unitId);
       const rec = updateUnit(unitId, () => {});
       const probe = rec.probe;
       let phase: Phase;
@@ -747,6 +809,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
     inputSchema: { unitId: "string", note: "string" },
     mutating: true,
     execute: async ({ unitId, note: line }: { unitId: string; note: string }) => {
+      assertSafeUnitId(unitId);
       const rec = updateUnit(unitId, () => {});
       const key = `${unitId}:${rec.phase}`;
       const existing = readJsonLines<{ key: string }>(join(runsRoot(), "report-lines.jsonl"));

@@ -175,7 +175,8 @@ describe('proveUnit logic (scripted runner)', () => {
   });
 });
 
-describe('proveUnit against the real testbed', () => {
+// Needs the sibling target-testbed checkout; skipped in a standalone fleet clone.
+describe.skipIf(!fs.existsSync(testbedDir))('proveUnit against the real testbed', () => {
   it('proves the shippingCents unit with a strong candidate test', async () => {
     const units = loadCoverage(fixtureJson, { repoRoot: testbedDir });
     const unit = units.find((candidate) => candidate.file === 'src/pricing/shipping.ts' && candidate.startLine === 6);
