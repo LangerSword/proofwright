@@ -28,7 +28,10 @@ A unit (one contiguous range of uncovered lines) passes only when:
 
 Invalid runs (error/timeout) never count as kills. No mutable sites → `unverifiable` (skipped, never
 merged as proven). A test that survives a mutant is bounced back to the Author with the mutant diff,
-up to **3 passes**; after that the unit is `rejected` and reported honestly.
+up to **3 passes**; if mutants still survive after that, the unit is parked as `needs-human` (weak
+test or equivalent mutant) and reported honestly — never merged. (A surviving mutant can be
+*equivalent* — it changes the source without changing behaviour; accusing the test would be wrong,
+so the fleet parks the unit for triage instead.)
 
 ## Quickstart
 
@@ -138,9 +141,9 @@ engineered from Hermes' source (`docs/hermes-deep-teardown.md`, with file:line c
 - Live verification of the cloud gate (SonarQube PR status polling, GitHub PR create/merge) has not
   been run here — there are no GitHub/SonarQube credentials in this environment; the client code is
   unit-tested against mocked fetch.
-- The 6-hour shift assumes a queue deep enough to keep the crew working (the testbed expansion
-  targets ≥350 units); `shift --hold` keeps the window open with heartbeat log lines after the queue
-  drains.
+- The 6-hour shift assumes a queue deep enough to keep the crew working (the testbed now has 147
+  modules and 367 uncovered units; at ~50–80 s per unit a full shift spans the window); `shift --hold`
+  keeps the window open with heartbeat log lines after the queue drains.
 - `fixture` author mode exists only for keyless rehearsal; the submission run uses `tirion` mode.
 
 MIT licensed.

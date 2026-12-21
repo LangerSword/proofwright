@@ -59,13 +59,13 @@ function armExternalKill(delayMs: number): void {
 const WORKTREE_SKIP = new Set(["node_modules", ".git", "coverage", "dist", ".nightproof"]);
 
 /** Scout's artifact: the ranked coverage-gap queue over the target repo. */
-export function loadQueue(): Unit[] {
+function buildQueue(): Unit[] {
   const cfg = loadConfig();
   if (!existsSync(cfg.coveragePath)) {
     throw new Error(`coverage file not found: ${cfg.coveragePath} (run the target's coverage first)`);
   }
   const uncovered = loadCoverage(cfg.coveragePath, { repoRoot: cfg.targetDir });
-  const units: Unit[] = uncovered.map((u) => {
+  return uncovered.map((u) => {
     let srcHash: string | undefined;
     try {
       const source = readFileSync(join(cfg.targetDir, u.file), "utf8").split("\n");
@@ -83,10 +83,46 @@ export function loadQueue(): Unit[] {
       ...(srcHash === undefined ? {} : { srcHash })
     };
   });
-  const path = join(runsRoot(), "queue.json");
+}
+
+export function queueFilePath(): string {
+  return join(runsRoot(), "queue.json");
+}
+
+/**
+ * The queue is snapshotted to runs/queue.json the first time Scout builds it; the tool steps reuse
+ * that snapshot so a transiently missing or rewritten coverage file can never kill a unit mid-run.
+ */
+export function loadQueue(): Unit[] {
+  const path = queueFilePath();
+  if (existsSync(path)) {
+    try {
+      const cached = JSON.parse(readFileSync(path, "utf8")) as Unit[];
+      if (Array.isArray(cached) && cached.length > 0) return cached;
+    } catch {
+      // fall through and rebuild
+    }
+  }
+  const units = buildQueue();
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${JSON.stringify(units, null, 2)}\n`);
   return units;
+}
+
+/** Rebuild the queue snapshot from the current coverage file (start of a shift / re-scan). */
+export function refreshQueue(): Unit[] {
+  try {
+    const units = buildQueue();
+    const path = queueFilePath();
+    mkdirSync(dirname(path), { recursive: true });
+    writeFileSync(path, `${JSON.stringify(units, null, 2)}\n`);
+    appendEvent({ event: "queue.refreshed", units: units.length });
+    note(`queue: ${units.length} uncovered unit(s) from coverage`);
+    return units;
+  } catch (error) {
+    note(`queue refresh skipped (${messageOf(error)}) — using the existing snapshot`);
+    return loadQueue();
+  }
 }
 
 /** Attempt-scoped test file: an orphaned CLI from an interrupted pass can only ever rewrite its own
@@ -670,7 +706,8 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
   // ---- GATEKEEPER: close a unit that cannot be proven ------------------------------------------
   const rejectUnit = tool({
     name: "reject_unit",
-    description: "Close a unit that did not earn a merge: vacuous → rejected; unverifiable or gate failure → needs-human.",
+    description:
+      "Close a unit that did not earn a merge: broken test → rejected; unverifiable or gate failure → needs-human; mutants still surviving after the last pass → needs-human (weak test or equivalent mutant).",
     inputSchema: { unitId: "string" },
     mutating: true,
     execute: async ({ unitId }: { unitId: string }) => {
@@ -688,10 +725,10 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
         phase = "rejected";
         reason = probe.reason ?? "authored test fails on unmutated source";
       } else {
-        phase = "rejected";
+        phase = "needs-human";
         const validResults = probe?.results.filter((result) => result.invalid !== true) ?? [];
         const survived = validResults.filter((result) => !result.killed).length;
-        reason = `vacuous test: ${survived}/${validResults.length} valid mutants survived after ${rec.author.passes} author pass(es)`;
+        reason = `${survived}/${validResults.length} valid mutant(s) survived after ${rec.author.passes} pass(es) — weak test or equivalent mutant; parked for human triage`;
       }
       setPhase(unitId, phase, reason);
       appendEffect({ kind: "unit.closed", unitId, phase, reason });

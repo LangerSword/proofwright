@@ -30,7 +30,8 @@ export function git(cwd: string, args: string[], env?: NodeJS.ProcessEnv): GitRe
   return {
     ok: run.status === 0,
     status: run.status,
-    stdout: redactGitText((run.stdout ?? "").trim()),
+    // Keep the leading status column of `git status --porcelain` intact (trim leading spaces only via trimEnd).
+    stdout: redactGitText((run.stdout ?? "").trimEnd()),
     stderr: redactGitText((run.stderr ?? "").trim())
   };
 }

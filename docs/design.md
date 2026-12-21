@@ -115,7 +115,7 @@ Bonuses: Best Morning Report (AirPods 5 per member), best social post (Keychron)
 - **Tirion cost/limits overnight** → cheap model, per-unit budget, `--timeout`, exit 75 retry, local Ollama fallback.
 - **SonarQube PR analysis lag/NONE** → poll with backoff; timeout → re-trigger via empty commit; still NONE → `needs-human`, never merge blind.
 - **Our own gate red** → scan from hour 1; zero-issue target; fix through Tirion (doubles as Tirion story).
-- **Equivalent mutants (unfair survive)** → restrict operators to ROR/LCR/boolean-literal on newly covered lines; exclude tests from mutation; if Author can't kill after 2 rounds, reject honestly and report it.
+- **Equivalent mutants (unfair survive)** → restrict operators to ROR/LCR/boolean-literal on newly covered lines; exclude tests from mutation; if mutants still survive after the final pass, park the unit as `needs-human` with the surviving mutant's diff (weak test *or* equivalent mutant) and report it honestly — never merge, never accuse the test blindly.
 - **Flaky/slow target tests** → allowlist modules; per-run timeout; pin target repo.
 - **Log shorter than 6 h** → queue 2× expected; window enforced to 07:00 IST; re-scan on empty queue.
 - **Rules** → everything created inside the hackathon window (we are in it); no reused code; no staged demo — real kills, real restart.
@@ -133,3 +133,11 @@ Bonuses: Best Morning Report (AirPods 5 per member), best social post (Keychron)
 - Omega recipes 39 (crash-safe), 41 (nightly schedule), 45/46 (handoffs; planner/solver/verifier), 52 (supervise CLI workers), 53 (delegated worker admission).
 - Tirion automation: https://www.tirioncode.com/docs/automation ( `--prompt`, `--format result-json`, `--timeout`, `--resume`, exit 75).
 - SonarQube APIs: `api/qualitygates/project_status?projectKey=…&pullRequest=…`, `api/issues/search?componentKeys=…&pullRequest=…`.
+
+## 10. Build update (what actually shipped)
+
+- Implemented in `/opt/data/night-proof/fleet` (see its README): five Omega agent roles in a `defineWorkflow` graph with a real loop edge for the bounce; re-entrant tool steps; per-superstep checkpoints + per-mutant state; Tirion headless through Omega `SubagentSupervisor`; ts-morph mutator + Vitest runner; SonarQube/GitHub clients (cloud mode) and local gate stand-ins (local mode); morning report; Omega durable nightly schedule; crash-test script.
+- Queue: built from the sample testbed's `coverage-final.json` (64 units at first; expanding to ≥350 so a real shift fills the 6-hour window).
+- Live proof: one unit ran end-to-end with live Omega agents + real Tirion (33.6 s, 9 tests) → baseline green → 3/3 ROR mutants killed → gate OK → merged. A live 4-unit shift: 3 merged, 1 parked after a bounce.
+- Discovery: the single-mutant unit `titleCase` (`<=`→`<` on a length-1 word) is an **equivalent mutant** — both branches return the same string, so no test can kill it. Fleet behaviour changed: mutants still surviving after the final pass now park the unit as `needs-human` (weak test *or* equivalent mutant) instead of calling the test vacuous. `rejected` is reserved for a test that fails on unmutated source.
+- Everything runs with `NIGHT_PROOF_GATE=local` (proof gate real, Sonar/GitHub stand-ins) until credentials are wired; `NIGHT_PROOF_GATE=cloud` exercises real PR creation, SonarQube PR gate polling and GitHub merge.

@@ -7,7 +7,7 @@ import { note } from "./log.ts";
 import type { SpikeModel } from "./model.ts";
 import { TERMINAL_PHASES, type Phase } from "./types.ts";
 import { appendEvent, atomicWriteJson, loadState, readJsonLines, runsRoot, setPhase } from "./store.ts";
-import { loadQueue } from "./tools.ts";
+import { loadQueue, refreshQueue } from "./tools.ts";
 import { readCheckpoint, runUnit, type RunUnitResult } from "./workflow.ts";
 
 export const SHIFT_WINDOW_MS = 6.5 * 60 * 60 * 1000; // 00:30 → 07:00 IST
@@ -104,7 +104,10 @@ export function writeMorningReport(epochId: string, summary: ShiftSummary): stri
   lines.push(
     `Shift ${ist(summary.startedAt)}–${ist(summary.endedAt)} IST · ${hours} h ${String(minutes).padStart(2, "0")} m unattended · ${summary.attempted} units attempted · ${summary.merged} PRs merged · ${summary.needsHuman} needs-human · ${summary.rejected} rejected · status ${summary.status}`
   );
-  lines.push(`Tests written ${testsWritten} · proven by mutant kill ${testsProven} · rewritten after bounce ${testsRewritten} · rejected as vacuous ${testsRejected}`);
+  const parkedUnresolved = records.filter(
+    (entry) => entry.line.phase === "rejected" || (entry.line.phase === "needs-human" && (entry.rec?.history.filter((h) => h.phase === "needs-human" && h.note !== undefined).at(-1)?.note ?? "").includes("survived after"))
+  ).length;
+  lines.push(`Tests written ${testsWritten} · proven by mutant kill ${testsProven} · rewritten after bounce ${testsRewritten} · parked unresolved ${parkedUnresolved}`);
   lines.push(`Mutants injected ${injected} · killed ${killed} · survived ${survived} · invalid runs ${invalid}`);
 
   const merged = records.filter((entry) => entry.line.phase === "merged");
@@ -118,12 +121,17 @@ export function writeMorningReport(epochId: string, summary: ShiftSummary): stri
   );
 
   const needsYou = records.filter((entry) => entry.line.phase === "needs-human");
+  const triageReason = (entry: (typeof records)[number]): string => {
+    const rec = entry.rec;
+    const note = rec?.history.filter((h) => h.phase === "needs-human" && h.note !== undefined).at(-1)?.note;
+    return note ?? rec?.probe?.reason ?? rec?.gate?.issues.join("; ") ?? entry.line.note ?? "triage";
+  };
   lines.push(
     needsYou.length === 0
       ? "Needs you: (nothing)"
       : `Needs you: ${needsYou
           .slice(0, 6)
-          .map((entry) => `${entry.line.unitId} — ${entry.rec?.probe?.reason ?? entry.rec?.gate?.issues.join("; ") ?? entry.line.note ?? "triage"}`)
+          .map((entry) => `${entry.line.unitId} — ${triageReason(entry)}`)
           .join(" · ")}${needsYou.length > 6 ? ` · +${needsYou.length - 6} more` : ""}`
   );
 
@@ -161,7 +169,7 @@ export async function runShift(options: RunShiftOptions): Promise<ShiftSummary> 
 
   const startedAt = new Date().toISOString();
   const deadline = Date.now() + windowMs;
-  const queue = loadQueue().filter((unit) => options.unitIds === undefined || options.unitIds.includes(unit.unitId));
+  const queue = refreshQueue().filter((unit) => options.unitIds === undefined || options.unitIds.includes(unit.unitId));
   const killSwitch = join(runsRoot(), "KILL_SWITCH");
   const summary: ShiftSummary = {
     epochId,
