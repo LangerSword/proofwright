@@ -169,7 +169,7 @@ async function main(): Promise<void> {
       apiKeyEnv: "TIRION_NOUS_KEY",
       apiKey: llm.apiKey
     },
-    permissionMode: "fail-on-ask",
+    permissionMode: "allow-and-record",
     format: "result-json",
     quiet: true
   });
