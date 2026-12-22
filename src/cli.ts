@@ -124,12 +124,15 @@ async function commandShift(): Promise<void> {
         ? positiveNumber("window-minutes", flags["window-minutes"]) * 60_000
         : undefined;
   const maxUnits = flags["max-units"] === undefined ? undefined : nonNegativeInt("max-units", flags["max-units"]);
+  const parallel =
+    flags.parallel === undefined ? undefined : Math.min(8, Math.max(1, Math.floor(positiveNumber("parallel", flags.parallel))));
   const hold = flags.hold === "true" || flags.hold === "1";
   const summary = await runShift({
     epochId,
     model,
     ...(windowMs === undefined ? {} : { windowMs }),
     ...(maxUnits === undefined ? {} : { maxUnits }),
+    ...(parallel === undefined ? {} : { parallel }),
     ...(positional.length === 0 ? {} : { unitIds: positional }),
     ...(flags["crash-at"] === undefined ? {} : { crashAt: flags["crash-at"] }),
     hold
@@ -197,7 +200,7 @@ else {
   console.log(`usage:
   node src/cli.ts run      [unitId ...] [--mode auto|live|scripted] [--crash-at probe:2|author] [--root DIR]
   node src/cli.ts resume   [unitId ...] [--mode auto|live|scripted] [--root DIR]
-  node src/cli.ts shift    [unitId ...] [--epoch ID] [--window-minutes N|--window-ms N] [--max-units N] [--hold] [--crash-at probe:2|author] [--mode ...] [--root DIR]
+  node src/cli.ts shift    [unitId ...] [--epoch ID] [--window-minutes N|--window-ms N] [--max-units N] [--parallel N] [--hold] [--crash-at probe:2|author] [--mode ...] [--root DIR]
   node src/cli.ts schedule [--now ISO] [--mode auto|live|scripted] [--root DIR]
   node src/cli.ts inspect  [--root DIR]`);
 }

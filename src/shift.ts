@@ -50,6 +50,8 @@ export interface RunShiftOptions {
   hold?: boolean;
   /** Test seam: "probe:2" / "author" kills the process during a unit (passed to runUnit). */
   crashAt?: string;
+  /** Units processed at once, each on its own worktree/branch/PR (default 1; capped at 8). */
+  parallel?: number;
 }
 
 function shiftFile(epochId: string): string {
@@ -207,28 +209,38 @@ export async function runShift(options: RunShiftOptions): Promise<ShiftSummary> 
   appendEvent({ event: "shift.start", epochId, queue: queue.map((unit) => unit.unitId), windowMs });
   note(`shift ${epochId}: window open, ${windowMs} ms, queue [${queue.map((unit) => unit.unitId).join(", ")}]`);
 
-  for (const unit of queue) {
-    if (options.maxUnits !== undefined && summary.attempted >= options.maxUnits) {
-      summary.status = "window-closed";
-      appendEvent({ event: "shift.budget", epochId, reason: "maxUnits reached" });
-      break;
-    }
+  // Fan-out: `parallel` workers pull from the same queue. Every unit owns its worktree, branch, PR
+  // and checkpoints, so workers share no mutable state; all state and log writes below are
+  // synchronous in this single Node process, which keeps state.json consistent without a lock.
+  const parallel = Math.min(8, Math.max(1, Math.floor(options.parallel ?? 1)));
+  let nextIndex = 0;
+  let stop = false;
+
+  const attemptUnit = async (unit: Unit): Promise<void> => {
     const rec = loadState().units[unit.unitId];
     if (rec !== undefined && TERMINAL_PHASES.includes(rec.phase)) {
       summary.skipped += 1;
       summary.units.push({ ...unitLine(unit.unitId), note: "already done — skipped without touching its checkpoint" });
       note(`shift ${epochId}: skip ${unit.unitId} — ${rec.phase} (already done)`);
-      continue;
+      return;
+    }
+    if (existsSync(killSwitch)) {
+      if (!stop) note(`shift ${epochId}: kill switch present at ${killSwitch}; stopping after ${summary.attempted} unit(s)`);
+      summary.status = "kill-switch";
+      stop = true;
+      return;
     }
     if (Date.now() > deadline) {
       summary.status = "window-closed";
       note(`shift ${epochId}: window closed before ${unit.unitId}`);
-      break;
+      stop = true;
+      return;
     }
-    if (existsSync(killSwitch)) {
-      summary.status = "kill-switch";
-      note(`shift ${epochId}: kill switch present at ${killSwitch}; stopping after ${summary.attempted} unit(s)`);
-      break;
+    if (options.maxUnits !== undefined && summary.attempted >= options.maxUnits) {
+      summary.status = "window-closed";
+      appendEvent({ event: "shift.budget", epochId, reason: "maxUnits reached" });
+      stop = true;
+      return;
     }
 
     // Pre-screen: units with no mutable site in their uncovered lines can never be proven — park
@@ -240,7 +252,7 @@ export async function runShift(options: RunShiftOptions): Promise<ShiftSummary> 
       appendEvent({ event: "queue.prescreen", epochId, unitId: unit.unitId, verdict: "unverifiable", reason });
       summary.units.push({ unitId: unit.unitId, phase: "needs-human", verdict: "unverifiable", killRate: 0, passes: 0, note: reason });
       note(`shift ${epochId}: skip ${unit.unitId} — ${reason}`);
-      continue;
+      return;
     }
 
     summary.attempted += 1;
@@ -267,7 +279,18 @@ export async function runShift(options: RunShiftOptions): Promise<ShiftSummary> 
       summary.units.push({ ...unitLine(unit.unitId), phase: "needs-human", note: `run failed: ${message}` });
       note(`shift ${epochId}: unit ${unit.unitId} failed — ${message}`);
     }
-  }
+  };
+
+  const worker = async (): Promise<void> => {
+    while (!stop) {
+      const idx = nextIndex++;
+      if (idx >= queue.length) return;
+      await attemptUnit(queue[idx]!);
+    }
+  };
+  const workerCount = Math.min(parallel, Math.max(1, queue.length));
+  if (parallel > 1) note(`shift ${epochId}: fan-out enabled — ${workerCount} units in parallel (own worktree, branch and PR each)`);
+  await Promise.all(Array.from({ length: workerCount }, () => worker()));
 
   // Headline counts come from durable state for the whole queue, so a resumed shift reports every
   // terminal unit (including the ones skipped as already done in this process).
