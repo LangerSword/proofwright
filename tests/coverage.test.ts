@@ -140,7 +140,7 @@ describe.skipIf(!fs.existsSync(testbedDir))('coverage queue reader', () => {
   });
 
   it('loads from a coverage directory and detects the repo root', () => {
-    const dir = fs.mkdtempSync(path.join(testbedDir, '.nightproof-coverage-test-'));
+    const dir = fs.mkdtempSync(path.join(testbedDir, '.proofwright-coverage-test-'));
     try {
       fs.symlinkSync(fixtureJson, path.join(dir, 'coverage-final.json'));
       const units = loadCoverage(dir, { repoRoot: testbedDir });

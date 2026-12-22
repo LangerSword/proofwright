@@ -1,12 +1,12 @@
 ---
 title: "Project README"
 kicker: "Start here"
-description: "What Night Proof is, how the five-agent shift runs, quickstart, configuration and the honest list of limits."
+description: "What Proofwright is, how the five-agent shift runs, quickstart, configuration and the honest list of limits."
 order: 1
 ---
-## Night Proof — coverage you can trust by morning
+## Proofwright — coverage you can trust by morning
 
-**Night Proof** is a five-agent night-shift fleet that writes tests for uncovered code and only
+**Proofwright** is a five-agent night-shift fleet that writes tests for uncovered code and only
 keeps the ones **proven to bite**: every candidate test is run against a real bug (a mutant) injected
 into the newly covered lines. A test that still passes while the code is broken is bounced back or
 parked, never merged. Nothing merges without a SonarQube-green PR.
@@ -48,7 +48,7 @@ npm install
 # optional: cp .env.example .env and fill in your tokens (.env is gitignored and loaded by the CLI)
 
 # 1) keyless dry run on the sample testbed (fixture author + local gate)
-NIGHT_PROOF_AUTHOR_MODE=fixture NIGHT_PROOF_GATE=local \
+PROOFWRIGHT_AUTHOR_MODE=fixture PROOFWRIGHT_GATE=local \
   node src/cli.ts shift np-src-pricing-shipping-L6-L11 --mode scripted --epoch demo --root runs-demo
 
 # 2) real run: Omega's live agents + Tirion writes the tests
@@ -69,36 +69,36 @@ The target repo and its coverage file default to `../target-testbed` (the bundle
 deterministic TypeScript library with Vitest tests and half-covered modules). Point them anywhere:
 
 ```bash
-export NIGHT_PROOF_TARGET=/path/to/your/repo
-export NIGHT_PROOF_COVERAGE=/path/to/your/repo/coverage/coverage-final.json
+export PROOFWRIGHT_TARGET=/path/to/your/repo
+export PROOFWRIGHT_COVERAGE=/path/to/your/repo/coverage/coverage-final.json
 ```
 
 ## Configuration
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `NIGHT_PROOF_TARGET` | `../target-testbed` | target repo (a fork, your project, or the testbed) |
-| `NIGHT_PROOF_COVERAGE` | `&lt;target&gt;/coverage/coverage-final.json` | Istanbul/v8 coverage that builds the unit queue |
-| `NIGHT_PROOF_AUTHOR_MODE` | `tirion` | `tirion` (real) or `fixture` (keyless tests/crash rehearsal) |
-| `NIGHT_PROOF_GATE` | auto | `local` (proof gate + simulated Sonar) or `cloud` (real SonarQube + GitHub) |
+| `PROOFWRIGHT_TARGET` | `../target-testbed` | target repo (a fork, your project, or the testbed) |
+| `PROOFWRIGHT_COVERAGE` | `&lt;target&gt;/coverage/coverage-final.json` | Istanbul/v8 coverage that builds the unit queue |
+| `PROOFWRIGHT_AUTHOR_MODE` | `tirion` | `tirion` (real) or `fixture` (keyless tests/crash rehearsal) |
+| `PROOFWRIGHT_GATE` | auto | `local` (proof gate + simulated Sonar) or `cloud` (real SonarQube + GitHub) |
 | `SONAR_TOKEN`, `SONAR_PROJECT_KEY`, `SONAR_HOST_URL` | — | SonarQube Cloud credentials (cloud mode) |
 | `GITHUB_TOKEN`, `GITHUB_REPO` (`owner/name`) | — | GitHub PAT + target repo (cloud mode) |
-| `NIGHT_PROOF_BASE_BRANCH` | `main` | base branch PRs target |
-| `NIGHT_PROOF_LLM_BASE_URL`, `NIGHT_PROOF_LLM_KEY` | — | OpenAI-compatible model endpoint for Tirion; if unset, read from `NIGHT_PROOF_LLM_KEY_FILE` or `$NIGHT_PROOF_AUTH_JSON` (`providers.nous`) |
-| `NIGHT_PROOF_LLM_MODEL` | `deepseek/deepseek-v4.1-flash-1214` | model id for both Omega agents and Tirion |
-| `NIGHT_PROOF_RUNS` | `./runs` | durable state root (state.json, checkpoints, JSONL log, worktrees) |
-| `NIGHT_PROOF_AUTH_JSON` | `/opt/data/auth.json` | Hermes/Nous auth file used when no explicit LLM env is set |
+| `PROOFWRIGHT_BASE_BRANCH` | `main` | base branch PRs target |
+| `PROOFWRIGHT_LLM_BASE_URL`, `PROOFWRIGHT_LLM_KEY` | — | OpenAI-compatible model endpoint for Tirion; if unset, read from `PROOFWRIGHT_LLM_KEY_FILE` or `$PROOFWRIGHT_AUTH_JSON` (`providers.nous`) |
+| `PROOFWRIGHT_LLM_MODEL` | `deepseek/deepseek-v4.1-flash-1214` | model id for both Omega agents and Tirion |
+| `PROOFWRIGHT_RUNS` | `./runs` | durable state root (state.json, checkpoints, JSONL log, worktrees) |
+| `PROOFWRIGHT_AUTH_JSON` | `/opt/data/auth.json` | Hermes/Nous auth file used when no explicit LLM env is set |
 | `TIRION_BIN` | `/opt/data/.local/bin/tirion` or `tirion` | Tirion CLI path |
 
 **Local vs cloud gate.** In `local` mode the proof gate is fully real; only the SonarQube PR gate
 and GitHub merge are stand-ins (a `runs/&lt;unitId&gt;/pr.json` artifact, PR numbers from counters). In
-`cloud` mode, each Author pass commits and pushes `nightproof/&lt;unitId&gt;` (the worktree keeps the
+`cloud` mode, each Author pass commits and pushes `proofwright/&lt;unitId&gt;` (the worktree keeps the
 target's git history, so the branch starts at `main` and GitHub can build the PR), opens a PR, the
 Gatekeeper polls `/api/qualitygates/project_status?projectKey=…&pullRequest=…` until it reports `OK`
 (a failure fetches the PR's issues and parks the unit as `needs-human` with them — the one fix round
 is not wired yet), and `merge_pr` uses the GitHub API and re-reads the PR to confirm the merge.
 Auto-detect picks `cloud` only when `SONAR_TOKEN`, `GITHUB_TOKEN` and `GITHUB_REPO` are all set;
-otherwise it runs `local` (set `NIGHT_PROOF_GATE=cloud` to force cloud).
+otherwise it runs `local` (set `PROOFWRIGHT_GATE=cloud` to force cloud).
 
 ## What is in here
 
@@ -106,7 +106,7 @@ otherwise it runs `local` (set `NIGHT_PROOF_GATE=cloud` to force cloud).
 |---|---|
 | `src/workflow.ts` | the per-unit state machine as an Omega `defineWorkflow` graph (branch + loop edges) |
 | `src/tools.ts` | re-entrant tool steps: `author_tests`, `plan_mutants`, `run_mutants`, `gate_check`, `merge_pr`, `reject_unit`, `chronicle` |
-| `src/roles.ts`, `playbook/NIGHTPROOF.md` | the five roles as Omega agents; frozen role cores + repo playbook |
+| `src/roles.ts`, `playbook/PROOFWRIGHT.md` | the five roles as Omega agents; frozen role cores + repo playbook |
 | `src/workers/tirion.ts`, `src/workers/tirion-entry.ts` | tested Tirion headless wrapper (`--prompt @file --format result-json`, exit codes, `--resume`) and the shell-worker entry the Author runs under Omega's `SubagentSupervisor` |
 | `src/core/` | coverage → unit queue, ts-morph mutation engine (ROR/LCR/BOL), Vitest runner, proof orchestrator |
 | `src/gates/` | SonarQube Cloud REST client, GitHub REST client (no gh CLI), git helpers |
@@ -163,7 +163,7 @@ engineered from Hermes' source (`docs/hermes-deep-teardown.md`, with file:line c
   subagents and `continue` semantics);
 - **checkpointed handoffs**: per-superstep checkpoints + per-mutant state; the morning report is the
   human handoff summary (from Hermes' compaction handoff);
-- **narrow memory, indexed skills**: repo conventions live in `playbook/NIGHTPROOF.md`, loaded by
+- **narrow memory, indexed skills**: repo conventions live in `playbook/PROOFWRIGHT.md`, loaded by
   the roles that need it, patched with lessons after each shift.
 
 ## Evidence

@@ -1,8 +1,8 @@
-// Environment-driven configuration for Night Proof.
+// Environment-driven configuration for Proofwright.
 //
 // Local mode (default when no credentials are present): the target repo is a local directory,
 // the coding agent is Tirion, mutation proof is real, and SonarQube/GitHub are stand-ins.
-// Cloud mode (NIGHT_PROOF_GATE=cloud): SonarQube PR gate + GitHub PR/merge are real, driven by
+// Cloud mode (PROOFWRIGHT_GATE=cloud): SonarQube PR gate + GitHub PR/merge are real, driven by
 // GITHUB_TOKEN, GITHUB_REPO, SONAR_TOKEN, SONAR_PROJECT_KEY and SONAR_HOST_URL.
 import { existsSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -45,12 +45,12 @@ function positiveNumberEnv(name: string, fallback: number): number {
 }
 
 export function loadConfig(): FleetConfig {
-  const targetDir = resolve(envStr("NIGHT_PROOF_TARGET") ?? join(FLEET_ROOT, "..", "target-testbed"));
-  const coveragePath = resolve(envStr("NIGHT_PROOF_COVERAGE") ?? join(targetDir, "coverage", "coverage-final.json"));
+  const targetDir = resolve(envStr("PROOFWRIGHT_TARGET") ?? join(FLEET_ROOT, "..", "target-testbed"));
+  const coveragePath = resolve(envStr("PROOFWRIGHT_COVERAGE") ?? join(targetDir, "coverage", "coverage-final.json"));
   const sonarToken = envStr("SONAR_TOKEN");
   const githubToken = envStr("GITHUB_TOKEN");
   const githubRepo = envStr("GITHUB_REPO");
-  const requested = envStr("NIGHT_PROOF_GATE");
+  const requested = envStr("PROOFWRIGHT_GATE");
   const gateMode: GateMode =
     requested === "cloud" || requested === "local"
       ? requested
@@ -60,17 +60,17 @@ export function loadConfig(): FleetConfig {
   return {
     targetDir,
     coveragePath,
-    baseBranch: envStr("NIGHT_PROOF_BASE_BRANCH") ?? "main",
+    baseBranch: envStr("PROOFWRIGHT_BASE_BRANCH") ?? "main",
     gateMode,
-    authorMode: envStr("NIGHT_PROOF_AUTHOR_MODE") === "fixture" ? "fixture" : "tirion",
+    authorMode: envStr("PROOFWRIGHT_AUTHOR_MODE") === "fixture" ? "fixture" : "tirion",
     sonarToken,
     sonarHostUrl: envStr("SONAR_HOST_URL") ?? "https://sonarcloud.io",
     sonarProjectKey: envStr("SONAR_PROJECT_KEY"),
     githubToken,
     githubRepo,
-    gatePollTimeoutMs: positiveNumberEnv("NIGHT_PROOF_GATE_TIMEOUT_MS", 300_000),
-    gatePollIntervalMs: positiveNumberEnv("NIGHT_PROOF_GATE_POLL_MS", 10_000),
-    authorTimeoutMs: positiveNumberEnv("NIGHT_PROOF_AUTHOR_TIMEOUT_MS", 420_000)
+    gatePollTimeoutMs: positiveNumberEnv("PROOFWRIGHT_GATE_TIMEOUT_MS", 300_000),
+    gatePollIntervalMs: positiveNumberEnv("PROOFWRIGHT_GATE_POLL_MS", 10_000),
+    authorTimeoutMs: positiveNumberEnv("PROOFWRIGHT_AUTHOR_TIMEOUT_MS", 420_000)
   };
 }
 

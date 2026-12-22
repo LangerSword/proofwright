@@ -3,7 +3,7 @@ import { url } from "../lib/url";
 const faqs = [
   {
     q: "What exactly gets merged?",
-    a: "<p>A test file under <code>test/nightproof/</code> and the unit’s evidence under <code>.nightproof/</code> — nothing else. Before any commit, edits outside those paths are reverted; a branch is pushed and a pull request opened only when the SonarQube gate passes.</p>",
+    a: "<p>A test file under <code>test/proofwright/</code> and the unit’s evidence under <code>.proofwright/</code> — nothing else. Before any commit, edits outside those paths are reverted; a branch is pushed and a pull request opened only when the SonarQube gate passes.</p>",
   },
   {
     q: "What happens when a mutant survives?",
@@ -14,7 +14,7 @@ const faqs = [
     a: "<p>Pre-screen parks 83 units whose uncovered lines contain no mutable site — nothing a test could kill — before an author pass is spent on them. The 284 remaining units are the provable queue.</p>",
   },
   {
-    q: "Does Night Proof need SonarQube and GitHub?",
+    q: "Does Proofwright need SonarQube and GitHub?",
     a: "<p>For the cloud gate, yes: a SonarQube token and project key, plus a GitHub token with repository access. In local mode the same interfaces run against a local gate and fixture pull request, so the whole pipeline runs without credentials — and the site says which mode produced each result.</p>",
   },
   {
@@ -23,7 +23,7 @@ const faqs = [
   },
   {
     q: "Is my repository code safe?",
-    a: "<p>Target tests run with an allowlisted environment; tokens travel through <code>GIT_ASKPASS</code>, never argv or logs. Every role prompt treats repo content as data, and worktree edits are confined to <code>test/</code> and <code>.nightproof/</code>.</p>",
+    a: "<p>Target tests run with an allowlisted environment; tokens travel through <code>GIT_ASKPASS</code>, never argv or logs. Every role prompt treats repo content as data, and worktree edits are confined to <code>test/</code> and <code>.proofwright/</code>.</p>",
   },
 ];
 ---

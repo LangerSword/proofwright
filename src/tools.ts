@@ -3,7 +3,7 @@
 // process died.
 //
 // Integration map:
-//   Scout queue      -> @nightproof core coverage reader over the target's coverage-final.json
+//   Scout queue      -> @proofwright core coverage reader over the target's coverage-final.json
 //   Author           -> Omega SubagentSupervisor -> Tirion headless (src/workers/tirion-entry.ts)
 //   Adversary        -> ts-morph mutator + Vitest runner from src/core/*
 //   Gatekeeper       -> SonarQube PR gate + GitHub merge in cloud mode; proof gate always
@@ -57,7 +57,7 @@ function armExternalKill(delayMs: number): void {
   child.unref();
 }
 
-const WORKTREE_SKIP = new Set(["node_modules", "coverage", "dist", ".nightproof"]);
+const WORKTREE_SKIP = new Set(["node_modules", "coverage", "dist", ".proofwright"]);
 
 /** Scout's artifact: the ranked coverage-gap queue over the target repo. */
 function buildQueue(): Unit[] {
@@ -131,7 +131,7 @@ export function refreshQueue(): Unit[] {
  * pass's file, never the test a later pass recorded. This is what makes the Author step re-entrant. */
 export function testFileFor(unitId: string, pass: number): string {
   assertSafeUnitId(unitId);
-  return `test/nightproof/${unitId}.pass${pass}.test.ts`;
+  return `test/proofwright/${unitId}.pass${pass}.test.ts`;
 }
 
 function copyTree(src: string, dest: string, options: { keepGit?: boolean } = {}): void {
@@ -157,7 +157,7 @@ function copyTree(src: string, dest: string, options: { keepGit?: boolean } = {}
 export function ensureWorktree(unit: Unit): string {
   const cfg = loadConfig();
   const dir = join(runsRoot(), "worktrees", unit.unitId);
-  const marker = join(dir, ".nightproof", "worktree.json");
+  const marker = join(dir, ".proofwright", "worktree.json");
   if (!existsSync(marker)) {
     mkdirSync(dirname(dir), { recursive: true });
     // keepGit: the unit branch must share history with `main`, or a PR cannot be built from it.
@@ -189,7 +189,7 @@ export function revertIllegalPaths(worktree: string, paths: string[]): void {
 }
 
 export function isAllowedChange(path: string): boolean {
-  return path.startsWith("test/") || path === ".nightproof" || path.startsWith(".nightproof/");
+  return path.startsWith("test/") || path === ".proofwright" || path.startsWith(".proofwright/");
 }
 
 function parseCliJson(record: SubagentSessionRecord): Record<string, unknown> | undefined {
@@ -297,11 +297,11 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
           note(`crash.injected: external SIGKILL in 300 ms during author pass ${pass} (while the fixture author is in flight)`);
           armExternalKill(300);
         }
-        const fixtureDelayMs = Number(process.env.NIGHT_PROOF_FIXTURE_DELAY_MS ?? 0);
+        const fixtureDelayMs = Number(process.env.PROOFWRIGHT_FIXTURE_DELAY_MS ?? 0);
         if (fixtureDelayMs > 0) await sleep(fixtureDelayMs);
         mkdirSync(dirname(join(worktree, testFile)), { recursive: true });
         writeFileSync(join(worktree, testFile), readFileSync(fixture, "utf8"));
-        commitPaths(worktree, [testFile, ...previousTestFiles(unitId, pass)], `test(nightproof): cover ${unitId} (pass ${pass})`);
+        commitPaths(worktree, [testFile, ...previousTestFiles(unitId, pass)], `test(proofwright): cover ${unitId} (pass ${pass})`);
         const pr = await ensurePullRequest(unitId, worktree, testFile);
         updateUnit(unitId, (r) => {
           r.author = { passes: pass, testFile, instruction: effectiveInstruction, ...(pr === undefined ? {} : { pr }) };
@@ -320,11 +320,11 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
       const storePath = join(runsRoot(), "subagent-sessions.json");
       const supervisor = new SubagentSupervisor({
         store: new FileSubagentSessionStore(storePath),
-        supervisorId: "night-proof-author"
+        supervisorId: "proofwright-author"
       });
       try {
         // A previous process may have died holding a "running" session; mark those failed first.
-        await supervisor.sweepStaleSessions("night-proof: author supervisor restarted before the session completed");
+        await supervisor.sweepStaleSessions("proofwright: author supervisor restarted before the session completed");
         const sessions = await supervisor.list();
         const done = sessions
           .filter((s) => s.metadata?.unitId === unitId && s.metadata?.pass === pass && s.status === "succeeded")
@@ -342,17 +342,17 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
         }
 
         const profileEnv: Record<string, string> = {
-          NIGHT_PROOF_AUTHOR_TIMEOUT_MS: String(cfg.authorTimeoutMs),
+          PROOFWRIGHT_AUTHOR_TIMEOUT_MS: String(cfg.authorTimeoutMs),
           ...(process.env.TIRION_BIN === undefined ? {} : { TIRION_BIN: process.env.TIRION_BIN }),
-          ...(process.env.NIGHT_PROOF_LLM_BASE_URL === undefined ? {} : { NIGHT_PROOF_LLM_BASE_URL: process.env.NIGHT_PROOF_LLM_BASE_URL }),
-          ...(process.env.NIGHT_PROOF_LLM_MODEL === undefined ? {} : { NIGHT_PROOF_LLM_MODEL: process.env.NIGHT_PROOF_LLM_MODEL }),
-          ...(process.env.NIGHT_PROOF_LLM_KEY_FILE === undefined ? {} : { NIGHT_PROOF_LLM_KEY_FILE: process.env.NIGHT_PROOF_LLM_KEY_FILE }),
-          ...(process.env.NIGHT_PROOF_AUTH_JSON === undefined ? {} : { NIGHT_PROOF_AUTH_JSON: process.env.NIGHT_PROOF_AUTH_JSON })
+          ...(process.env.PROOFWRIGHT_LLM_BASE_URL === undefined ? {} : { PROOFWRIGHT_LLM_BASE_URL: process.env.PROOFWRIGHT_LLM_BASE_URL }),
+          ...(process.env.PROOFWRIGHT_LLM_MODEL === undefined ? {} : { PROOFWRIGHT_LLM_MODEL: process.env.PROOFWRIGHT_LLM_MODEL }),
+          ...(process.env.PROOFWRIGHT_LLM_KEY_FILE === undefined ? {} : { PROOFWRIGHT_LLM_KEY_FILE: process.env.PROOFWRIGHT_LLM_KEY_FILE }),
+          ...(process.env.PROOFWRIGHT_AUTH_JSON === undefined ? {} : { PROOFWRIGHT_AUTH_JSON: process.env.PROOFWRIGHT_AUTH_JSON })
         };
         const profile = createShellSubagentProfile({
           id: "tirion-author",
           name: "Tirion headless coding agent",
-          description: "Sonar's Tirion CLI writing one test file for Night Proof",
+          description: "Sonar's Tirion CLI writing one test file for Proofwright",
           command: process.execPath,
           args: [join(FLEET_ROOT, "src", "workers", "tirion-entry.ts"), worktree],
           env: profileEnv,
@@ -381,7 +381,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
           metadata: { unitId, pass, role: "author" },
           parent: { agentId: "author", workflowNodeId: "author_tests" }
         });
-        note(`author ${unitId} pass ${pass}: Tirion session ${session.id} started under supervisor night-proof-author`);
+        note(`author ${unitId} pass ${pass}: Tirion session ${session.id} started under supervisor proofwright-author`);
         const finished = await supervisor.wait(session.id);
         const cli = parseCliJson(finished);
         if (finished.status !== "succeeded" || cli?.ok !== true) {
@@ -399,7 +399,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
         if (!existsSync(join(worktree, testFile))) {
           throw new Error(`tirion finished without writing ${testFile}`);
         }
-        commitPaths(worktree, [testFile, ...previousTestFiles(unitId, pass)], `test(nightproof): cover ${unitId} (pass ${pass})`);
+        commitPaths(worktree, [testFile, ...previousTestFiles(unitId, pass)], `test(proofwright): cover ${unitId} (pass ${pass})`);
         const pr = await ensurePullRequest(unitId, worktree, testFile);
         updateUnit(unitId, (r) => {
           r.author = { passes: pass, testFile, sessionId: finished.id, instruction: effectiveInstruction, ...(cli === undefined ? {} : { cli }), ...(pr === undefined ? {} : { pr }) };
@@ -432,8 +432,8 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
     const created = await gh.createPR({
       head: branch,
       base: cfg.baseBranch,
-      title: `test(nightproof): prove ${unitId}`,
-      body: `Night Proof unit \`${unitId}\`.\n\n- tests file: \`${testFile}\`\n- every merge is gated by proof evidence and the SonarQube quality gate.\n\n_Generated and verified overnight by the Night Proof fleet._`
+      title: `test(proofwright): prove ${unitId}`,
+      body: `Proofwright unit \`${unitId}\`.\n\n- tests file: \`${testFile}\`\n- every merge is gated by proof evidence and the SonarQube quality gate.\n\n_Generated and verified overnight by the Proofwright fleet._`
     });
     const pr = { number: created.pr.number, branch, merged: false };
     updateUnit(unitId, (r) => {
@@ -642,7 +642,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
       if (probe !== undefined && validResults.some((result) => !result.killed)) issues.push("S5999: a valid mutant survived");
 
       let sonarStatus: string | undefined;
-      let projectKey = "night-proof-target";
+      let projectKey = "proofwright-target";
       let issuesFromSonar: string[] = [];
       if (cfg.gateMode === "cloud") {
         projectKey = cfg.sonarProjectKey ?? "(unset SONAR_PROJECT_KEY)";
@@ -684,7 +684,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
             issues.push(`S0000: SonarQube PR gate ${status.status}${reason === "" ? "" : ` — ${reason}`}${issuesFromSonar.length === 0 ? "" : ` — ${issuesFromSonar.join("; ")}`}${pollError === undefined ? "" : ` — ${pollError}`}`);
           }
         }
-      } else if (process.env.NIGHT_PROOF_SIMULATE_GATE_FAIL?.split(",").includes(unitId) === true) {
+      } else if (process.env.PROOFWRIGHT_SIMULATE_GATE_FAIL?.split(",").includes(unitId) === true) {
         issues.push("S9999: simulated SonarQube PR gate failure (local mode)");
       }
 
@@ -733,7 +733,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
         const gh: GitHubClient = createGitHubClient({ token: cfg.githubToken, repo: cfg.githubRepo });
         const result = await gh.mergePR({
           pullNumber: rec.pr.number,
-          commitTitle: `test(nightproof): prove ${unitId}`,
+          commitTitle: `test(proofwright): prove ${unitId}`,
           commitMessage: `Proof: ${rec.probe?.verdict ?? "unknown"} · ${rec.probe?.results.filter((r) => r.killed).length ?? 0}/${rec.probe?.results.filter((r) => r.invalid !== true).length ?? 0} mutants killed · SonarQube gate ${rec.gate?.status ?? "?"}`
         });
         const after = await gh.getPR({ pullNumber: rec.pr.number });

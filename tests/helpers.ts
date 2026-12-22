@@ -4,7 +4,7 @@ import path from 'node:path';
 
 /** Create a throwaway repo in the OS temp dir for tests. */
 export function makeTempRepo(files: Record<string, string>): string {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'nightproof-test-repo-'));
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'proofwright-test-repo-'));
   for (const [rel, content] of Object.entries(files)) {
     const target = path.join(dir, rel);
     fs.mkdirSync(path.dirname(target), { recursive: true });

@@ -1,6 +1,6 @@
-# Night Proof core engine
+# Proofwright core engine
 
-Self-contained core for the Night Proof fleet, built in this container (Node v26.15.1, npm 12.2.2). No network, timers or randomness are needed at runtime — only local `vitest` binaries in the target repo.
+Self-contained core for the Proofwright fleet, built in this container (Node v26.15.1, npm 12.2.2). No network, timers or randomness are needed at runtime — only local `vitest` binaries in the target repo.
 
 ## Layout
 

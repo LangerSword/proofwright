@@ -7,9 +7,9 @@
       "phase": "merged",
       "author": {
         "passes": 1,
-        "testFile": "test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts",
+        "testFile": "test/proofwright/np-src-pricing-shipping-L6-L11.pass1.test.ts",
         "sessionId": "subagent_session_1ff3c6e2-c207-4446-8ce7-3eeaf0e2a3f8",
-        "instruction": "Read `src/pricing/shipping.ts` lines 6–11 (blob `e19a7a4086bb5863`). Write `test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts` (imports via `../../src/pricing/shipping`), asserting only public behavior. Pin every numeric/string threshold at exactly T and T−1; assert exact return value per branch; exercise each side of every `||`/`&&` independently; cover every early return. No `typeof`-only assertions. Tests only — never edit `src/`. Report every literal found and the boundary cases chosen.",
+        "instruction": "Read `src/pricing/shipping.ts` lines 6–11 (blob `e19a7a4086bb5863`). Write `test/proofwright/np-src-pricing-shipping-L6-L11.pass1.test.ts` (imports via `../../src/pricing/shipping`), asserting only public behavior. Pin every numeric/string threshold at exactly T and T−1; assert exact return value per branch; exercise each side of every `||`/`&&` independently; cover every early return. No `typeof`-only assertions. Tests only — never edit `src/`. Report every literal found and the boundary cases chosen.",
         "cli": {
           "ok": true,
           "outcome": "completed",
@@ -17,9 +17,9 @@
           "exitClassification": "success",
           "sessionId": "sess_8c22166a64557433",
           "durationMs": 33609,
-          "testFile": "test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts",
+          "testFile": "test/proofwright/np-src-pricing-shipping-L6-L11.pass1.test.ts",
           "testFileExists": true,
-          "finalText": "UNIT_ID: np-src-pricing-shipping-L6-L11\nTESTS_FILE: test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts\nTEST_CASES_ADDED: 9\nTEST_EXIT_CODE: 0\nSRC_TOUCHED: no\nBLOCKED: no\nNOTES: Literals in `src/pricing/shipping.ts` lines 6–11: `0` (error boundary `orderCents < 0`), `RangeError` message `'orderCents must be >= 0'`, base `599`, threshold `5000` (base `0`), threshold `2000` (base `299`), express increment `999`, default `express = false`. Boundaries pinned at T and T−1: `-1`/`-100` vs `0`; `1999` vs `2000`; `4999` vs `5000`; also `5001`/`10000`. Each branch asserted with exact return values for both `express=false` (and omitted default) and `express=true`: 599 vs 299 vs 0, plus 999 added → 1598 / 1298 / 999. No unreachable branches. `npx tsc --noEmit` passes; `git status --porcelain` shows only the new `test/nightproof/` directory plus pre-existing untracked `.nightproof/`.",
+          "finalText": "UNIT_ID: np-src-pricing-shipping-L6-L11\nTESTS_FILE: test/proofwright/np-src-pricing-shipping-L6-L11.pass1.test.ts\nTEST_CASES_ADDED: 9\nTEST_EXIT_CODE: 0\nSRC_TOUCHED: no\nBLOCKED: no\nNOTES: Literals in `src/pricing/shipping.ts` lines 6–11: `0` (error boundary `orderCents < 0`), `RangeError` message `'orderCents must be >= 0'`, base `599`, threshold `5000` (base `0`), threshold `2000` (base `299`), express increment `999`, default `express = false`. Boundaries pinned at T and T−1: `-1`/`-100` vs `0`; `1999` vs `2000`; `4999` vs `5000`; also `5001`/`10000`. Each branch asserted with exact return values for both `express=false` (and omitted default) and `express=true`: 599 vs 299 vs 0, plus 999 added → 1598 / 1298 / 999. No unreachable branches. `npx tsc --noEmit` passes; `git status --porcelain` shows only the new `test/proofwright/` directory plus pre-existing untracked `.proofwright/`.",
           "usage": {
             "turn": {
               "input_tokens": 71535,
@@ -127,7 +127,7 @@
             "killed": true,
             "exitCode": 1,
             "digest": "48930b4101a460dd",
-            "testFile": "test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts",
+            "testFile": "test/proofwright/np-src-pricing-shipping-L6-L11.pass1.test.ts",
             "status": "killed",
             "invalid": false,
             "operator": "ROR"
@@ -141,7 +141,7 @@
             "killed": true,
             "exitCode": 1,
             "digest": "56dd0d3defbcd7d0",
-            "testFile": "test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts",
+            "testFile": "test/proofwright/np-src-pricing-shipping-L6-L11.pass1.test.ts",
             "status": "killed",
             "invalid": false,
             "operator": "ROR"
@@ -155,7 +155,7 @@
             "killed": true,
             "exitCode": 1,
             "digest": "dad176d303d19a19",
-            "testFile": "test/nightproof/np-src-pricing-shipping-L6-L11.pass1.test.ts",
+            "testFile": "test/proofwright/np-src-pricing-shipping-L6-L11.pass1.test.ts",
             "status": "killed",
             "invalid": false,
             "operator": "ROR"
@@ -177,12 +177,12 @@
         "status": "OK",
         "issues": [],
         "checkedAt": "2026-12-21T11:42:57.547Z",
-        "projectKey": "night-proof-target",
+        "projectKey": "proofwright-target",
         "mode": "local"
       },
       "pr": {
         "number": 101,
-        "branch": "nightproof/np-src-pricing-shipping-L6-L11",
+        "branch": "proofwright/np-src-pricing-shipping-L6-L11",
         "merged": true,
         "mergedAt": "2026-12-21T11:42:57.551Z"
       }

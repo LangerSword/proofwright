@@ -440,7 +440,7 @@ export function createSonarClient(options: SonarClientOptions = {}): SonarClient
   const headers: Record<string, string> = {
     Authorization: authHeader,
     Accept: 'application/json',
-    'User-Agent': 'night-proof-gates/0.1.0',
+    'User-Agent': 'proofwright-gates/0.1.0',
   };
 
   const fetchImpl: typeof fetch =

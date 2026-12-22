@@ -4,22 +4,22 @@ kicker: "Product"
 description: "The problem, the landscape, fourteen functional requirements, architecture, data model and the scoring map."
 order: 2
 ---
-## Night Proof — Product Requirements Document
+## Proofwright — Product Requirements Document
 
 | | |
 |---|---|
-| **Product** | Night Proof — a mutation-verified test crew that works the night shift |
+| **Product** | Proofwright — a mutation-verified test crew that works the night shift |
 | **Event** | WeMakeDevs Night Shift (Sonar × Future AGI), Dec 17–23 2026 [1] |
 | **Version** | 1.0 — 21 Dec 2026 |
 | **Status** | Built and working in local mode; cloud gate pending credentials |
-| **Owners** | Night Proof team |
+| **Owners** | Proofwright team |
 | **Companion docs** | `DESIGN.md` (design + storyboard), `docs/SECURITY.md`, `docs/verification-report.md`, `docs/hermes-deep-teardown.md`, `docs/rea-hermes-client.md` |
 
 ---
 
 ## 1. Summary
 
-Night Proof is a five-agent fleet that runs overnight, writes tests for genuinely uncovered code,
+Proofwright is a five-agent fleet that runs overnight, writes tests for genuinely uncovered code,
 and **proves each test bites** by injecting a real bug (a mutant) into the lines it covers. A test
 that still passes while the code is broken is rejected. Nothing merges without the proof and a
 green SonarQube PR gate. In the morning a human reads one honest report: what merged, what was
@@ -40,12 +40,12 @@ as Stryker run a developer-initiated mutation campaign and report a mutation sco
 Stryker supports JS/TS, C# and Scala with more than 30 mutators [14][15]. What none of them do is
 **close the loop unattended**: find the gaps, write the tests, prove each one against mutants, bounce
 the weak ones, and merge only what is proven and gate-green — by morning, without a human in the
-middle. That is the gap Night Proof fills, and it is what Night Shift asks for: "pick a boring chore
+middle. That is the gap Proofwright fills, and it is what Night Shift asks for: "pick a boring chore
 developers hate … a small team of AI agents that does it overnight … the hard part is trusting what
 they did while nobody was watching" [1].
 
 The equivalent-mutant problem is real and unavoidable: a mutant can be syntactically different yet
-behaviourally identical, and detecting equivalence is undecidable in general [17]. Night Proof does
+behaviourally identical, and detecting equivalence is undecidable in general [17]. Proofwright does
 not pretend otherwise — it parks a unit whose mutants still survive after the last pass as
 `needs-human`, labelled *weak test or equivalent mutant*.
 
@@ -54,8 +54,8 @@ not pretend otherwise — it parks a unit whose mutants still survive after the 
 | Area | What exists | What is missing → what we do |
 |---|---|---|
 | Hackathon brief | Night Shift: build with Tirion, run agents on Omega, SonarQube gate on main, ≥6 h unattended log, ≤3 min demo with pull-the-plug test [1][2] | Scoring explicitly rewards "agents hand every code change to Tirion and nothing merges until SonarQube passes it" [1] — we make that the product rule |
-| Mutation testing tools | Stryker: 30+ mutators, JS/TS, C#, Scala; full-repo campaigns, mutation score report [14][15] | They measure your tests; they do not write them or triage them into PRs. Night Proof writes, proves, bounces and gates |
-| SonarQube test smells | `S2699` tests should include assertions; `S2187` test files should contain a test [18] | Static smell ≠ behaviour. Night Proof's Adversary is the behavioural complement: assertions must **kill** a mutant |
+| Mutation testing tools | Stryker: 30+ mutators, JS/TS, C#, Scala; full-repo campaigns, mutation score report [14][15] | They measure your tests; they do not write them or triage them into PRs. Proofwright writes, proves, bounces and gates |
+| SonarQube test smells | `S2699` tests should include assertions; `S2187` test files should contain a test [18] | Static smell ≠ behaviour. Proofwright's Adversary is the behavioural complement: assertions must **kill** a mutant |
 | Research | Mutation testing surveyed for three decades [16]; equivalent mutants undecidable [17] | Tooling accepts the equivalent-mutant limitation; our fleet handles it with an explicit parked state rather than blaming the test |
 | Agent runtime | Omega: durable workflows, checkpoints, CLI-worker supervision, schedules [9][10][7][8]; Tirion headless automation [6] | Nothing off-the-shelf is a proof-gated test crew; we assemble one from these primitives |
 
@@ -88,7 +88,7 @@ not pretend otherwise — it parks a unit whose mutants still survive after the 
 
 ## 6. User stories and acceptance criteria
 
-1. **Queue from coverage.** *As a maintainer*, I point Night Proof at my repo and its coverage file,
+1. **Queue from coverage.** *As a maintainer*, I point Proofwright at my repo and its coverage file,
    and it produces a ranked list of uncovered units.
    **Given** a `coverage-final.json`, **when** Scout runs, **then** the queue has one entry per
    contiguous uncovered range, each with a stable id and a source hash.
@@ -133,7 +133,7 @@ not pretend otherwise — it parks a unit whose mutants still survive after the 
 | FR-11 | Nightly schedule via Omega durable-task (daily, dedupe, worker drain) | schedule test: plan #1 queued=1, plan #2 alreadyQueued=1 |
 | FR-12 | Cloud branch/PR: per-unit branch, lease-protected push, one PR per unit | push path verified against a local bare repo; GitHub live unverified |
 | FR-13 | CLI: `run`, `resume`, `shift`, `schedule`, `inspect`, crash-test script | README quickstart runs keyless |
-| FR-14 | Fixture author mode for keyless rehearsal and crash tests | `NIGHT_PROOF_AUTHOR_MODE=fixture` |
+| FR-14 | Fixture author mode for keyless rehearsal and crash tests | `PROOFWRIGHT_AUTHOR_MODE=fixture` |
 
 ## 8. Non-functional requirements
 
@@ -192,11 +192,11 @@ shipped Hermes clients (`docs/rea-hermes-client.md`).
 
 ## 11. Success metrics — Night Shift scorecard mapping
 
-| Criterion | Pts | How Night Proof earns it | Evidence |
+| Criterion | Pts | How Proofwright earns it | Evidence |
 |---|---|---|---|
 | Tirion + SonarQube | 25 | Every test and the fleet itself written through Tirion; Sonar issues surfaced and routed; own repo gate clean | live run: Tirion 33.6 s → 9 tests; `npm test` 38 pass; mock-tested Sonar client |
 | Omega | 25 | 5 agent roles in an Omega workflow; checkpoints per superstep + per mutant; no repeated work; long-run readable log | crash rehearsal; 4-unit live shift (316 s); schedule tick |
-| Both tools together | 20 | **Best tier**: every change via Tirion, nothing merges until SonarQube `OK`; proof gate enforced before gate_check | workflow + tools; `NIGHT_PROOF_GATE=cloud` path |
+| Both tools together | 20 | **Best tier**: every change via Tirion, nothing merges until SonarQube `OK`; proof gate enforced before gate_check | workflow + tools; `PROOFWRIGHT_GATE=cloud` path |
 | Would a real team leave it running | 20 | Universal chore; proof attached; honest parks; nightly schedule | morning report sample; `titleCase` equivalent-mutant park |
 | Demo video | 10 | mutant red/green, kill -9 / resume, report | storyboard in `DESIGN.md` §5 |
 | Bonus | — | Best Morning Report; social post; star Omega | report generator; checklist |
@@ -206,7 +206,7 @@ shipped Hermes clients (`docs/rea-hermes-client.md`).
 1. **Now (local mode, done)** — fleet integrated, 38 tests, live single-unit + 4-unit shift, crash
    rehearsal, 367-unit testbed, security hardening.
 2. **Credentials (pending)** — GitHub PAT + target repo, SonarQube token + project key, LLM key;
-   flip `NIGHT_PROOF_GATE=cloud`; smoke a single unit; verify PR creation, SonarQube PR gate poll,
+   flip `PROOFWRIGHT_GATE=cloud`; smoke a single unit; verify PR creation, SonarQube PR gate poll,
    squash merge.
 3. **The 6-hour run** — start by Dec 23 12:29 UTC at the latest; window 00:30–07:00 IST; planned
    real `kill -9` at ~hour 2 with resume; capture `runs/` log and morning report.

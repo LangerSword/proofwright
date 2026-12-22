@@ -352,7 +352,7 @@ export function sortMutantsForProof(mutants: Mutant[]): Mutant[] {
 export interface ApplyMutantOptions {
   /** Repo root containing the file. Inferred from srcPath when omitted. */
   repoRoot?: string;
-  /** Prefix for the temporary directory (default `nightproof-mut-`). */
+  /** Prefix for the temporary directory (default `proofwright-mut-`). */
   tempPrefix?: string;
 }
 
@@ -394,7 +394,7 @@ export function applyMutant(srcPath: string, mutant: Mutant, opts: ApplyMutantOp
     throw new Error(`mutant file ${mutant.file} is outside repo root ${repoRoot}`);
   }
 
-  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), opts.tempPrefix ?? 'nightproof-mut-'));
+  const workDir = fs.mkdtempSync(path.join(os.tmpdir(), opts.tempPrefix ?? 'proofwright-mut-'));
   try {
     fs.cpSync(repoRoot, workDir, {
       recursive: true,

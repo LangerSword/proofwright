@@ -92,6 +92,6 @@ python3 -m http.server 4322 --directory dist &
 cd /opt/data/plugins/mosaic
 MOSAIC_BROWSER_PYTHON=/opt/data/.venv/bin/python PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright \
   python3 mosaic_cli.py visual --target http://127.0.0.1:4322/
-python3 mosaic_cli.py score --path /opt/data/night-proof/fleet/site/dist/index.html --brief "Night Proof site"
-python3 mosaic_cli.py critique --path /opt/data/night-proof/fleet/site/dist/receipts/index.html --brief "Night Proof site"
+python3 mosaic_cli.py score --path /opt/data/night-proof/fleet/site/dist/index.html --brief "Proofwright site"
+python3 mosaic_cli.py critique --path /opt/data/night-proof/fleet/site/dist/receipts/index.html --brief "Proofwright site"
 ```

@@ -1,4 +1,4 @@
-# Omega integration notes — Night Proof
+# Omega integration notes — Proofwright
 
 Spike date: 2026-12-21 (UTC). Environment: Linux container, Node v26.15.1, npm 12.2.2.
 Source studied: `git clone --depth 1 https://github.com/future-agi/omega` → `omega-spike/vendor/omega-src` (workspace 1.8.2;
@@ -41,7 +41,7 @@ npm install -D typescript @types/node tsx
 
 From `@future-agi/omega-core` (1.9.0):
 
-| API | How Night Proof uses it |
+| API | How Proofwright uses it |
 | --- | --- |
 | `createOmega({ providers, tools })` → `app.runtime` | app whose runtime is handed to the workflow runner and the durable-run controller |
 | `agent({ id, name, instructions, model, tools })` → `{ spec, tools }` | each role; `spec` is what `agentStep` and `AgentWorkflowRunner.agents` take |
@@ -167,7 +167,7 @@ Observed on `node scripts/crash-test.mjs` (`evidence/crash-test.txt`, exit 0):
   not re-run (this path was exercised when a crash landed after the CLI finished).
 - We pass `journal: false` to `AgentWorkflowRunner`. Cookbook 39 leaves the journal off and warns
   `[OMEGA_WORKFLOW_TOOL_JOURNAL_ABSENT]`; with a journal, resume *refuses* a "started" non-idempotent
-  tool instead of re-entering it. Night Proof's tool steps are re-entrant by construction, and the
+  tool instead of re-entering it. Proofwright's tool steps are re-entrant by construction, and the
   Adversary's re-entry (skip recorded mutants) is the intended behaviour, so the journal is off
   explicitly rather than left absent.
 - Graph fingerprint: docs and source say a checkpoint carries a `graphFingerprint`; resuming under a
@@ -179,7 +179,7 @@ Observed on `node scripts/crash-test.mjs` (`evidence/crash-test.txt`, exit 0):
 
 `author_tests` in `src/tools.ts`:
 
-1. `SubagentSupervisor({ store: new FileSubagentSessionStore(runs/subagent-sessions.json), supervisorId: "night-proof-author" })`
+1. `SubagentSupervisor({ store: new FileSubagentSessionStore(runs/subagent-sessions.json), supervisorId: "proofwright-author" })`
    (fixed supervisor id, per the design).
 2. `await supervisor.sweepStaleSessions(...)`, then look for a `succeeded` session with
    `metadata.unitId === unitId && metadata.pass === pass` → skip the CLI and reuse its JSON result.
@@ -225,13 +225,13 @@ or `--pass-env` is used. Keep secrets out of profiles; pass only what the CLI ne
 
 `src/schedule.ts` + `src/shift.ts`:
 
-- Schedule: `{ scheduleId: "night-proof-shift", taskId: "shift", cadence: "daily",
+- Schedule: `{ scheduleId: "proofwright-shift", taskId: "shift", cadence: "daily",
   lastRunAt: "2026-12-20T19:00:00.000Z", epochPrefix: "shift",
   metadata: { windowStartIst: "00:30", windowEndIst: "07:00", windowMs: 23_400_000 } }`.
   19:00 UTC = 00:30 IST; `daily` is a 24 h interval anchored on `lastRunAt`, so the next due time is
   2026-12-21T19:00:00Z = 2026-12-22 00:30 IST.
 - `tick({ now })` calls `runDueOmegaDurableTaskSchedules` **twice at the same `now`** (dedupe proof),
-  then `new DurableRunWorker({ controller, workerId: "night-proof-cron" }).run()`, then advances
+  then `new DurableRunWorker({ controller, workerId: "proofwright-cron" }).run()`, then advances
   `lastRunAt` to the newest succeeded run's `metadata.durableTaskScheduleDueState.nextRunAt`
   (read from the schedule file under the runs root).
 - `resolveRun(plan)` returns the Reporter wearing the cron hat (`reporter-shift`, same role, one extra
@@ -300,7 +300,7 @@ start and never prints the key; `--mode live` fails fast with a clear message wh
     directly. `resolveRun` input is `RunInput`, i.e. `{ input: string }`.
 12. `omega` CLI entry: `omega.mjs`, not `bin`. `delegated-work --cwd` is real but hidden from short help.
 
-## 9. What to port into the real Night Proof build
+## 9. What to port into the real Proofwright build
 
 - Keep the graph and the re-entrant tool steps. Replace:
   - `author_tests` → `createShellSubagentProfile` pointing at Tirion headless

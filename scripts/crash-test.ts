@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Pull-the-plug rehearsal for the integrated Night Proof fleet.
+// Pull-the-plug rehearsal for the integrated Proofwright fleet.
 //
 // Scenario A (probe crash): unit U1 is merged first; then U2 runs and the process SIGKILLs itself
 // just before mutant 2/3. A fresh process resumes: U1 is skipped without touching its checkpoint,
@@ -30,7 +30,7 @@ function fleet(args: string[], { root, env = {} }: { root: string; env?: Record<
   return new Promise((resolvePromise) => {
     const child = spawn(process.execPath, [CLI, ...args, "--mode", "scripted", "--root", root], {
       cwd: ROOT,
-      env: { ...process.env, NIGHT_PROOF_AUTHOR_MODE: "fixture", NIGHT_PROOF_GATE: "local", ...env }
+      env: { ...process.env, PROOFWRIGHT_AUTHOR_MODE: "fixture", PROOFWRIGHT_GATE: "local", ...env }
     });
     let stdout = "";
     let stderr = "";
@@ -130,7 +130,7 @@ check("state.json: U2 probe has 3 results", stateA.units[U2]?.probe?.results.len
 const rootB = "runs/crash-test-b";
 rmSync(join(ROOT, rootB), { recursive: true, force: true });
 console.log("\n== Scenario B: SIGKILL mid-author (Author step in flight) ==");
-const crashB = await fleet(["run", U1, "--crash-at", "author"], { root: rootB, env: { NIGHT_PROOF_FIXTURE_DELAY_MS: "1500" } });
+const crashB = await fleet(["run", U1, "--crash-at", "author"], { root: rootB, env: { PROOFWRIGHT_FIXTURE_DELAY_MS: "1500" } });
 console.log(grep(crashB.stdout, "crash.injected").join("\n"));
 check("author-crash child died by SIGKILL", crashB.signal === "SIGKILL" || crashB.status === null, `status=${crashB.status} signal=${crashB.signal}`);
 const resumeB = await fleet(["resume", U1], { root: rootB });

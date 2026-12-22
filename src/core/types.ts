@@ -1,4 +1,4 @@
-/** Core shared types for Night Proof. */
+/** Core shared types for Proofwright. */
 
 /** A contiguous run of uncovered lines in one source file — the unit of work. */
 export interface UncoveredUnit {

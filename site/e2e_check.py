@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Browser E2E gate for the built Night Proof site (Playwright + headless Chromium).
+"""Browser E2E gate for the built Proofwright site (Playwright + headless Chromium).
 
     PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright \
       /opt/data/.venv/bin/python site/e2e_check.py
@@ -280,11 +280,11 @@ try:
         page.screenshot(path=str(SHOTS / "e2e-doc-prd.png"))
 
         # 404 page (static hosts serve 404.html for missing paths)
-        r404 = page.goto(BASE + "/night-proof-missing/", wait_until="load")
+        r404 = page.goto(BASE + "/proofwright-missing/", wait_until="load")
         check(r404 is not None and r404.status == 404, "unknown URL returns HTTP 404 from the server", str(r404.status if r404 else None))
         page.goto(BASE + "/404.html", wait_until="networkidle")
         page.wait_for_timeout(200)
-        check(page.title() == "Page not found — Night Proof" and page.locator("h1").inner_text().strip() == "404" and "Page not found" in page.locator(".lost p").inner_text() and page.locator("meta[name=robots]").get_attribute("content") == "noindex", "404.html renders the branded error page with visible 404 h1 and noindex")
+        check(page.title() == "Page not found — Proofwright" and page.locator("h1").inner_text().strip() == "404" and "Page not found" in page.locator(".lost p").inner_text() and page.locator("meta[name=robots]").get_attribute("content") == "noindex", "404.html renders the branded error page with visible 404 h1 and noindex")
         page.screenshot(path=str(SHOTS / "e2e-404.png"))
         ctx.close()
 

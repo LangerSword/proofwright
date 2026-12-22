@@ -1,4 +1,4 @@
-# NIGHTPROOF.md — repo playbook (index, not a manual)
+# PROOFWRIGHT.md — repo playbook (index, not a manual)
 
 Loaded by every role. Frozen for the shift; lessons are patched back by the Reporter after a shift.
 
@@ -6,7 +6,7 @@ Loaded by every role. Frozen for the shift; lessons are patched back by the Repo
 - A TypeScript library (the sample testbed, or your own fork) with **Vitest** tests under `test/`.
 - The unit queue comes from `coverage/coverage-final.json` (Istanbul/v8): contiguous uncovered line
   ranges in `src/**/*.ts`, ranked by size.
-- Author test files live at `test/nightproof/<unitId>.pass<N>.test.ts`; imports reach production
+- Author test files live at `test/proofwright/<unitId>.pass<N>.test.ts`; imports reach production
   code at `../../src/...`. Run one file with `npx vitest run <testFile>` from the worktree root.
 
 ## Rules that apply to every role

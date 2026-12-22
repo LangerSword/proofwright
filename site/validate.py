@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Night Proof site validator — checks the built static site in dist/.
+"""Proofwright site validator — checks the built static site in dist/.
 
     python3 site/validate.py        (or: npm run validate)
 

@@ -4,7 +4,7 @@ kicker: "Evidence"
 description: "Weighted completeness matrix against the PRD — what is proven locally, what is mocked, and the P0 gaps that need credentials."
 order: 3
 ---
-## Night Proof — Verification & Completeness Report
+## Proofwright — Verification & Completeness Report
 
 Date: 21 Dec 2026, 13:45 UTC · Deadline: 23 Dec 18:29 UTC (6 h run must start by 23 Dec 12:29 UTC)
 Scope: `/opt/data/night-proof/fleet` (fleet repo incl. audit-hardening), `/opt/data/night-proof/target-testbed`
@@ -33,11 +33,11 @@ credentials, the 6-hour run, the video, and the form.
 | Fleet tests | `npm test` | **10 files, 109 tests passed** (38 earlier + 68 ported gate-client tests + 3 new worktree/secrets/safety tests) |
 | Crash rehearsal | `node scripts/crash-test.ts` | `CRASH-RESUME OK` (probe crash resumes at mutant 2/3; author crash re-runs pass 1, `author.fixture=1`, `authorPasses=1`) |
 | Queue | `node scripts/probe-queue.ts` | **367 units** from 147 modules (53.42% line coverage, 163 tests); 284 with mutable sites, 83 zero-site |
-| Fixture shift | `NIGHT_PROOF_AUTHOR_MODE=fixture NIGHT_PROOF_GATE=local node src/cli.ts shift … --mode scripted --epoch verify-3 --root runs-verify-3` | 1 merged (`proven`, killRate 1, authorPasses 1), 1 parked (`needs-human`, 3/3 survived after 3 passes), 135.7 s; report written |
+| Fixture shift | `PROOFWRIGHT_AUTHOR_MODE=fixture PROOFWRIGHT_GATE=local node src/cli.ts shift … --mode scripted --epoch verify-3 --root runs-verify-3` | 1 merged (`proven`, killRate 1, authorPasses 1), 1 parked (`needs-human`, 3/3 survived after 3 passes), 135.7 s; report written |
 | Pre-screen | `node src/cli.ts shift np-src-collections-groupby-L32-L32 --mode scripted --epoch prescreen-1 --root runs-prescreen-1` | parked `needs-human` ("no mutable sites…") in 10.8 s, no Author pass |
 | Schema guard | `node src/cli.ts shift --epoch ../evil --root runs-evil-1` | exit 1 — `unsafe unit id: "../evil"` |
 | Flag guard | `node src/cli.ts shift --window-minutes abc --root runs-evil-2` | exit 1 — `--window-minutes must be a positive number` |
-| Worktree/PR history | `npx vitest run tests/worktree.test.ts` | branch `nightproof/…` has `main` as merge-base; `diff main...HEAD` = only the test file; illegal edit + untracked file reverted |
+| Worktree/PR history | `npx vitest run tests/worktree.test.ts` | branch `proofwright/…` has `main` as merge-base; `diff main...HEAD` = only the test file; illegal edit + untracked file reverted |
 | Standalone clone | copy of the repo without `../target-testbed` | **0 failures**; testbed-dependent groups skip (7 passed / 15 skipped in the 3 testbed files) |
 | Schedule (dedupe) | `node src/cli.ts schedule --now … --mode scripted --root …` | plan #1 queued=1, plan #2 alreadyQueued=1; worker ran one shift (earlier pass) |
 | Live single unit (earlier) | `node src/cli.ts run np-src-pricing-shipping-L6-L11 --mode live` | Tirion 33.6 s → 9 tests → 3/3 mutants killed → merged |
@@ -89,7 +89,7 @@ Full threat model and controls: `docs/SECURITY.md`. Independent audit: `docs/aud
 (see its "findings and resolution" table in SECURITY.md).
 
 **Resolved in this pass (from the independent audit):**
-- **S0 — cloud PR blocker:** the worktree was a fresh `git init`, so the pushed `nightproof/&lt;unit&gt;` branch
+- **S0 — cloud PR blocker:** the worktree was a fresh `git init`, so the pushed `proofwright/&lt;unit&gt;` branch
   was an orphan history with no common ancestor with `main` and GitHub could not build a PR. Fixed: the
   worktree copy keeps the target's `.git`; `ensureGitWorktree` starts new branches at the base branch
   and only checks out existing branches (never resets them). Verified by test (`merge-base main HEAD` =
@@ -128,7 +128,7 @@ switch is checked between units; `runs/` holds code snippets.
 
 **P0 — required to be a valid submission**
 1. Credentials + cloud wiring: `GITHUB_TOKEN`, `GITHUB_REPO`, `SONAR_TOKEN`, `SONAR_PROJECT_KEY`,
-   `SONAR_HOST_URL` (set `NIGHT_PROOF_GATE=cloud` explicitly) → smoke one unit → verify PR created
+   `SONAR_HOST_URL` (set `PROOFWRIGHT_GATE=cloud` explicitly) → smoke one unit → verify PR created
    from `main` (now mergeable), SonarQube PR gate polled, squash merge confirmed.
 2. SonarQube projects for fleet repo and target testbed; fleet repo gate clean on `main`.
 3. Push both repos public; record the 6-hour run (start by 23 Dec 12:29 UTC) with the planned real
@@ -152,10 +152,10 @@ npx tsc -p tsconfig.json
 npm test                                   # 10 files, 109 tests
 node scripts/probe-queue.ts                # units: 367
 node scripts/crash-test.ts                 # CRASH-RESUME OK
-NIGHT_PROOF_AUTHOR_MODE=fixture NIGHT_PROOF_GATE=local \
+PROOFWRIGHT_AUTHOR_MODE=fixture PROOFWRIGHT_GATE=local \
   node src/cli.ts shift np-src-pricing-shipping-L6-L11 np-src-pricing-discount-L15-L15 \
   --mode scripted --epoch verify-3 --window-minutes 3 --root runs-verify-3
-NIGHT_PROOF_AUTHOR_MODE=fixture NIGHT_PROOF_GATE=local \
+PROOFWRIGHT_AUTHOR_MODE=fixture PROOFWRIGHT_GATE=local \
   node src/cli.ts shift np-src-collections-groupby-L32-L32 --mode scripted --epoch prescreen-1 --root runs-prescreen-1
 node src/cli.ts shift --epoch ../evil --root runs-evil-1      # exits 1: unsafe unit id
 node src/cli.ts shift --window-minutes abc --root runs-evil-2 # exits 1: positive number required

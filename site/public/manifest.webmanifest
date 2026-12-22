@@ -1,6 +1,6 @@
 {
-  "name": "Night Proof — Tests That Earn Their Merge",
-  "short_name": "Night Proof",
+  "name": "Proofwright — Tests That Earn Their Merge",
+  "short_name": "Proofwright",
   "description": "A five-agent night crew that writes tests for uncovered code and merges a test only when it kills a real injected mutant.",
   "start_url": "./",
   "scope": "./",

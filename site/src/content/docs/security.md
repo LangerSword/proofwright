@@ -4,7 +4,7 @@ kicker: "Trust"
 description: "Assets, trust boundaries, controls and residual risks — including how tokens and target test processes are handled."
 order: 5
 ---
-## Night Proof — security notes and threat model
+## Proofwright — security notes and threat model
 
 This is the security posture of the fleet as built: what is protected, how, and what is left
 open. It is written to be audited, not to sound reassuring. Controls marked **verified** have a
@@ -20,7 +20,7 @@ found and how each item was resolved is listed at the end.
 |---|---|
 | GitHub token (`GITHUB_TOKEN`) | can push branches / merge PRs on the target repo |
 | SonarQube token (`SONAR_TOKEN`) | read gate status and issues for the Sonar project |
-| Model key (`NIGHT_PROOF_LLM_KEY` / auth file) | billed inference; can be abused if leaked |
+| Model key (`PROOFWRIGHT_LLM_KEY` / auth file) | billed inference; can be abused if leaked |
 | Target repo `main` | the thing the night shift is allowed to change — only through gated PRs |
 | Run evidence (`runs/`) | what the morning report and judges rely on |
 
@@ -54,7 +54,7 @@ found and how each item was resolved is listed at the end.
      through `redactGitText` (`https://&lt;redacted&gt;@`) before logging.
    - Target-repo test processes (including LLM-written tests) run with an allowlisted environment
      (`testProcessEnv()` in `src/core/runner.ts`: PATH/HOME/TMPDIR/… plus CI flags) — no tokens, no
-     keys, no `NIGHT_PROOF_*` configuration.
+     keys, no `PROOFWRIGHT_*` configuration.
    - `.env` is gitignored and loaded by the CLI at start (existing environment variables win);
      `.env.example` lists names only.
 5. **Vitest executes repository code.** Tests run with the fleet user's privileges in a copy of the
@@ -73,7 +73,7 @@ found and how each item was resolved is listed at the end.
 | No-waste pre-screen | Units with no mutable site in their lines are parked `needs-human` before an Author pass (83 of 367 in the testbed) | verified (run + report) |
 | Kill switch | Create `runs/KILL_SWITCH` to stop the shift between units | verified (code path) |
 | Dependencies | `npm audit` (prod + dev): 0 vulnerabilities; lockfile committed | verified |
-| Repo hygiene | `runs/`, `node_modules/`, `coverage/`, `.nightproof/`, `.env` gitignored; tracked files scanned for key-like strings: none | verified |
+| Repo hygiene | `runs/`, `node_modules/`, `coverage/`, `.proofwright/`, `.env` gitignored; tracked files scanned for key-like strings: none | verified |
 | Runtime state | State written atomically (tmp+rename); JSONL log append-only; checkpoints keyed by unit; headline counts recomputed from state so resumed shifts report the whole queue | verified |
 | Path safety | `--epoch` is charset-checked before any path is built; numeric flags reject NaN/negative; report/shift/pr paths go through `safeJoin` | verified |
 
@@ -90,8 +90,8 @@ found and how each item was resolved is listed at the end.
   mocked fetch (68 ported tests) and the git push/lease path is verified against a local bare repo;
   the GitHub/SonarQube round trip remains to be exercised with real tokens.
 - **Auto mode falls back to local silently** when `SONAR_TOKEN`, `GITHUB_TOKEN` or `GITHUB_REPO` is
-  missing; set `NIGHT_PROOF_GATE=cloud` explicitly for the real run so a missing variable fails loudly.
-- **The auth-file fallback** (`NIGHT_PROOF_AUTH_JSON`, default `/opt/data/auth.json`) reads the Hermes
+  missing; set `PROOFWRIGHT_GATE=cloud` explicitly for the real run so a missing variable fails loudly.
+- **The auth-file fallback** (`PROOFWRIGHT_AUTH_JSON`, default `/opt/data/auth.json`) reads the Hermes
   portal key so the fleet can run with zero setup. Prefer an explicit key file in shared deployments.
 - **Logs and state contain code snippets** (Tirion `finalText`, prompts, test files) — no secrets by
   construction, but treat `runs/` as sensitive if the target repo is private.

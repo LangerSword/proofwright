@@ -1,5 +1,5 @@
 /**
- * tirionWorker.ts — headless Tirion driver for Night Proof's Author role.
+ * tirionWorker.ts — headless Tirion driver for Proofwright's Author role.
  *
  * Runs one prompt file through Sonar's Tirion CLI in non-interactive mode:
  *
@@ -60,19 +60,19 @@ export type TirionTaskOutcome =
  * Provider wiring. Nothing here is required if the machine's default Tirion
  * user settings already select a provider and model.
  *
- * For the Night Proof Nous endpoint, a minimal user-settings TOML is:
+ * For the Proofwright Nous endpoint, a minimal user-settings TOML is:
  *
  *   [provider_profiles.nous]
  *   service = "openai_compatible"
  *   base_url = "https://inference-api.nousresearch.com/v1"
  *   authentication = { primary = { source = "environment", name = "TIRION_NOUS_KEY" } }
  *
- *   [model_profiles.nightproof]
+ *   [model_profiles.proofwright]
  *   provider_profile = "nous"
  *   base_model = "deepseek/deepseek-v4.1-flash-1214"
  *
  *   [roles]
- *   build = "nightproof"
+ *   build = "proofwright"
  *
  * Put the key in TIRION_NOUS_KEY in the parent environment (or pass apiKey for
  * a child-only value). It is never written to argv or logs by this module.

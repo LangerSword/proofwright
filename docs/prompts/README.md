@@ -1,4 +1,4 @@
-# Night Proof role-prompt pack — how to assemble
+# Proofwright role-prompt pack — how to assemble
 
 Five role prompts, one per fleet member. Each is self-contained and built the way Hermes builds its system prompt: a frozen core, then load-on-demand playbook, then a volatile state digest last.
 
@@ -14,6 +14,6 @@ Five role prompts, one per fleet member. Each is self-contained and built the wa
 
 1. **Frozen core is frozen.** Everything above `## State digest` (and the playbook section) is composed once per session/checkpoint and never re-rendered mid-unit. Only the digest changes.
 2. **State digest is volatile and last.** Fill `{{...}}` from `state.json` at the phase boundary. Never paste the digest into the frozen core.
-3. **Playbook is an index, not a manual.** Keep the bullets as pointers (`skill_view(name=…)`, `NIGHTPROOF.md`, `runs/queue.json`). Bodies load on demand.
+3. **Playbook is an index, not a manual.** Keep the bullets as pointers (`skill_view(name=…)`, `PROOFWRIGHT.md`, `runs/queue.json`). Bodies load on demand.
 4. **One retry on the schema.** The composer validates the final response against the Handoff-out schema once; on failure it appends the validation errors verbatim and re-asks (Hermes: `agent/subagents/output_schema.py:3-7`). The raw text is never discarded — it is the "self-report" that still needs checking.
 5. **`{{...}}` slots**: `phase`, `attempt`, `shiftWindow`, `scanCount`, `queueRemaining`, `coveragePct`, `sonarProjectKey`, `unitId`, `branch`, `pr`, `tokenBudget`, `tirionOutcome`, `tirionSessionId`, `round`, `mutantsDone`, `mutantsPlanned`, `lastVerdict`, `pollCount`, `gateStatus`, `fixRound`, `merged`, `date`, `shiftEnd`, `eventCount`, `lastEventAt`, `webhookStatus`.

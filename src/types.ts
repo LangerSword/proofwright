@@ -1,4 +1,4 @@
-// Shared types for Night Proof.
+// Shared types for Proofwright.
 
 export type Phase = "queued" | "authoring" | "mutating" | "gating" | "merged" | "rejected" | "needs-human";
 

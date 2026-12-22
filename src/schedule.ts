@@ -21,7 +21,7 @@ import { atomicWriteJson, runsRoot } from "./store.ts";
 
 /** 2026-12-20T19:00Z is 2026-12-21 00:30 IST: the window the schedule last closed. */
 export const SHIFT_SCHEDULE: OmegaDurableTaskSchedule = {
-  scheduleId: "night-proof-shift",
+  scheduleId: "proofwright-shift",
   taskId: "shift",
   cadence: "daily",
   lastRunAt: "2026-12-20T19:00:00.000Z",
@@ -91,7 +91,7 @@ export async function tick(options: { now: string; mode: ModelMode; windowMs?: n
         input: JSON.stringify({
           epochId: plan.nextEpochId,
           window: "00:30–07:00 IST",
-          instruction: "Open the Night Proof shift window for this epoch: call open_shift_window with epochId, then summarize the shift it returns."
+          instruction: "Open the Proofwright shift window for this epoch: call open_shift_window with epochId, then summarize the shift it returns."
         })
       },
       metadata: { scheduleId: current.scheduleId }
@@ -103,7 +103,7 @@ export async function tick(options: { now: string; mode: ModelMode; windowMs?: n
   const second = await runDueOmegaDurableTaskSchedules({ schedules: [current], queue, now: options.now });
   const record = first.records[0];
 
-  const worker = new DurableRunWorker({ controller, workerId: "night-proof-cron" }).run();
+  const worker = new DurableRunWorker({ controller, workerId: "proofwright-cron" }).run();
   const drained = await worker;
   const advanced = advanceSchedule(current, drained.runs);
 

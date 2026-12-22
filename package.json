@@ -1,8 +1,8 @@
 {
-  "name": "night-proof",
+  "name": "proofwright",
   "version": "1.0.0",
   "private": true,
-  "description": "Night Proof — a mutation-verified test crew for Night Shift. Omega agents + Tirion headless + SonarQube gate.",
+  "description": "Proofwright — a mutation-verified test crew for Night Shift. Omega agents + Tirion headless + SonarQube gate.",
   "type": "module",
   "engines": {
     "node": ">=22.18.0"

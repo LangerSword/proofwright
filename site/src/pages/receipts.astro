@@ -4,7 +4,7 @@ import { url } from "../lib/url";
 import { srcset } from "../lib/art";
 ---
 <Base
-  title="The Receipts — Night Proof"
+  title="The Receipts — Proofwright"
   description="What is already proven on this machine — live unit, mutant kills, crash rehearsal, 109 fleet tests — and what still needs GitHub and SonarQube credentials before 23 Dec, 18:29 UTC."
 >
   <section class="band-paper section receipts page-top" id="receipts" aria-labelledby="receipts-title">
@@ -93,7 +93,7 @@ import { srcset } from "../lib/art";
       <div class="run" id="run">
         <div>
           <h2>Run It Yourself</h2>
-          <p>Fixture mode needs no key. Set <code>NIGHT_PROOF_AUTHOR_MODE=tirion</code> and point <code>NIGHT_PROOF_LLM_KEY_FILE</code> at the key file for the live author.</p>
+          <p>Fixture mode needs no key. Set <code>PROOFWRIGHT_AUTHOR_MODE=tirion</code> and point <code>PROOFWRIGHT_LLM_KEY_FILE</code> at the key file for the live author.</p>
 
           <div class="term" data-term>
             <div class="term-bar">
@@ -104,10 +104,10 @@ import { srcset } from "../lib/art";
               <button type="button" class="term-copy" id="copyCmd" aria-label="Copy the visible command">Copy</button>
             </div>
 <pre class="codeblock" id="panel-fixture" role="tabpanel" aria-labelledby="tab-fixture"><span class="c"># deterministic · no key needed</span>
-NIGHT_PROOF_AUTHOR_MODE=fixture NIGHT_PROOF_GATE=local \
+PROOFWRIGHT_AUTHOR_MODE=fixture PROOFWRIGHT_GATE=local \
   node src/cli.ts shift --root runs-verify-1</pre>
 <pre class="codeblock" id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden><span class="c"># key is read at runtime, never from argv</span>
-NIGHT_PROOF_AUTHOR_MODE=tirion NIGHT_PROOF_GATE=local \
+PROOFWRIGHT_AUTHOR_MODE=tirion PROOFWRIGHT_GATE=local \
   node src/cli.ts run np-src-pricing-shipping-L6-L11 --mode live</pre>
             <div class="term-foot"><span>crash rehearsal:</span><code>node scripts/crash-test.ts</code></div>
           </div>

@@ -26,7 +26,7 @@ describe("git helpers", () => {
   });
 
   it("validates unit ids before they become branch names", () => {
-    expect(branchName("np-src-pricing-shipping-L6-L11")).toBe("nightproof/np-src-pricing-shipping-L6-L11");
+    expect(branchName("np-src-pricing-shipping-L6-L11")).toBe("proofwright/np-src-pricing-shipping-L6-L11");
     expect(() => branchName("../evil")).toThrow(/unsafe unit id/);
   });
 
@@ -49,18 +49,18 @@ describe("git helpers", () => {
     try {
       git(bare, ["init", "--bare", "-q"]);
       initRepo(dir);
-      git(dir, ["checkout", "-q", "-B", "nightproof/unit-1"]);
+      git(dir, ["checkout", "-q", "-B", "proofwright/unit-1"]);
       const url = `file://${bare}`;
 
-      const first = pushBranch(dir, "nightproof/unit-1", undefined, undefined, url);
+      const first = pushBranch(dir, "proofwright/unit-1", undefined, undefined, url);
       expect(first.ok).toBe(true);
-      const remote1 = git(bare, ["rev-parse", "refs/heads/nightproof/unit-1"]).stdout;
+      const remote1 = git(bare, ["rev-parse", "refs/heads/proofwright/unit-1"]).stdout;
 
       writeFileSync(path.join(dir, "b.txt"), "two\n");
       commitPaths(dir, ["b.txt"], "second commit");
-      const second = pushBranch(dir, "nightproof/unit-1", undefined, undefined, url);
+      const second = pushBranch(dir, "proofwright/unit-1", undefined, undefined, url);
       expect(second.ok).toBe(true);
-      const remote2 = git(bare, ["rev-parse", "refs/heads/nightproof/unit-1"]).stdout;
+      const remote2 = git(bare, ["rev-parse", "refs/heads/proofwright/unit-1"]).stdout;
       expect(remote2).not.toBe(remote1);
     } finally {
       rmSync(bare, { recursive: true, force: true });

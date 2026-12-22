@@ -6,7 +6,7 @@ import { createAskpass } from "../src/gates/git.ts";
 
 describe("secrets hygiene", () => {
   it("scrubs tokens and fleet config from the environment given to target tests", () => {
-    const keys = ["SONAR_TOKEN", "GITHUB_TOKEN", "NIGHT_PROOF_LLM_KEY", "NIGHT_PROOF_AUTH_JSON"] as const;
+    const keys = ["SONAR_TOKEN", "GITHUB_TOKEN", "PROOFWRIGHT_LLM_KEY", "PROOFWRIGHT_AUTH_JSON"] as const;
     const saved = keys.map((key) => process.env[key]);
     for (const key of keys) process.env[key] = "test-secret-value";
     try {

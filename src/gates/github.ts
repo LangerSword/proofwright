@@ -1,5 +1,5 @@
 /**
- * GitHub REST client for Night Proof. No `gh` CLI, no shelling out.
+ * GitHub REST client for Proofwright. No `gh` CLI, no shelling out.
  *
  * Auth: `Authorization: Bearer <GITHUB_TOKEN>` (fine-grained PAT or GitHub App
  * installation token). API version pinned with X-GitHub-Api-Version.
@@ -26,7 +26,7 @@ import {
 
 export const GITHUB_API_BASE = 'https://api.github.com';
 export const GITHUB_API_VERSION = '2022-11-28';
-export const USER_AGENT = 'night-proof-gates/0.1.0';
+export const USER_AGENT = 'proofwright-gates/0.1.0';
 
 /** Names SonarCloud / SonarQube GitHub checks and commit statuses use. */
 export const SONAR_CHECK_NAME_PATTERN = /sonar(?:cloud|qube)?/i;
@@ -312,7 +312,7 @@ export interface MergeResult {
 }
 
 export interface CreateRefResult {
-  /** Full ref, e.g. refs/heads/nightproof/unit-12. */
+  /** Full ref, e.g. refs/heads/proofwright/unit-12. */
   ref: string;
   branch: string;
   sha: string;

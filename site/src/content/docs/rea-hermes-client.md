@@ -86,7 +86,7 @@ candidate endpoints are inferred from call/property names, not confirmed network
 `rea/desktop-webapp-summary.json` (26 KB, copied to `evidence/rea/`), progress log
 `rea/desktop-webapp-err.txt`.
 
-## What we changed in Night Proof because of the REA look
+## What we changed in Proofwright because of the REA look
 
 - Kept the trust boundary explicit: every model/CLI output is a self-report; only the Adversary's
   mutant attestations and process exit codes count (`src/tools.ts`, `docs/hermes-deep-teardown.md`).

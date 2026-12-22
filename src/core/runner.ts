@@ -22,7 +22,7 @@ const TEST_ENV_ALLOWLIST = ['PATH', 'HOME', 'TMPDIR', 'TEMP', 'TMP', 'LANG', 'LC
 /**
  * Environment for a target-repo test process. Target tests (and any code they import) may be
  * LLM-written, so they get an allowlist of harmless OS variables plus deterministic CI flags —
- * never the fleet's tokens, keys or NIGHT_PROOF_* configuration.
+ * never the fleet's tokens, keys or PROOFWRIGHT_* configuration.
  */
 export function testProcessEnv(): NodeJS.ProcessEnv {
   const env: NodeJS.ProcessEnv = { CI: '1', NO_COLOR: '1', FORCE_COLOR: '0', NODE_NO_WARNINGS: '1' };
@@ -167,7 +167,7 @@ export function runTestFile(opts: RunnerOptions): Promise<RunResult> {
   const targetDir = path.resolve(opts.targetDir);
   const timeoutMs = opts.timeoutMs ?? 60_000;
   const bin = opts.vitestBin ?? path.join(targetDir, 'node_modules', '.bin', 'vitest');
-  const jsonPath = opts.jsonOutputPath ?? path.join(os.tmpdir(), `nightproof-vitest-${randomUUID()}.json`);
+  const jsonPath = opts.jsonOutputPath ?? path.join(os.tmpdir(), `proofwright-vitest-${randomUUID()}.json`);
   const ownsJson = !opts.jsonOutputPath;
 
   const finish = (

@@ -6,7 +6,7 @@ import { functionModel, lastToolOutputs } from "@future-agi/omega-core/testing";
 
 export type ModelMode = "live" | "scripted";
 
-const AUTH_PATH = process.env.NIGHT_PROOF_AUTH_JSON ?? "/opt/data/auth.json";
+const AUTH_PATH = process.env.PROOFWRIGHT_AUTH_JSON ?? "/opt/data/auth.json";
 const LIVE_MODEL = "deepseek/deepseek-v4.1-flash-1214";
 
 export interface SpikeModel {
@@ -100,8 +100,8 @@ export function createModel(mode: ModelMode): SpikeModel {
     return { mode, provider, label: `${auth.baseUrl} · ${LIVE_MODEL}` };
   }
   const provider = functionModel({
-    id: "scripted-night-proof",
+    id: "scripted-proofwright",
     respond: scriptedRespond as never
   });
-  return { mode, provider, label: "scripted-night-proof (functionModel, no network)" };
+  return { mode, provider, label: "scripted-proofwright (functionModel, no network)" };
 }

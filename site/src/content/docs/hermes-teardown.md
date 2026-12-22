@@ -1,10 +1,10 @@
 ---
 title: "Hermes teardown"
 kicker: "Design source"
-description: "The design rules Night Proof inherits from Hermes: prompt assembly, tool discipline, budgets and the five-role crew mapping."
+description: "The design rules Proofwright inherits from Hermes: prompt assembly, tool discipline, budgets and the five-role crew mapping."
 order: 8
 ---
-## Hermes deep teardown — the design rules Night Proof inherits
+## Hermes deep teardown — the design rules Proofwright inherits
 
 Source read: `/opt/hermes` (read-only), `install-stamp.json` → version **1.0.8**, commit `a6a705983d77be85fa50121eb5f7768f4f6c321d`, built 2026-12-20. All citations are `path:line` against that tree.
 
@@ -79,7 +79,7 @@ This block ships "in every cached prompt — keep tight" (`:386-387`).
 
 > "When you need several pieces of information that don't depend on each other, request them together in a single response instead of one tool call per turn. … Only serialize calls when a later call genuinely depends on an earlier call's result (e.g. you must read a file before you can patch it). When in doubt and the calls are independent, batch them." (L418-423)
 
-The rationale in the comment is the cost argument Night Proof should reuse: every turn resends the accumulated conversation, so one-call-per-turn "multiplies the number of round-trips — and therefore the resent context" (`:403-406`).
+The rationale in the comment is the cost argument Proofwright should reuse: every turn resends the accumulated conversation, so one-call-per-turn "multiplies the number of round-trips — and therefore the resent context" (`:403-406`).
 
 ### 2.4 `OPENAI_MODEL_EXECUTION_GUIDANCE` (`:438-502`) — model-gated, XML-tagged sections
 
@@ -288,7 +288,7 @@ The section template (`:3581-3638`), in order: **Historical Task Snapshot** (the
 Epistemic stance (`context_compressor_prompt_rules.py:11-21`):
 > "Never restate an uncertain claim (suspicion, hypothesis, unverified inference) as fact: list each under ## Unverified / Working Hypotheses as 'UNVERIFIED: &lt;claim&gt; — &lt;basis&gt;'."
 
-The reason is exactly the Night Proof concern: "compression sheds qualifier words first ('probably', 'I suspect', 'unconfirmed'), which either hardens an untested hypothesis into a fact the resumed agent acts on, or drops it" (`context_compressor_prompt_rules.py:3-6`). Temporal anchoring rewrites finished work as dated past tense ("email John" → "Sent the proposal email to John on 2026-…") and forbids inventing dates for work not done (`:3564-3578`). Iterative updates preserve still-relevant lines, continue numbering, move done items from "In Progress" to "Completed Actions" (`:3537`).
+The reason is exactly the Proofwright concern: "compression sheds qualifier words first ('probably', 'I suspect', 'unconfirmed'), which either hardens an untested hypothesis into a fact the resumed agent acts on, or drops it" (`context_compressor_prompt_rules.py:3-6`). Temporal anchoring rewrites finished work as dated past tense ("email John" → "Sent the proposal email to John on 2026-…") and forbids inventing dates for work not done (`:3564-3578`). Iterative updates preserve still-relevant lines, continue numbering, move done items from "In Progress" to "Completed Actions" (`:3537`).
 
 On iteration exhaustion the loop injects a different instruction: "You've reached the maximum number of tool-calling iterations allowed. Please provide a final response summarizing what you've found and accomplished so far, without calling any more tools." (`turns.py:396-399`).
 
@@ -298,7 +298,7 @@ Sessions persist and are searchable; the prompt tells the model: "When the user 
 
 ### 7.4 Planning state is preserved outside the summary
 
-The todo list is not left to the summarizer. It lives on the agent (one per session), is re-injected after context compression, and its header is the stable key the compressor uses "to tell the synthetic post-compaction row from a real user message": `[Your active task list was preserved across context compression]` (`tools/todo_tool.py:1-5, 13-23`). Caps exist because the list is "re-read after every compression … so unbounded content/count would defeat the compression it rides through": `MAX_TODO_CONTENT_CHARS = 4000`, `MAX_TODO_ITEMS = 256` (`:11-16`). The compressor's `_SYNTHETIC_USER_ROW_PREFIXES` includes `[Your active task list` and `[Planning state preserved` so those rows are never mistaken for the user's words (`agent/context_compressor.py:794-797`). Night Proof's `state.json` is the same move: the plan is a structured object, not something a summary is trusted to remember.
+The todo list is not left to the summarizer. It lives on the agent (one per session), is re-injected after context compression, and its header is the stable key the compressor uses "to tell the synthetic post-compaction row from a real user message": `[Your active task list was preserved across context compression]` (`tools/todo_tool.py:1-5, 13-23`). Caps exist because the list is "re-read after every compression … so unbounded content/count would defeat the compression it rides through": `MAX_TODO_CONTENT_CHARS = 4000`, `MAX_TODO_ITEMS = 256` (`:11-16`). The compressor's `_SYNTHETIC_USER_ROW_PREFIXES` includes `[Your active task list` and `[Planning state preserved` so those rows are never mistaken for the user's words (`agent/context_compressor.py:794-797`). Proofwright's `state.json` is the same move: the plan is a structured object, not something a summary is trusted to remember.
 
 ---
 
@@ -338,7 +338,7 @@ The prompt lists **name + one-line description** grouped by category, wrapped in
 
 ---
 
-## 10. What Night Proof should lift (one line each)
+## 10. What Proofwright should lift (one line each)
 
 1. **Tier the prompt, recompose only at checkpoints.** Frozen role core + contract + proof rules; repo playbook; volatile state digest last. Date-only timestamps; pin the workspace snapshot.
 2. **Narrow the evidence definition until it is checkable.** Fresh, attributed, workspace-recorded, after the last edit; prose is never evidence; "piped run" is not evidence.

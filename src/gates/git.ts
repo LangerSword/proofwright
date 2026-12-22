@@ -9,7 +9,7 @@ import { assertSafeUnitId } from "../safety.ts";
 
 export function branchName(unitId: string): string {
   assertSafeUnitId(unitId);
-  return `nightproof/${unitId}`;
+  return `proofwright/${unitId}`;
 }
 
 export interface GitResult {
@@ -50,7 +50,7 @@ export interface Askpass {
  * prompt with the token read from an env var. The token never appears in git's argv or in a URL.
  */
 export function createAskpass(token: string): Askpass {
-  const dir = mkdtempSync(join(tmpdir(), "nightproof-askpass-"));
+  const dir = mkdtempSync(join(tmpdir(), "proofwright-askpass-"));
   const script = join(dir, "askpass.sh");
   writeFileSync(
     script,
@@ -58,7 +58,7 @@ export function createAskpass(token: string): Askpass {
       "#!/bin/sh",
       'case "$1" in',
       '  *Username*|*username*) printf "%s\\n" "x-access-token" ;;',
-      '  *) printf "%s\\n" "$NIGHT_PROOF_GIT_TOKEN" ;;',
+      '  *) printf "%s\\n" "$PROOFWRIGHT_GIT_TOKEN" ;;',
       "esac",
       ""
     ].join("\n")
@@ -66,7 +66,7 @@ export function createAskpass(token: string): Askpass {
   chmodSync(script, 0o700);
   return {
     path: script,
-    env: { GIT_ASKPASS: script, NIGHT_PROOF_GIT_TOKEN: token, GIT_TERMINAL_PROMPT: "0" },
+    env: { GIT_ASKPASS: script, PROOFWRIGHT_GIT_TOKEN: token, GIT_TERMINAL_PROMPT: "0" },
     cleanup: () => rmSync(dir, { recursive: true, force: true })
   };
 }
@@ -80,13 +80,13 @@ export function ensureGitWorktree(worktree: string, branch: string, baseBranch =
   if (!existsSync(join(worktree, ".git"))) {
     const init = git(worktree, ["init", "-q"]);
     if (!init.ok) return init;
-    git(worktree, ["config", "user.name", "Night Proof"]);
-    git(worktree, ["config", "user.email", "nightproof@example.invalid"]);
+    git(worktree, ["config", "user.name", "Proofwright"]);
+    git(worktree, ["config", "user.email", "proofwright@example.invalid"]);
     git(worktree, ["add", "-A"]);
-    git(worktree, ["commit", "-qm", "nightproof: worktree base"]);
+    git(worktree, ["commit", "-qm", "proofwright: worktree base"]);
   }
-  git(worktree, ["config", "user.name", "Night Proof"]);
-  git(worktree, ["config", "user.email", "nightproof@example.invalid"]);
+  git(worktree, ["config", "user.name", "Proofwright"]);
+  git(worktree, ["config", "user.email", "proofwright@example.invalid"]);
   // A branch that already exists (e.g. resumed worktree) is checked out as-is — never reset, or we
   // would wipe the Author's commits. A new branch starts at baseBranch so the PR shares history.
   const hasBranch = git(worktree, ["rev-parse", "--verify", "--quiet", `refs/heads/${branch}`]).ok;

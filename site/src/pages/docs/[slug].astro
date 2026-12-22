@@ -15,7 +15,7 @@ const { entry, prev, next } = Astro.props;
 const { Content } = await render(entry);
 const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
 ---
-<Base title={`${entry.data.title} — Night Proof docs`} description={entry.data.description || `Night Proof documentation: ${entry.data.title}`}>
+<Base title={`${entry.data.title} — Proofwright docs`} description={entry.data.description || `Proofwright documentation: ${entry.data.title}`}>
   <section class="band-paper section page-top">
     <div class="wrap docs-layout">
       <aside class="docs-nav" aria-label="Documentation">

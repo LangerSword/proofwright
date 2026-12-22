@@ -30,12 +30,12 @@ function prBody(overrides: Record<string, unknown> = {}) {
     draft: false,
     title: 'test(money): cover roundHalfUp',
     html_url: 'https://github.com/acme/widget/pull/12',
-    head: { ref: 'nightproof/roundHalfUp', sha: SHA },
+    head: { ref: 'proofwright/roundHalfUp', sha: SHA },
     base: { ref: 'main', sha: SHA2 },
     merge_commit_sha: null,
     merged_at: null,
-    labels: [{ name: 'night-proof' }],
-    user: { login: 'nightproof-bot' },
+    labels: [{ name: 'proofwright' }],
+    user: { login: 'proofwright-bot' },
     updated_at: '2026-12-22T01:00:00Z',
     ...overrides,
   };
@@ -156,12 +156,12 @@ describe('getPR', () => {
       mergeableState: 'clean',
       draft: false,
       htmlUrl: 'https://github.com/acme/widget/pull/12',
-      headRef: 'nightproof/roundHalfUp',
+      headRef: 'proofwright/roundHalfUp',
       headSha: SHA,
       baseRef: 'main',
       mergeCommitSha: null,
-      labels: ['night-proof'],
-      author: 'nightproof-bot',
+      labels: ['proofwright'],
+      author: 'proofwright-bot',
     });
 
     const call = calls[0]!;
@@ -170,7 +170,7 @@ describe('getPR', () => {
     expect(call.headers.authorization).toBe(`Bearer ${TOKEN}`);
     expect(call.headers.accept).toBe('application/vnd.github+json');
     expect(call.headers['x-github-api-version']).toBe('2022-11-28');
-    expect(call.headers['user-agent']).toContain('night-proof');
+    expect(call.headers['user-agent']).toContain('proofwright');
   });
 
   it('maps 404 to GitHubNotFoundError', async () => {
@@ -258,10 +258,10 @@ describe('checks and statuses', () => {
       });
     });
     const { client } = makeClient();
-    const list = await client.listPRChecks({ ref: 'nightproof/unit-12' });
+    const list = await client.listPRChecks({ ref: 'proofwright/unit-12' });
     expect(list.checkRuns.map((c) => c.id)).toEqual([1, 2]);
     expect(calls.map((c) => c.url.searchParams.get('page'))).toEqual(['1', '2']);
-    expect(calls[0]?.url.pathname).toContain('/commits/nightproof/unit-12/check-runs');
+    expect(calls[0]?.url.pathname).toContain('/commits/proofwright/unit-12/check-runs');
   });
 
   it('findSonarQubeCheck prefers the newest match and returns null when absent', () => {
@@ -295,10 +295,10 @@ describe('checks and statuses', () => {
       }),
     );
     const { client } = makeClient();
-    const status = await client.getCombinedStatus({ ref: 'nightproof/unit-12' });
+    const status = await client.getCombinedStatus({ ref: 'proofwright/unit-12' });
     expect(status.state).toBe('success');
     expect(status.statuses).toHaveLength(2);
-    expect(calls[0]?.url.pathname).toBe('/repos/acme/widget/commits/nightproof/unit-12/status');
+    expect(calls[0]?.url.pathname).toBe('/repos/acme/widget/commits/proofwright/unit-12/status');
     expect(findSonarQubeStatus(status.statuses)?.context).toBe('SonarCloud Code Analysis');
     expect(findSonarQubeStatus([])).toBeNull();
   });
@@ -322,7 +322,7 @@ describe('mergePR', () => {
     const result = await client.mergePR({
       pullNumber: 12,
       commitTitle: 'test(money): cover roundHalfUp (#12)',
-      commitMessage: 'Night Proof unit roundHalfUp',
+      commitMessage: 'Proofwright unit roundHalfUp',
     });
 
     expect(result.merged).toBe(true);
@@ -336,7 +336,7 @@ describe('mergePR', () => {
       merge_method: 'squash',
       sha: SHA,
       commit_title: 'test(money): cover roundHalfUp (#12)',
-      commit_message: 'Night Proof unit roundHalfUp',
+      commit_message: 'Proofwright unit roundHalfUp',
     });
   });
 
@@ -479,19 +479,19 @@ describe('labels and comments', () => {
   it('adds labels to the PR issue endpoint', async () => {
     const { calls } = stubFetch(() =>
       jsonResponse([
-        { name: 'night-proof', color: '1f883d' },
+        { name: 'proofwright', color: '1f883d' },
         { name: 'needs-human', color: 'd93f0b' },
       ]),
     );
     const { client } = makeClient();
 
-    const labels = await client.addLabels({ issueNumber: 12, labels: ['night-proof', 'needs-human'] });
+    const labels = await client.addLabels({ issueNumber: 12, labels: ['proofwright', 'needs-human'] });
 
-    expect(labels).toEqual(['night-proof', 'needs-human']);
+    expect(labels).toEqual(['proofwright', 'needs-human']);
     const call = calls[0]!;
     expect(call.method).toBe('POST');
     expect(call.url.pathname).toBe('/repos/acme/widget/issues/12/labels');
-    expect(call.body).toEqual({ labels: ['night-proof', 'needs-human'] });
+    expect(call.body).toEqual({ labels: ['proofwright', 'needs-human'] });
     expect(call.headers['content-type']).toBe('application/json');
   });
 
@@ -500,7 +500,7 @@ describe('labels and comments', () => {
       jsonResponse({
         id: 9001,
         html_url: 'https://github.com/acme/widget/pull/12#issuecomment-9001',
-        body: 'Night Proof: gate green, 3/3 mutants killed.',
+        body: 'Proofwright: gate green, 3/3 mutants killed.',
         created_at: '2026-12-22T01:01:00Z',
       }),
     );
@@ -508,17 +508,17 @@ describe('labels and comments', () => {
 
     const comment = await client.createPRComment({
       issueNumber: 12,
-      body: 'Night Proof: gate green, 3/3 mutants killed.',
+      body: 'Proofwright: gate green, 3/3 mutants killed.',
     });
 
     expect(comment).toEqual({
       id: 9001,
       htmlUrl: 'https://github.com/acme/widget/pull/12#issuecomment-9001',
-      body: 'Night Proof: gate green, 3/3 mutants killed.',
+      body: 'Proofwright: gate green, 3/3 mutants killed.',
       createdAt: '2026-12-22T01:01:00Z',
     });
     expect(calls[0]?.url.pathname).toBe('/repos/acme/widget/issues/12/comments');
-    expect(calls[0]?.body).toEqual({ body: 'Night Proof: gate green, 3/3 mutants killed.' });
+    expect(calls[0]?.body).toEqual({ body: 'Proofwright: gate green, 3/3 mutants killed.' });
   });
 
   it('does not retry a failed comment POST (prevents duplicate comments)', async () => {
@@ -541,22 +541,22 @@ describe('labels and comments', () => {
 describe('createBranchRef', () => {
   it('creates refs/heads/<branch> and returns created=true', async () => {
     const { calls } = stubFetch(() =>
-      jsonResponse({ ref: 'refs/heads/nightproof/unit-12', object: { sha: SHA, type: 'commit' } }, { status: 201 }),
+      jsonResponse({ ref: 'refs/heads/proofwright/unit-12', object: { sha: SHA, type: 'commit' } }, { status: 201 }),
     );
     const { client } = makeClient();
 
-    const result = await client.createBranchRef({ branch: 'refs/heads/nightproof/unit-12', sha: SHA });
+    const result = await client.createBranchRef({ branch: 'refs/heads/proofwright/unit-12', sha: SHA });
 
     expect(result).toEqual({
-      ref: 'refs/heads/nightproof/unit-12',
-      branch: 'nightproof/unit-12',
+      ref: 'refs/heads/proofwright/unit-12',
+      branch: 'proofwright/unit-12',
       sha: SHA,
       created: true,
     });
     const call = calls[0]!;
     expect(call.method).toBe('POST');
     expect(call.url.pathname).toBe('/repos/acme/widget/git/refs');
-    expect(call.body).toEqual({ ref: 'refs/heads/nightproof/unit-12', sha: SHA });
+    expect(call.body).toEqual({ ref: 'refs/heads/proofwright/unit-12', sha: SHA });
   });
 
   it('treats 422 "already exists" as success by re-reading the ref', async () => {
@@ -565,25 +565,25 @@ describe('createBranchRef', () => {
         return jsonResponse({ message: 'Reference already exists' }, { status: 422 });
       }
       if (call.method === 'GET') {
-        return jsonResponse({ ref: 'refs/heads/nightproof/unit-12', object: { sha: SHA2, type: 'commit' } });
+        return jsonResponse({ ref: 'refs/heads/proofwright/unit-12', object: { sha: SHA2, type: 'commit' } });
       }
       throw new Error(`unexpected ${call.method}`);
     });
     const { client } = makeClient();
 
-    const result = await client.createBranchRef({ branch: 'nightproof/unit-12', sha: SHA });
+    const result = await client.createBranchRef({ branch: 'proofwright/unit-12', sha: SHA });
 
-    expect(result).toMatchObject({ branch: 'nightproof/unit-12', sha: SHA2, created: false });
+    expect(result).toMatchObject({ branch: 'proofwright/unit-12', sha: SHA2, created: false });
     expect(calls.map((c) => c.method)).toEqual(['POST', 'GET']);
-    expect(calls[1]?.url.pathname).toBe('/repos/acme/widget/git/ref/heads/nightproof/unit-12');
+    expect(calls[1]?.url.pathname).toBe('/repos/acme/widget/git/ref/heads/proofwright/unit-12');
   });
 
   it('validates sha and branch locally', async () => {
     const { calls } = stubFetch(() => jsonResponse({}));
     const { client } = makeClient();
-    await expect(client.createBranchRef({ branch: 'nightproof/x', sha: 'not-a-sha' })).rejects.toBeInstanceOf(GitHubInputError);
+    await expect(client.createBranchRef({ branch: 'proofwright/x', sha: 'not-a-sha' })).rejects.toBeInstanceOf(GitHubInputError);
     await expect(client.createBranchRef({ branch: 'bad branch', sha: SHA })).rejects.toBeInstanceOf(GitHubInputError);
-    await expect(client.createBranchRef({ branch: 'nightproof/../x', sha: SHA })).rejects.toBeInstanceOf(GitHubInputError);
+    await expect(client.createBranchRef({ branch: 'proofwright/../x', sha: SHA })).rejects.toBeInstanceOf(GitHubInputError);
     expect(calls).toHaveLength(0);
   });
 });
@@ -602,12 +602,12 @@ describe('getFile', () => {
     );
     const { client } = makeClient();
 
-    const file = await client.getFile({ path: '/src/my file.ts', ref: 'nightproof/unit-12' });
+    const file = await client.getFile({ path: '/src/my file.ts', ref: 'proofwright/unit-12' });
 
     expect(file).toEqual({ path: 'src/my file.ts', sha: 'blob-sha', size: 11, content: 'hello world' });
     const call = calls[0]!;
     expect(call.url.pathname).toBe('/repos/acme/widget/contents/src/my%20file.ts');
-    expect(call.url.searchParams.get('ref')).toBe('nightproof/unit-12');
+    expect(call.url.searchParams.get('ref')).toBe('proofwright/unit-12');
   });
 
   it('throws GitHubParseError for directories and for files too large for the contents API', async () => {
@@ -632,10 +632,10 @@ describe('createPR', () => {
     const { client } = makeClient();
 
     const result = await client.createPR({
-      head: 'nightproof/unit-12',
+      head: 'proofwright/unit-12',
       base: 'main',
       title: 'test(money): cover roundHalfUp',
-      body: 'Night Proof evidence attached.',
+      body: 'Proofwright evidence attached.',
       draft: false,
     });
 
@@ -645,10 +645,10 @@ describe('createPR', () => {
     expect(call.method).toBe('POST');
     expect(call.url.pathname).toBe('/repos/acme/widget/pulls');
     expect(call.body).toEqual({
-      head: 'nightproof/unit-12',
+      head: 'proofwright/unit-12',
       base: 'main',
       title: 'test(money): cover roundHalfUp',
-      body: 'Night Proof evidence attached.',
+      body: 'Proofwright evidence attached.',
       draft: false,
     });
   });
@@ -656,20 +656,20 @@ describe('createPR', () => {
   it('treats 422 "already exists" as success by looking up the open PR for the head', async () => {
     const { calls } = stubFetch((call) => {
       if (call.method === 'POST') {
-        return jsonResponse({ message: 'A pull request already exists for acme:nightproof/unit-12.' }, { status: 422 });
+        return jsonResponse({ message: 'A pull request already exists for acme:proofwright/unit-12.' }, { status: 422 });
       }
       if (call.method === 'GET') return jsonResponse([prBody()]);
       throw new Error(`unexpected ${call.method}`);
     });
     const { client } = makeClient();
 
-    const result = await client.createPR({ head: 'nightproof/unit-12', base: 'main', title: 't' });
+    const result = await client.createPR({ head: 'proofwright/unit-12', base: 'main', title: 't' });
 
     expect(result.created).toBe(false);
     expect(result.pr.number).toBe(12);
     expect(calls.map((c) => c.method)).toEqual(['POST', 'GET']);
     expect(calls[1]?.url.pathname).toBe('/repos/acme/widget/pulls');
     expect(calls[1]?.url.searchParams.get('state')).toBe('open');
-    expect(calls[1]?.url.searchParams.get('head')).toBe('acme:nightproof/unit-12');
+    expect(calls[1]?.url.searchParams.get('head')).toBe('acme:proofwright/unit-12');
   });
 });

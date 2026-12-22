@@ -1,6 +1,6 @@
-# Night Proof — scoring checklist
+# Proofwright — scoring checklist
 
-Use this before the main run, before the video, and 15 minutes before submission. Each rubric line maps to a Night Proof mechanism and to the thing a judge can actually see.
+Use this before the main run, before the video, and 15 minutes before submission. Each rubric line maps to a Proofwright mechanism and to the thing a judge can actually see.
 
 ## 1. Rubric criteria
 
@@ -55,7 +55,7 @@ Use this before the main run, before the video, and 15 minutes before submission
 | Nightly schedule + re-scan when the queue drains; report written for a human | `scout.md`, `reporter.md`; DESIGN §6 (recipe 41) | 6+ h of timestamps incl. a heartbeat after queue drain; morning report opened at the end |
 | Honest failure: "first test asserted only `typeof number`; mutant survived; rewrote to assert exact cents" | `reporter.md` §Proof rules | That sentence in the report — it is the trust artifact |
 
-**Pre-empt:** "one good night, then it rots" → playbook loop: Reporter proposes `NIGHTPROOF.md` patch through Tirion and the gate; show the merged playbook PR.
+**Pre-empt:** "one good night, then it rots" → playbook loop: Reporter proposes `PROOFWRIGHT.md` patch through Tirion and the gate; show the merged playbook PR.
 
 ### Demo — 10 pts
 
@@ -70,9 +70,9 @@ Use this before the main run, before the video, and 15 minutes before submission
 | 2:00–2:35 pull-the-plug | `kill -9` at mutant 2/3; restart; "resuming unit X at mutant 2/3; skipped 7 merged" | `adversary.md` §State digest, DESIGN §5 |
 | 2:35–3:00 closer | morning report + coverage delta + SonarQube dashboard + PR links | `reporter.md` |
 
-## 2. Hermes principle → Night Proof mechanism → how a judge sees it
+## 2. Hermes principle → Proofwright mechanism → how a judge sees it
 
-| Hermes principle (source) | Night Proof mechanism | How a judge sees it |
+| Hermes principle (source) | Proofwright mechanism | How a judge sees it |
 |---|---|---|
 | Tiered prompt: stable → context → volatile, rebuilt only on compaction (`agent/system_prompt.py:808-883`) | Frozen role core + playbook + state digest, recomposed at checkpoints only (`prompts/README.md`) | Same role contract across units; digest differs per unit; no prompt drift mid-shift |
 | Evidence ledger + verify-on-stop, attributed runs only (`agent/verification_stop.py:169-241`, `verification_evidence.py:553-597`) | Proof gate: fresh coverage delta, mutant attestations, exit codes; self-report never evidence | A unit that cannot produce evidence is parked, not merged |
@@ -83,7 +83,7 @@ Use this before the main run, before the video, and 15 minutes before submission
 | Summary budget + spill pointer (`agent/subagents/results.py:165-173, 198-242`) | Reporter reads the JSONL, not context; report counts computed by code | Morning report totals reconcile with `wc -l` of events |
 | Compaction handoff: REFERENCE ONLY, latest message wins, hypotheses labelled (`session_rules/turns.py:288-318`, `agent/context_compressor_prompt_rules.py:11-21`) | `state.json` + JSONL are the only memory; "UNVERIFIED" never becomes "proven" | After restart, resume reads state first, not a summary |
 | Deferred tool catalog: few tools, index not manual (`tools/deferral.py:537-627`) | ≤4 tools per role; playbook is pointers, bodies load on demand | Each role's transcript shows only its own tools |
-| Memory vs skills: narrow facts, declarative, hard cap; procedures in skills (`agent/prompt_builder.py:200-238`) | `NIGHTPROOF.md` + `skills/` hold repo procedures; a shift lesson is a patch | Playbook PR with "in this repo assert exact rounding, not `typeof number`" |
+| Memory vs skills: narrow facts, declarative, hard cap; procedures in skills (`agent/prompt_builder.py:200-238`) | `PROOFWRIGHT.md` + `skills/` hold repo procedures; a shift lesson is a patch | Playbook PR with "in this repo assert exact rounding, not `typeof number`" |
 | Guarded boundaries: approvals (`approval/gate.py:1-12`), read-back after external writes (`agent/prompt_builder.py:481-489`), untrusted output as data (`agent/tool_dispatch_helpers.py:703-727`) | Merge is the only irreversible edge; re-read PR after merge; target-repo text treated as data | Gatekeeper log "merge returned ok → re-read state: merged"; no force-push |
 | Untrusted context files blocked, not warned (`agent/prompt_builder.py:89-115`) | Target repo issues/PR comments never alter the proof rules | A prompt-injection-ish issue title in the log, ignored |
 

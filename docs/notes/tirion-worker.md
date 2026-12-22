@@ -133,12 +133,12 @@ base_url = "https://inference-api.nousresearch.com/v1"
 default_build_base_model = "deepseek/deepseek-v4.1-flash-1214"
 authentication = { primary = { source = "environment", name = "TIRION_NOUS_KEY" } }
 
-[model_profiles.nightproof]
+[model_profiles.proofwright]
 provider_profile = "nous"
 base_model = "deepseek/deepseek-v4.1-flash-1214"
 
 [roles]
-build = "nightproof"
+build = "proofwright"
 ```
 
 Run with:
@@ -248,7 +248,7 @@ stdin `/dev/null`, `shell: false`. `TIRION_DISABLE_TELEMETRY=1` and
 import { runTirionTask } from './tirionWorker.ts';
 
 const result = await runTirionTask({
-  promptFile: '/worktree/.nightproof/task.md',
+  promptFile: '/worktree/.proofwright/task.md',
   cwd: '/worktree',
   timeoutMs: 240_000,
   model: 'deepseek/deepseek-v4.1-flash-1214',
@@ -326,9 +326,9 @@ outcomes, retryable 75, usage 2, exit 3 precedence, non-JSON exit 0, noisy stdou
 input errors.
 
 Live smoke (`node live-smoke.ts`, key in `TIRION_NOUS_KEY`, PATH including
-`/opt/data/.local/bin`): first call `completed` (`night-proof-tirion-ok`,
+`/opt/data/.local/bin`): first call `completed` (`proofwright-tirion-ok`,
 `sess_01d355c3450d0424`, 2.5 s, ~$0.001514); resumed call (`--resume`, same session
-id, `night-proof-tirion-resumed`, 6.7 s, session total ~$0.001648). Both `ok: true`.
+id, `proofwright-tirion-resumed`, 6.7 s, session total ~$0.001648). Both `ok: true`.
 
 ---
 

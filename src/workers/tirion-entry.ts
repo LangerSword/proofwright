@@ -22,7 +22,7 @@ interface LlmSettings {
 }
 
 function readAuthJson(): { baseUrl?: string; apiKey?: string } {
-  const authPath = envStr("NIGHT_PROOF_AUTH_JSON") ?? "/opt/data/auth.json";
+  const authPath = envStr("PROOFWRIGHT_AUTH_JSON") ?? "/opt/data/auth.json";
   if (!existsSync(authPath)) return {};
   try {
     const parsed = JSON.parse(readFileSync(authPath, "utf8")) as {
@@ -39,7 +39,7 @@ function readAuthJson(): { baseUrl?: string; apiKey?: string } {
 }
 
 function readKeyFile(): string | undefined {
-  const keyFile = envStr("NIGHT_PROOF_LLM_KEY_FILE");
+  const keyFile = envStr("PROOFWRIGHT_LLM_KEY_FILE");
   if (keyFile === undefined || !existsSync(keyFile)) return undefined;
   const text = readFileSync(keyFile, "utf8").trim();
   return text === "" ? undefined : text;
@@ -47,12 +47,12 @@ function readKeyFile(): string | undefined {
 
 function resolveLlm(): LlmSettings {
   const auth = readAuthJson();
-  const baseUrl = envStr("NIGHT_PROOF_LLM_BASE_URL") ?? auth.baseUrl;
-  const apiKey = envStr("NIGHT_PROOF_LLM_KEY") ?? envStr("TIRION_NOUS_KEY") ?? readKeyFile() ?? auth.apiKey;
-  const model = envStr("NIGHT_PROOF_LLM_MODEL") ?? "deepseek/deepseek-v4.1-flash-1214";
+  const baseUrl = envStr("PROOFWRIGHT_LLM_BASE_URL") ?? auth.baseUrl;
+  const apiKey = envStr("PROOFWRIGHT_LLM_KEY") ?? envStr("TIRION_NOUS_KEY") ?? readKeyFile() ?? auth.apiKey;
+  const model = envStr("PROOFWRIGHT_LLM_MODEL") ?? "deepseek/deepseek-v4.1-flash-1214";
   if (baseUrl === undefined || apiKey === undefined) {
     throw new Error(
-      "No LLM credentials: set NIGHT_PROOF_LLM_BASE_URL + NIGHT_PROOF_LLM_KEY (or NIGHT_PROOF_LLM_KEY_FILE), or provide /opt/data/auth.json (providers.nous)."
+      "No LLM credentials: set PROOFWRIGHT_LLM_BASE_URL + PROOFWRIGHT_LLM_KEY (or PROOFWRIGHT_LLM_KEY_FILE), or provide /opt/data/auth.json (providers.nous)."
     );
   }
   return { baseUrl, apiKey, model };
@@ -67,20 +67,20 @@ base_url = "${llm.baseUrl}"
 default_build_base_model = "${llm.model}"
 authentication = { primary = { source = "environment", name = "TIRION_NOUS_KEY" } }
 
-[model_profiles.nightproof]
+[model_profiles.proofwright]
 provider_profile = "nous"
 base_model = "${llm.model}"
 
 [roles]
-build = "nightproof"
+build = "proofwright"
 `;
 }
 
 function buildPrompt(task: AuthorTask): string {
   const unit = task.unit;
-  return `# Night Proof — Author task: ${unit.unitId} (pass ${task.pass})
+  return `# Proofwright — Author task: ${unit.unitId} (pass ${task.pass})
 
-You are the Author's coding CLI on Night Proof's night shift. Your only job is to write ONE test
+You are the Author's coding CLI on Proofwright's night shift. Your only job is to write ONE test
 file that covers one uncovered unit of this codebase. You never change production code.
 
 ## The unit
@@ -115,12 +115,12 @@ ${task.instruction?.trim() || "Write a test file covering the uncovered range. A
 - Cover every branch in the uncovered range: true and false sides, empty and non-empty inputs,
   boundary values, and each distinct error path.
 - Deterministic only: no real sleeps, real clocks, network, or random data.
-- Match this repo's conventions: Vitest, imports from test/nightproof/<unit>.test.ts reach
+- Match this repo's conventions: Vitest, imports from test/proofwright/<unit>.test.ts reach
   production code at ../../src/... Read at least one test under test/ first.
 
 ## Steps
 1. Read the target file and the uncovered lines. Read one nearby test under test/ for conventions.
-2. Write ${task.testFile} (create the test/nightproof/ directory if needed).
+2. Write ${task.testFile} (create the test/proofwright/ directory if needed).
 3. Run npx vitest run ${task.testFile}. Fix your test until it passes.
 4. Run git status --porcelain and confirm only test files changed; revert anything else.
 5. Answer with the report below.
@@ -144,7 +144,7 @@ async function readStdin(): Promise<string> {
 
 async function main(): Promise<void> {
   const task = JSON.parse(await readStdin()) as AuthorTask;
-  const metaDir = join(task.worktree, ".nightproof");
+  const metaDir = join(task.worktree, ".proofwright");
   mkdirSync(metaDir, { recursive: true });
   const promptFile = join(metaDir, `author-${task.unitId}-pass${task.pass}.md`);
   writeFileSync(promptFile, buildPrompt(task));
@@ -155,7 +155,7 @@ async function main(): Promise<void> {
 
   const configuredBin = envStr("TIRION_BIN");
   const bin = configuredBin ?? (existsSync("/opt/data/.local/bin/tirion") ? "/opt/data/.local/bin/tirion" : "tirion");
-  const timeoutMs = Number(envStr("NIGHT_PROOF_AUTHOR_TIMEOUT_MS") ?? 420_000);
+  const timeoutMs = Number(envStr("PROOFWRIGHT_AUTHOR_TIMEOUT_MS") ?? 420_000);
 
   const result = await runTirionTask({
     promptFile,

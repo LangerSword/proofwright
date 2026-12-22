@@ -6,9 +6,9 @@ base_url = "https://inference-api.nousresearch.com/v1"
 default_build_base_model = "deepseek/deepseek-v4.1-flash-1214"
 authentication = { primary = { source = "environment", name = "TIRION_NOUS_KEY" } }
 
-[model_profiles.nightproof]
+[model_profiles.proofwright]
 provider_profile = "nous"
 base_model = "deepseek/deepseek-v4.1-flash-1214"
 
 [roles]
-build = "nightproof"
+build = "proofwright"

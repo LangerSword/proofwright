@@ -102,7 +102,7 @@ describe('getPRGateStatus', () => {
     );
     const { client } = makeClient();
 
-    const result = await client.getPRGateStatus({ projectKey: 'wemakedevs_night-proof', pullRequest: 12 });
+    const result = await client.getPRGateStatus({ projectKey: 'wemakedevs_proofwright', pullRequest: 12 });
 
     expect(result.status).toBe('OK');
     expect(result.ignoredConditions).toBe(false);
@@ -120,7 +120,7 @@ describe('getPRGateStatus', () => {
     const call = calls[0]!;
     expect(call.method).toBe('GET');
     expect(call.url.pathname).toBe('/api/qualitygates/project_status');
-    expect(call.url.searchParams.get('projectKey')).toBe('wemakedevs_night-proof');
+    expect(call.url.searchParams.get('projectKey')).toBe('wemakedevs_proofwright');
     expect(call.url.searchParams.get('pullRequest')).toBe('12');
     expect(call.headers.authorization).toBe(`Basic ${Buffer.from(`${TOKEN}:`).toString('base64')}`);
     expect(call.headers.accept).toBe('application/json');
@@ -209,9 +209,9 @@ describe('getMainGateStatus', () => {
   it('omits pullRequest and hits the same endpoint for the main branch', async () => {
     const { calls } = stubFetch(() => jsonResponse(gateBody('OK')));
     const { client } = makeClient();
-    const result = await client.getMainGateStatus({ projectKey: 'night-proof-own' });
+    const result = await client.getMainGateStatus({ projectKey: 'proofwright-own' });
     expect(result.status).toBe('OK');
-    expect(calls[0]?.url.searchParams.get('projectKey')).toBe('night-proof-own');
+    expect(calls[0]?.url.searchParams.get('projectKey')).toBe('proofwright-own');
     expect(calls[0]?.url.searchParams.has('pullRequest')).toBe(false);
     expect(calls[0]?.url.searchParams.has('branch')).toBe(false);
   });

@@ -1,5 +1,5 @@
 /**
- * Shared HTTP plumbing for the Night Proof gate clients.
+ * Shared HTTP plumbing for the Proofwright gate clients.
  *
  * - bounded retries with exponential backoff for 429 / 5xx / transport failures
  * - Retry-After support (capped so an overnight shift never sleeps for an hour)

@@ -1,6 +1,6 @@
-# Night Proof — the site
+# Proofwright — the site
 
-A static, multi-page **Astro** site for Night Proof in the visual language of hermesagent.com:
+A static, multi-page **Astro** site for Proofwright in the visual language of hermesagent.com:
 electric-blue field alternating with paper bands, ultra-light condensed **Oswald Variable** display
 type, **Mona Sans Variable** body, a centred two-line wordmark header, blue-duotone halftone
 illustrations and an interactive "Adversary's bench". Built as a real site: clean URLs, no `.html`
@@ -63,16 +63,16 @@ PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright \
 (GitHub Pages project site):
 
 ```bash
-SITE_URL=https://user.github.io BASE_PATH=/night-proof npm run build
+SITE_URL=https://user.github.io BASE_PATH=/proofwright npm run build
 ```
 
 `SITE_URL` also turns on `dist/sitemap.xml` and appends the sitemap to `robots.txt`; without it no
 fake domain is written. `base` is threaded through every href/srcset by `lib/url.ts`, so the same
-build works at `/` or `/night-proof/`.
+build works at `/` or `/proofwright/`.
 
 ## Latest redesigns, taken into account (captured 22 Dec 2026)
 
-Every site Night Proof sits between was re-measured live at 1440×900 with Playwright
+Every site Proofwright sits between was re-measured live at 1440×900 with Playwright
 (`../rea/ref2/observations.json`, `accents.json`, `*-hero.png`). The home page now carries a
 **"Five tools. One night shift."** band that distils each current redesign into one tile, plus a
 real **shift log** window; the receipts page adopts their stat-card and terminal patterns.

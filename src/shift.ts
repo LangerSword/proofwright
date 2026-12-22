@@ -118,7 +118,7 @@ export function writeMorningReport(epochId: string, summary: ShiftSummary): stri
   }
 
   const lines: string[] = [];
-  lines.push(`# NIGHT PROOF — Morning Report (${epochId})`);
+  lines.push(`# PROOFWRIGHT — Morning Report (${epochId})`);
   lines.push("");
   lines.push(
     `Shift ${ist(summary.startedAt)}–${ist(summary.endedAt)} IST · ${hours} h ${String(minutes).padStart(2, "0")} m unattended · ${summary.attempted} units attempted · ${summary.merged} PRs merged · ${summary.needsHuman} needs-human · ${summary.rejected} rejected · status ${summary.status}`
@@ -333,7 +333,7 @@ export function createOpenShiftWindowTool(options: { model: SpikeModel; windowMs
   return tool({
     name: "open_shift_window",
     description:
-      "Open the Night Proof shift window for one nightly epoch: run the queued units through the Author/Adversary/Gatekeeper state machine until the window closes. Idempotent per epoch.",
+      "Open the Proofwright shift window for one nightly epoch: run the queued units through the Author/Adversary/Gatekeeper state machine until the window closes. Idempotent per epoch.",
     inputSchema: { epochId: "string" },
     mutating: true,
     execute: async ({ epochId }: { epochId: string }) => {

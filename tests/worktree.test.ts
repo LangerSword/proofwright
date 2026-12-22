@@ -27,10 +27,10 @@ describe("unit worktrees share history with main (a PR must be mergeable)", () =
     initRepo(target);
     const mainSha = git(target, ["rev-parse", "main"]).stdout.trim();
 
-    const savedTarget = process.env.NIGHT_PROOF_TARGET;
-    const savedRuns = process.env.NIGHT_PROOF_RUNS;
-    process.env.NIGHT_PROOF_TARGET = target;
-    process.env.NIGHT_PROOF_RUNS = runs;
+    const savedTarget = process.env.PROOFWRIGHT_TARGET;
+    const savedRuns = process.env.PROOFWRIGHT_RUNS;
+    process.env.PROOFWRIGHT_TARGET = target;
+    process.env.PROOFWRIGHT_RUNS = runs;
     try {
       const unit: Unit = {
         unitId: "np-src-shipping-L2-L2",
@@ -43,19 +43,19 @@ describe("unit worktrees share history with main (a PR must be mergeable)", () =
       };
       const wt = ensureWorktree(unit);
 
-      expect(git(wt, ["rev-parse", "--abbrev-ref", "HEAD"]).stdout.trim()).toBe("nightproof/np-src-shipping-L2-L2");
+      expect(git(wt, ["rev-parse", "--abbrev-ref", "HEAD"]).stdout.trim()).toBe("proofwright/np-src-shipping-L2-L2");
       // The branch shares history with main — without this GitHub cannot build a PR from main.
       expect(git(wt, ["merge-base", "main", "HEAD"]).stdout.trim()).toBe(mainSha);
 
-      const testFile = "test/nightproof/np-src-shipping-L2-L2.pass1.test.ts";
-      mkdirSync(path.join(wt, "test/nightproof"), { recursive: true });
+      const testFile = "test/proofwright/np-src-shipping-L2-L2.pass1.test.ts";
+      mkdirSync(path.join(wt, "test/proofwright"), { recursive: true });
       writeFileSync(path.join(wt, testFile), "import { expect, it } from 'vitest';\nit('ship', () => expect(true).toBe(true));\n");
-      expect(commitPaths(wt, [testFile], "nightproof: add test").ok).toBe(true);
+      expect(commitPaths(wt, [testFile], "proofwright: add test").ok).toBe(true);
 
       const diff = git(wt, ["diff", "--name-only", "main...HEAD"]).stdout.trim().split("\n");
       expect(diff).toEqual([testFile]);
-      // Only our own .nightproof/ working files may remain untracked outside test/.
-      expect(changedPaths(wt).filter((p) => !p.startsWith(".nightproof/"))).toEqual([]);
+      // Only our own .proofwright/ working files may remain untracked outside test/.
+      expect(changedPaths(wt).filter((p) => !p.startsWith(".proofwright/"))).toEqual([]);
 
       // Illegal changes (an edited source file + an untracked file) are reverted by the guard helper.
       writeFileSync(path.join(wt, "src/shipping.ts"), "export const hacked = true;\n");
@@ -68,10 +68,10 @@ describe("unit worktrees share history with main (a PR must be mergeable)", () =
       expect(changedPaths(wt).filter((p) => !isAllowedChange(p))).toEqual([]);
       expect(readFileSync(path.join(wt, "src/shipping.ts"), "utf8")).toContain("x > 0 ? 1 : 0");
     } finally {
-      if (savedTarget === undefined) delete process.env.NIGHT_PROOF_TARGET;
-      else process.env.NIGHT_PROOF_TARGET = savedTarget;
-      if (savedRuns === undefined) delete process.env.NIGHT_PROOF_RUNS;
-      else process.env.NIGHT_PROOF_RUNS = savedRuns;
+      if (savedTarget === undefined) delete process.env.PROOFWRIGHT_TARGET;
+      else process.env.PROOFWRIGHT_TARGET = savedTarget;
+      if (savedRuns === undefined) delete process.env.PROOFWRIGHT_RUNS;
+      else process.env.PROOFWRIGHT_RUNS = savedRuns;
       rmSync(base, { recursive: true, force: true });
     }
   });

@@ -1,6 +1,6 @@
 # Gates + Reporter — handoff notes
 
-Package: `/opt/data/night-proof/lab/gates` (`@night-proof/gates`, TypeScript, vitest).
+Package: `/opt/data/night-proof/lab/gates` (`@proofwright/gates`, TypeScript, vitest).
 Scope built: SonarQube Cloud client, GitHub REST client (no `gh`), crash-safe per-unit state store, append-only JSONL log, morning report, lessons stub, demo.
 
 **Verification status:** `npx tsc --noEmit` clean; `npx vitest run` → 4 files, **108 tests passed**; `npm run demo` regenerated the sample report. All API tests use mocked global `fetch`. **No live SonarCloud/GitHub call has been made** (no credentials here). Do not claim live verification in the submission until the checklist below is done.
@@ -77,7 +77,7 @@ JSONL: `<runDir>/runs/<YYYY-MM-DD>.jsonl`, one `{ts, unitId, role, event, data}`
 
 `generateMorningReport({state, events?, queue?, coverageBefore?, coverageAfter?, shiftStart?, shiftEnd?, timeZone?, dateLabel?, maxMerged?, maxNeedsYou?, maxWhatWentWrong?})` → markdown, exactly 8 lines, trailing newline:
 
-1. `NIGHT PROOF — Morning Report, Dec 22` (date from `shiftEnd` in the zone, `en-US`; omitted if no date)
+1. `PROOFWRIGHT — Morning Report, Dec 22` (date from `shiftEnd` in the zone, `en-US`; omitted if no date)
 2. `Shift 00:30–07:02 IST · 6 h 32 m unattended · N units attempted · N PRs merged · N needs-human · N rejected`
 3. `Tests written N · proven by mutant kill N · rewritten after bounce N · rejected as vacuous N`
 4. `Mutants injected N · killed N · survived N (→ N rewritten, N discarded)`

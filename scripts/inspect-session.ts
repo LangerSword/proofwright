@@ -2,7 +2,7 @@ import { FileSubagentSessionStore, SubagentSupervisor } from "@future-agi/omega-
 
 const storePath = process.argv[2] ?? "runs-live-4/subagent-sessions.json";
 const wantId = process.argv[3];
-const sup = new SubagentSupervisor({ store: new FileSubagentSessionStore(storePath), supervisorId: "night-proof-author" });
+const sup = new SubagentSupervisor({ store: new FileSubagentSessionStore(storePath), supervisorId: "proofwright-author" });
 const sessions = await sup.list();
 for (const s of sessions) {
   if (wantId !== undefined && s.id !== wantId) continue;

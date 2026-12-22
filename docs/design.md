@@ -1,6 +1,6 @@
-# Night Proof — design & idea for Night Shift 2026
+# Proofwright — design & idea for Night Shift 2026
 
-Working name: **Night Proof** — "Coverage you can trust by morning."
+Working name: **Proofwright** — "Coverage you can trust by morning."
 Event: WeMakeDevs Night Shift (Sonar × Future AGI), Dec 17–23 2026, deadline Wed Dec 23, 23:59 IST (18:29 UTC).
 Hard clock: the ≥6 h unattended run must start by Dec 23, 17:59 IST / 12:29 UTC.
 
@@ -10,10 +10,10 @@ Hard clock: the ≥6 h unattended run must start by Dec 23, 17:59 IST / 12:29 UT
 
 Read directly from the Hermes source at `/opt/hermes` (MIT, Python). REA (`reverse-engineer-anything`) is a catalog skill for shipped binaries/Electron/APK/firmware and is not installed; for readable source, the teardown below is the real reverse engineering.
 
-| # | Principle | What Hermes actually does (source) | What Night Proof does with it |
+| # | Principle | What Hermes actually does (source) | What Proofwright does with it |
 |---|---|---|---|
 | 1 | **Tiered, cache-aware prompt assembly** | System prompt is assembled as ordered tiers — `stable` (identity, guidance, coding brief), `context` (project files, workspace), `volatile` (skills index, memory, timestamp, env hints) — built once, "never re-rendered mid-session", rebuilt only after compression (`agent/system_prompt.py:808-899`). | Every role prompt = frozen core (role, contract, proof rules) + repo playbook + volatile state digest (queue, current unit, attempt). Recomposed only at checkpoint boundaries. |
-| 2 | **Skills as an index, not a manual; memory stays narrow** | Prompt lists only name + one-line description for ~40 skills; bodies load on demand. Memory is only "facts that apply to EVERY session", declarative, hard char budget, consolidate when full (`agent/prompt_builder.py:200-238`, `:1437-1532`). | Per-repo playbook (`NIGHTPROOF.md` + `skills/`): test conventions, fixtures, known traps — indexed, loaded only by roles that need it. Lessons from each shift get patched back into it. |
+| 2 | **Skills as an index, not a manual; memory stays narrow** | Prompt lists only name + one-line description for ~40 skills; bodies load on demand. Memory is only "facts that apply to EVERY session", declarative, hard char budget, consolidate when full (`agent/prompt_builder.py:200-238`, `:1437-1532`). | Per-repo playbook (`PROOFWRIGHT.md` + `skills/`): test conventions, fixtures, known traps — indexed, loaded only by roles that need it. Lessons from each shift get patched back into it. |
 | 3 | **Deferred tool catalog** | ~12 core tools in prompt; 17 more discovered via `tool_search → tool_describe → tool_call`. Guardrails treat those lookups as deterministic catalog queries (`agent/tool_guardrails.py:29-35`). | No role gets more than 4 tools. Scout: coverage JSON + Sonar measures. Author: Tirion + git + PR. Adversary: mutate + run test file. Gatekeeper: Sonar gate + `gh`. Reporter: runs/ + webhook. |
 | 4 | **Verification ledger + verify-on-stop gate** | Evidence DB records fresh, *attributed* check runs. When the model tries to finish right after editing code without fresh evidence, a bounded nudge is injected; piped/unattributed runs don't count (`agent/verification_stop.py`, `agent/verification_evidence.py`). | **Proof gate.** A unit leaves verification only with fresh evidence artifacts: coverage delta for the new lines, mutant kill attestations, test exit codes. Tirion's self-report is never evidence. |
 | 5 | **Bounded loops and budgets** | 3rd identical (tool, args, result) call becomes an in-result steer; A-B-A-B call cycles detected; per-agent iteration budget is the backstop (`agent/tool_guardrails.py`, `agent/iteration_budget.py`). | Hard caps per unit: 3 author passes (2 bounces), 3 mutation sites, time budget; a gate failure parks the unit (the Sonar fix round is not wired yet); on exhaustion → `needs-human` with reason and move on. No infinite Author⇄Adversary ping-pong. |
@@ -24,9 +24,9 @@ Read directly from the Hermes source at `/opt/hermes` (MIT, Python). REA (`rever
 
 ---
 
-## 2. The idea: Night Proof — mutation-verified test crew
+## 2. The idea: Proofwright — mutation-verified test crew
 
-**Niche.** Everyone can generate tests; nobody trusts them. AI-written tests pass on the current code by construction — coverage goes up, confidence doesn't. Night Proof is the night shift that writes tests for uncovered code and *only keeps the ones proven to bite*: an Adversary agent injects a real bug (mutant) into the newly covered lines; if the new test still passes, the test is vacuous and gets sent back or thrown away.
+**Niche.** Everyone can generate tests; nobody trusts them. AI-written tests pass on the current code by construction — coverage goes up, confidence doesn't. Proofwright is the night shift that writes tests for uncovered code and *only keeps the ones proven to bite*: an Adversary agent injects a real bug (mutant) into the newly covered lines; if the new test still passes, the test is vacuous and gets sent back or thrown away.
 
 One line: **"We don't count coverage. We prove it."**
 
@@ -44,7 +44,7 @@ Why this niche fits Night Shift:
 | Agent | Job | Tools | Output / handoff |
 |---|---|---|---|
 | **Scout** | Run coverage on the target repo, read SonarQube measures, build the ranked queue of uncovered regions ("units"); re-scan when the queue drains. | coverage JSON, Sonar API, fs | `runs/queue.json`: `{unitId, file, startLine, endLine, uncoveredLines, srcHash}` |
-| **Author** | For one unit: in a fresh worktree, call Tirion headless to write tests only (never src), run them, commit, push branch `nightproof/<unitId>`, open PR. | `tirion --prompt @task.md --format result-json`, git, `gh pr create` | `{branch, pr, commit, tirionSessionId, cost}` |
+| **Author** | For one unit: in a fresh worktree, call Tirion headless to write tests only (never src), run them, commit, push branch `proofwright/<unitId>`, open PR. | `tirion --prompt @task.md --format result-json`, git, `gh pr create` | `{branch, pr, commit, tirionSessionId, cost}` |
 | **Adversary** | Pick ≤3 mutable sites inside the newly covered lines; apply one mutant at a time in a temp copy (ROR `<`↔`<=`, LCR `&&`↔`||`, boolean literal flip); run only the new test file. Test fails = mutant killed. Test passes = survived → bounce with mutant diff. | ts-morph mutator, test runner, git restore | `{mutants:[{site, from, to, killed, digest}], killRate, verdict}` |
 | **Gatekeeper** | Poll SonarQube PR gate (`/api/qualitygates/project_status?projectKey=…&pullRequest=…`); on failure fetch the PR's issues and park the unit as `needs-human` with them (the one fix round is not wired yet); merge only on OK. Re-read PR state after merge. | Sonar API, GitHub REST | `{gateStatus, sonarFindings, merged\|parked}` |
 | **Reporter / Chronicler** | Append JSONL events; write the morning report; patch the playbook with lessons; post to Slack/Discord. | runs/, fs, webhook | `reports/<date>.md`, `runs/<date>.jsonl`, playbook diff |
@@ -63,7 +63,7 @@ Why this niche fits Night Shift:
 
 **Morning report (also the Best Morning Report entry):**
 ```
-NIGHT PROOF — Morning Report, Dec 22
+PROOFWRIGHT — Morning Report, Dec 22
 Shift 00:30–07:02 IST · 7 h 02 m unattended · 22 units attempted · 14 PRs merged · 3 needs-human · 5 rejected
 Tests written 48 · proven by mutant kill 31 · rewritten after bounce 9 · parked unresolved 8
 Mutants injected 71 · killed 58 · survived 13 (→ 2 rewritten, 1 discarded)
@@ -77,7 +77,7 @@ What went wrong: first test for parseAmount asserted only `typeof number`; mutan
 
 ## 4. Scoring alignment
 
-| Criterion | Pts | How Night Proof earns it |
+| Criterion | Pts | How Proofwright earns it |
 |---|---|---|
 | Tirion + SonarQube | 25 | Every test and the fleet itself written through Tirion; SonarQube issues surfaced and fixed visibly; own repo gate green on real code; Sonar test smells routed to Tirion |
 | Omega | 25 | 5 roles with handoffs; checkpointed per-phase/per-mutant state; no repeated work after restart; long unattended run with readable JSONL log |
@@ -102,7 +102,7 @@ Bonuses: Best Morning Report (AirPods 5 per member), best social post (Keychron)
 
 ## 6. 48-hour build plan (from Dec 20 ~21:00 UTC = Dec 21 ~02:30 IST)
 
-- **+0–4 h** — `night-proof` + `night-proof-target` repos; Omega + Tirion install; SonarQube projects; target GH Actions (tests + lcov + sonar scan); one Tirion headless test; one PR gate poll. **Gate check: our own repo scans clean.**
+- **+0–4 h** — `proofwright` + `proofwright-target` repos; Omega + Tirion install; SonarQube projects; target GH Actions (tests + lcov + sonar scan); one Tirion headless test; one PR gate poll. **Gate check: our own repo scans clean.**
 - **+4–14 h** — Scout + queue + state store + JSONL; Author; Adversary mutator + runners + bounce; Gatekeeper; dry-run 2 units end-to-end.
 - **+14–22 h** — Omega checkpoints + `resume`; Reporter + morning report; pull-the-plug rehearsal; README; fix own SonarQube issues via Tirion.
 - **+22–26 h** — Launch main run ~01:00 IST Dec 22 with a planned real kill at ~h2 and restart; run to ≥07:00 IST.
@@ -140,4 +140,4 @@ Bonuses: Best Morning Report (AirPods 5 per member), best social post (Keychron)
 - Queue: built from the sample testbed's `coverage-final.json` (64 units at first; expanding to ≥350 so a real shift fills the 6-hour window).
 - Live proof: one unit ran end-to-end with live Omega agents + real Tirion (33.6 s, 9 tests) → baseline green → 3/3 ROR mutants killed → gate OK → merged. A live 4-unit shift: 3 merged, 1 parked after a bounce.
 - Discovery: the single-mutant unit `titleCase` (`<=`→`<` on a length-1 word) is an **equivalent mutant** — both branches return the same string, so no test can kill it. Fleet behaviour changed: mutants still surviving after the final pass now park the unit as `needs-human` (weak test *or* equivalent mutant) instead of calling the test vacuous. `rejected` is reserved for a test that fails on unmutated source.
-- Everything runs with `NIGHT_PROOF_GATE=local` (proof gate real, Sonar/GitHub stand-ins) until credentials are wired; `NIGHT_PROOF_GATE=cloud` exercises real PR creation, SonarQube PR gate polling and GitHub merge.
+- Everything runs with `PROOFWRIGHT_GATE=local` (proof gate real, Sonar/GitHub stand-ins) until credentials are wired; `PROOFWRIGHT_GATE=cloud` exercises real PR creation, SonarQube PR gate polling and GitHub merge.

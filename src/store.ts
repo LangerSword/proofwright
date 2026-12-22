@@ -10,7 +10,7 @@ export const SPIKE_ROOT = resolve(import.meta.dirname, "..");
 
 /** All spike state lives under one root so a scheduled shift can run against a clean ledger. */
 export function runsRoot(): string {
-  return process.env.NIGHT_PROOF_RUNS === undefined ? join(SPIKE_ROOT, "runs") : resolve(process.env.NIGHT_PROOF_RUNS);
+  return process.env.PROOFWRIGHT_RUNS === undefined ? join(SPIKE_ROOT, "runs") : resolve(process.env.PROOFWRIGHT_RUNS);
 }
 
 export function statePath(): string {

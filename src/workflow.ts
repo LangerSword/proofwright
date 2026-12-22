@@ -34,7 +34,7 @@ import { createRoleTools } from "./tools.ts";
 import type { Unit } from "./types.ts";
 import { dirname } from "node:path";
 
-export const UNIT_WORKFLOW_ID = "night-proof-unit";
+export const UNIT_WORKFLOW_ID = "proofwright-unit";
 export const MAX_AUTHOR_PASSES = 3; // first pass + 2 bounces, per the design's bounce budget
 
 export function unitWorkflow(agents: FleetAgents, tools: Record<string, ToolDefinition>) {
@@ -45,7 +45,7 @@ export function unitWorkflow(agents: FleetAgents, tools: Record<string, ToolDefi
   };
   return defineWorkflow({
     id: UNIT_WORKFLOW_ID,
-    name: "Night Proof unit",
+    name: "Proofwright unit",
     description: "Author → mutate → prove → gate → merge|reject for one coverage unit.",
     outputNodeId: "final",
     steps: [

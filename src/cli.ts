@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Night Proof × Omega spike CLI.
+// Proofwright × Omega spike CLI.
 //
 //   node src/cli.ts run      [u-01 u-02 ...] [--mode auto|live|scripted] [--crash-at probe:2|author] [--root DIR]
 //   node src/cli.ts resume   [u-01 u-02 ...] [--mode ...] [--root DIR]     (same path as run; named for the demo)
@@ -42,7 +42,7 @@ for (let i = 1; i < argv.length; i++) {
   else if (argv[i + 1] !== undefined && !argv[i + 1]!.startsWith("--")) flags[key!] = argv[++i]!;
   else flags[key!] = "true";
 }
-if (flags.root !== undefined) process.env.NIGHT_PROOF_RUNS = resolve(flags.root);
+if (flags.root !== undefined) process.env.PROOFWRIGHT_RUNS = resolve(flags.root);
 
 const message = (error: unknown): string => (error instanceof Error ? error.message : String(error));
 
