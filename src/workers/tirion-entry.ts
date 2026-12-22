@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { envStr } from "../config.ts";
 import { runTirionTask } from "./tirion.ts";
+import { startLlmProxy } from "./llm-proxy.ts";
 
 interface AuthorTask {
   unitId: string;
@@ -150,29 +151,41 @@ async function main(): Promise<void> {
   writeFileSync(promptFile, buildPrompt(task));
 
   const llm = resolveLlm();
+  // Loopback proxy: repairs transcripts whose assistant tool_calls lack tool results (the endpoint
+  // rejects those with HTTP 400) and logs every request to .proofwright/llm-proxy.log.
+  const proxy = await startLlmProxy({
+    targetBaseUrl: llm.baseUrl,
+    apiKey: llm.apiKey,
+    logPath: join(metaDir, "llm-proxy.log")
+  });
   const settingsPath = join(metaDir, `tirion-settings-pass${task.pass}.toml`);
-  writeFileSync(settingsPath, renderSettings(llm));
+  writeFileSync(settingsPath, renderSettings({ ...llm, baseUrl: proxy.url }));
 
   const configuredBin = envStr("TIRION_BIN");
   const bin = configuredBin ?? (existsSync("/opt/data/.local/bin/tirion") ? "/opt/data/.local/bin/tirion" : "tirion");
   const timeoutMs = Number(envStr("PROOFWRIGHT_AUTHOR_TIMEOUT_MS") ?? 420_000);
 
-  const result = await runTirionTask({
-    promptFile,
-    cwd: task.worktree,
-    timeoutMs,
-    model: llm.model,
-    bin,
-    providerConfig: {
-      settingsPath,
-      providerProfile: "nous",
-      apiKeyEnv: "TIRION_NOUS_KEY",
-      apiKey: llm.apiKey
-    },
-    permissionMode: "allow-and-record",
-    format: "result-json",
-    quiet: true
-  });
+  let result: Awaited<ReturnType<typeof runTirionTask>>;
+  try {
+    result = await runTirionTask({
+      promptFile,
+      cwd: task.worktree,
+      timeoutMs,
+      model: llm.model,
+      bin,
+      providerConfig: {
+        settingsPath,
+        providerProfile: "nous",
+        apiKeyEnv: "TIRION_NOUS_KEY",
+        apiKey: llm.apiKey
+      },
+      permissionMode: "allow-and-record",
+      format: "result-json",
+      quiet: true
+    });
+  } finally {
+    await proxy.close();
+  }
 
   const testFileExists = existsSync(join(task.worktree, task.testFile));
   const summary = {
@@ -184,6 +197,7 @@ async function main(): Promise<void> {
     durationMs: result.durationMs,
     testFile: task.testFile,
     testFileExists,
+    proxyRepairedToolCalls: proxy.repaired(),
     finalText: result.finalText.slice(0, 4000),
     usage: result.usageSummary,
     error: result.error ?? null
