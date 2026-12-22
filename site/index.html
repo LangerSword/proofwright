@@ -1,0 +1,899 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Design provenance: Mosaic study of hermesagent.com — principles kept: a loud field alternating with a quiet paper band, oversized light display vs quiet body, a numbered index, uppercase micro-labels. Direction: mosaic_design "The Signal Room". Original move: the page travels from night ink to morning paper and the reader can inject a mutant at the Adversary's bench. Reference map and token table: site/README.md. No reference assets, fonts or copy are used. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Night Proof — We don't count coverage. We prove it.</title>
+<meta name="description" content="Night Proof is a five-agent night-shift crew that writes tests for uncovered code and merges a test only when it kills a real injected mutant. Built for WeMakeDevs Night Shift 2026 with Omega, Tirion and SonarQube.">
+<meta name="color-scheme" content="dark light">
+<style>
+:root{
+  --night:#0a0c0f; --panel:#101319; --panel-2:#0d1015;
+  --line:#242933; --line-2:#1a1e26;
+  --ink:#f0eee5; --muted:#a5a8ad;
+  --lamp:#ffb454; --lamp-hi:#ffc678; --alive:#9fe870; --dead:#ff8470;
+  --paper:#f1ece0; --paper-2:#f7f3e8; --paper-ink:#1a1916; --paper-muted:#585549; --paper-line:#d3cbb8; --paper-accent:#8a4b0a;
+  --serif:"DejaVu Serif","Iowan Old Style",Georgia,"Times New Roman",serif;
+  --sans:"DejaVu Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"DejaVu Sans Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --gutter:clamp(18px,3.4vw,44px);
+  --max:1280px;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --focus:var(--lamp);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--night);color:var(--ink);font-family:var(--sans);font-size:1.0625rem;line-height:1.55;font-weight:400;-webkit-font-smoothing:antialiased}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+code,kbd,pre{font-family:var(--mono)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px;border-radius:2px}
+.mono{font-family:var(--mono);letter-spacing:.08em;text-transform:uppercase;font-size:.6875rem}
+.wrap{width:min(100% - 2*var(--gutter),var(--max));margin-inline:auto}
+.skip{position:absolute;left:-999px;top:0;background:var(--lamp);color:#16110a;padding:10px 14px;font-family:var(--mono);font-size:12px;z-index:20}
+.skip:focus{left:8px;top:8px}
+
+/* top strip */
+.strip{background:#070809;border-bottom:1px solid var(--line-2);color:var(--muted);font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase}
+.strip .wrap{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:34px;padding-block:6px}
+.strip a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--lamp);padding:6px 2px;white-space:nowrap;display:inline-block}
+.strip a:hover{color:var(--lamp)}
+
+/* header */
+.site-header .wrap{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:clamp(12px,2vw,28px);min-height:70px;padding-block:10px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-size:1.22rem;letter-spacing:-.01em;white-space:nowrap;padding:6px 0}
+.brand svg{width:20px;height:20px;color:var(--lamp)}
+.site-nav{display:flex;justify-content:center;gap:clamp(12px,2vw,26px);flex-wrap:wrap}
+.site-nav a{font-family:var(--mono);font-size:.6875rem;letter-spacing:.13em;text-transform:uppercase;text-decoration:none;color:var(--muted);padding:12px 2px;border-bottom:1px solid transparent;display:inline-block}
+.site-nav a:hover{color:var(--ink);border-bottom-color:var(--lamp)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--mono);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;padding:14px 18px;min-height:46px;background:var(--lamp);color:#16110a;border:1px solid var(--lamp);border-radius:2px;text-decoration:none;cursor:pointer;transition:background 160ms var(--ease),color 160ms var(--ease),transform 120ms var(--ease)}
+.btn:hover{background:var(--lamp-hi)}
+.btn:active{transform:translateY(1px)}
+.btn[aria-pressed="true"]{background:transparent;color:var(--lamp)}
+.btn[aria-pressed="true"]:hover{background:rgba(255,180,84,.1)}
+.btn-small{min-height:38px;padding:9px 14px;font-size:.6875rem}
+.quiet-link{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--lamp);padding:8px 0;display:inline-block}
+.quiet-link:hover{color:var(--lamp)}
+
+/* hero */
+.hero{position:relative;overflow:clip;padding-block:clamp(34px,4.6vw,64px) clamp(52px,6.5vw,92px);border-bottom:1px solid var(--line-2)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/8 - 1px),rgba(240,238,229,.028) calc(100%/8 - 1px) calc(100%/8));mask-image:linear-gradient(180deg,#000,transparent 88%)}
+.dial{position:absolute;right:-16vw;top:-18vw;width:min(110vh,980px);height:auto;color:#39424f;opacity:.5;pointer-events:none}
+.dial .tick{stroke:currentColor;stroke-width:1}
+.dial .tick.major{stroke:#5b6678;stroke-width:1.4}
+.dial .ring{fill:none;stroke:#2b323d;stroke-width:1}
+.hero-grid{position:relative;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(28px,4vw,64px);align-items:end}
+.eyebrow{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
+.eyebrow-rule{display:inline-block;width:38px;height:7px;background:repeating-linear-gradient(90deg,var(--lamp) 0 1px,transparent 1px 6px);flex:none}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.5rem,5.1vw,4.9rem);line-height:.97;letter-spacing:-.035em;margin:clamp(14px,1.6vw,22px) 0 clamp(16px,1.8vw,24px)}
+h1 .nowrap{white-space:nowrap}
+h1 em{font-style:italic;color:var(--lamp)}
+.lede{font-size:clamp(1.02rem,.35vw + .95rem,1.14rem);line-height:1.6;color:var(--muted);max-width:60ch;margin:0 0 clamp(20px,2vw,28px)}
+.lede strong{color:var(--ink);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,auto));gap:clamp(16px,3vw,42px);justify-content:start;border-top:1px solid var(--line);margin:clamp(30px,3.4vw,46px) 0 0;padding:16px 0 0}
+.stats div{min-width:0}
+.stats dt{font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.stats dd{margin:6px 0 0;font-family:var(--serif);font-size:clamp(1.7rem,2.5vw,2.15rem);line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.stats .slash{color:var(--muted);padding:0 .06em}
+
+/* instrument */
+.instrument{position:relative;border:1px solid var(--line);background:linear-gradient(180deg,#12161d,#0d1015);padding:clamp(16px,1.5vw,22px);border-radius:2px;box-shadow:0 30px 70px -40px rgba(0,0,0,.85),0 0 0 1px rgba(255,180,84,.05)}
+.inst-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.inst-head .mono{color:var(--muted)}
+.chip{font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border:1px solid var(--line);border-radius:2px}
+.chip-ok{color:var(--alive);border-color:rgba(159,232,112,.45);background:rgba(159,232,112,.08)}
+.inst-unit{font-family:var(--mono);font-size:.78rem;letter-spacing:.01em;text-transform:none;color:var(--ink);margin:14px 0 4px;overflow-wrap:anywhere}
+.inst-sub{font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.ledger{list-style:none;margin:16px 0 0;padding:0}
+.ledger li{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 0;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:.6875rem;letter-spacing:.02em}
+.ledger .op{color:var(--muted);text-align:right;white-space:nowrap}
+.ledger .kill{color:var(--alive);letter-spacing:.08em}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 10px}
+.meter span{height:5px;background:var(--line)}
+.meter .on{background:var(--alive)}
+.inst-foot{font-family:var(--mono);font-size:.625rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.7}
+
+/* bands */
+.band{padding-block:clamp(56px,7.4vw,104px)}
+.band-night{background:var(--night);color:var(--ink)}
+.band-paper{background:var(--paper);color:var(--paper-ink);--focus:var(--paper-accent);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,rgba(26,25,22,.032) 31px 32px)}
+.band-paper .eyebrow,.band-paper .lede,.band-paper .muted{color:var(--paper-muted)}
+.band-paper .eyebrow-rule{background:repeating-linear-gradient(90deg,var(--paper-accent) 0 1px,transparent 1px 6px)}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(2.05rem,3.7vw,3.45rem);line-height:1.03;letter-spacing:-.025em;margin:.35em 0 .5em;max-width:24ch}
+h3{font-family:var(--serif);font-weight:400}
+.section-note{font-family:var(--mono);font-size:.6875rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0}
+.band-paper .section-note{color:var(--paper-muted)}
+.fineprint{font-family:var(--mono);font-size:.625rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.8;margin:22px 0 0}
+.band-paper .fineprint{color:var(--paper-muted)}
+
+/* rule */
+.gates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(26px,3vw,40px);border-top:1px solid var(--line)}
+.gate{padding:22px clamp(14px,1.8vw,26px) 10px;border-left:1px solid var(--line)}
+.gate:first-child{border-left:0;padding-left:0}
+.gate .num{font-family:var(--mono);font-size:.6875rem;letter-spacing:.14em;color:var(--lamp)}
+.gate h3{font-size:clamp(1.35rem,1.9vw,1.6rem);line-height:1.15;letter-spacing:-.01em;margin:12px 0 10px}
+.gate p{margin:0;color:var(--muted);font-size:.95rem;line-height:1.6;max-width:34ch}
+.formula{margin-top:clamp(26px,3vw,36px);border:1px dashed var(--line);padding:14px 16px;font-family:var(--mono);font-size:.75rem;letter-spacing:.02em;line-height:1.7;color:var(--ink);overflow-wrap:anywhere}
+.formula .k{color:var(--alive)}
+.formula .x{color:var(--dead)}
+
+/* bench */
+.split{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:clamp(20px,2.4vw,32px)}
+.seg{border:0;padding:0;margin:0}
+.seg legend{font-family:var(--mono);font-size:.625rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0;margin-bottom:10px}
+.seg label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;border:1px solid var(--line);padding:12px 14px;cursor:pointer;background:transparent;margin-bottom:8px;transition:border-color 160ms var(--ease),background 160ms var(--ease)}
+.seg label:hover{border-color:#3a4150}
+.seg label:has(input:checked){border-color:var(--lamp);background:rgba(255,180,84,.07)}
+.seg input{margin:2px 0 0;width:24px;height:24px;accent-color:var(--lamp)}
+.seg strong{display:block;font-weight:700;font-size:.9375rem}
+.seg small{display:block;font-family:var(--mono);font-size:.6875rem;letter-spacing:.02em;color:var(--muted);margin-top:2px}
+.bench-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:18px}
+.bench-note{color:var(--muted)}
+.console{border:1px solid var(--line);background:var(--panel-2);border-radius:2px;overflow:hidden;min-width:0}
+.code{padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:.75rem;line-height:1.7;color:#cfd3d9;margin:0;white-space:normal}
+.cline{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:12px;white-space:pre}
+.cline .ln{color:#8b93a1;text-align:right;user-select:none}
+.cline.hl{background:rgba(255,180,84,.09);box-shadow:inset 2px 0 0 var(--lamp)}
+.op8{color:#e6e3d8}
+.console[data-state="killed"] .op8,.console[data-state="survived"] .op8{color:var(--dead);font-weight:700}
+.mutbadge{display:inline-block;margin-left:10px;font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--dead);border:1px solid rgba(255,132,112,.4);padding:1px 6px;border-radius:2px;vertical-align:1px}
+[hidden]{display:none !important}
+.tcode{border-top:1px solid var(--line-2);padding:14px 16px;margin:0;font-family:var(--mono);font-size:.72rem;line-height:1.75;color:#b9bec6;white-space:pre-wrap;overflow-wrap:anywhere}
+.tcode-cap{border-top:1px solid var(--line-2);padding:10px 16px 0;font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.readout{border-top:1px solid var(--line-2);padding:14px 16px;font-size:.9rem;line-height:1.6;color:var(--ink);min-height:96px}
+.readout code{font-size:.78rem;color:#e8e4d8}
+.readout .k{color:var(--alive);font-weight:700;letter-spacing:.04em}
+.readout .s{color:var(--dead);font-weight:700;letter-spacing:.04em}
+.readout b{font-variant-numeric:tabular-nums}
+.counters{display:flex;flex-wrap:wrap;gap:6px 20px;border-top:1px solid var(--line-2);padding:11px 16px;font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.counters b{color:var(--ink);font-weight:700}
+.console[data-state="killed"] .counters b.v{color:var(--alive)}
+.console[data-state="survived"] .counters b.v{color:var(--dead)}
+.bench-fine{margin-top:16px}
+
+/* crew */
+.crew-list{margin-top:clamp(22px,2.6vw,36px);border-top:1px solid var(--line)}
+.crew-row{display:grid;grid-template-columns:52px minmax(150px,.85fr) minmax(0,1.65fr) minmax(0,.95fr);gap:clamp(10px,2vw,28px);padding:20px 0;border-bottom:1px solid var(--line-2);align-items:start}
+.crew-row .num{font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;color:var(--lamp);padding-top:6px}
+.crew-row h3{margin:0;font-size:clamp(1.4rem,2.1vw,1.85rem);line-height:1.1;letter-spacing:-.012em}
+.crew-row p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.58}
+.crew-row .tag{font-family:var(--mono);font-size:.6875rem;letter-spacing:.03em;text-transform:none;color:var(--ink);line-height:1.65;border-left:1px solid var(--line);padding-left:14px;overflow-wrap:anywhere}
+.crew-foot{margin-top:clamp(22px,2.6vw,30px);color:var(--muted);font-size:.95rem;line-height:1.6;max-width:78ch}
+.crew-foot strong{color:var(--ink)}
+
+/* paper: morning */
+.paper-grid{display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:clamp(28px,4vw,64px);align-items:start;margin-top:clamp(18px,2.2vw,28px)}
+.receipt{background:var(--paper-2);border:1px solid var(--paper-line);border-radius:2px;padding:clamp(18px,1.8vw,26px);font-family:var(--mono);font-size:.72rem;line-height:1.8;letter-spacing:.01em;white-space:pre-wrap;overflow-wrap:anywhere;color:#201f1b;box-shadow:0 20px 44px -34px rgba(46,36,14,.55)}
+.receipt-cap{font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-muted);margin:0 0 10px}
+.paper-side p{margin:0 0 16px;color:var(--paper-muted);font-size:1rem;line-height:1.65;max-width:52ch}
+.paper-side p strong{color:var(--paper-ink)}
+.fact-list{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--paper-ink)}
+.fact-list li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;padding:12px 0;border-bottom:1px solid var(--paper-line);font-size:.93rem;line-height:1.55}
+.fact-list .n{font-family:var(--mono);font-size:.6875rem;letter-spacing:.08em;color:var(--paper-accent);padding-top:3px}
+.fact-list b{font-weight:700}
+
+/* paper: evidence table */
+.table-wrap{overflow-x:auto;margin-top:clamp(20px,2.4vw,32px);border-top:1px solid var(--paper-ink)}
+table.evidence{width:100%;min-width:640px;border-collapse:collapse;font-size:.93rem;line-height:1.5}
+table.evidence th{font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--paper-muted);text-align:left;font-weight:400;padding:10px 14px 10px 0;border-bottom:1px solid var(--paper-line)}
+table.evidence td{padding:14px 14px 14px 0;border-bottom:1px solid var(--paper-line);vertical-align:top}
+table.evidence td:first-child{font-weight:700;width:23%}
+table.evidence td:last-child{font-family:var(--mono);font-size:.6875rem;letter-spacing:.01em;color:var(--paper-muted);width:27%}
+table.evidence caption{caption-side:bottom;text-align:left;font-family:var(--mono);font-size:.625rem;letter-spacing:.06em;text-transform:uppercase;color:var(--paper-muted);padding-top:12px}
+
+/* run */
+.quick-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,3.4vw,56px);align-items:start;margin-top:clamp(22px,2.6vw,34px)}
+.term{border:1px solid var(--line);background:var(--panel-2);padding:18px 18px;font-family:var(--mono);font-size:.74rem;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere;color:#d6d3c8;margin:0;border-radius:2px}
+.term .c{color:#7d8492}
+.term .p{color:var(--lamp)}
+.run-side h3{margin:0 0 10px;font-size:1.35rem;letter-spacing:-.01em}
+.run-side ul{list-style:none;margin:0 0 22px;padding:0}
+.run-side li{padding:10px 0;border-top:1px solid var(--line-2);font-size:.92rem;color:var(--muted);line-height:1.55}
+.run-side li:last-child{border-bottom:1px solid var(--line-2)}
+.run-side code{font-size:.78rem;color:var(--ink)}
+.doc-links{display:flex;flex-wrap:wrap;gap:8px 10px;margin:14px 0 0;padding:0;list-style:none}
+.doc-links a{font-family:var(--mono);font-size:.6875rem;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--ink);border:1px solid var(--line);padding:8px 10px;border-radius:2px}
+.doc-links a:hover{border-color:var(--lamp);color:var(--lamp)}
+
+/* faq + status */
+.faq{margin-top:clamp(20px,2.2vw,28px);border-top:1px solid var(--paper-ink)}
+.faq details{border-bottom:1px solid var(--paper-line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding:16px 0;font-family:var(--serif);font-size:clamp(1.05rem,1.4vw,1.22rem);letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--mono);font-size:1rem;color:var(--paper-accent);flex:none}
+.faq details[open] summary::after{content:"–"}
+.faq details:not([open]) > .answer{display:none}
+.faq summary:hover{color:var(--paper-accent)}
+.faq .answer{padding:0 0 18px;max-width:66ch}
+.faq .answer p{margin:0 0 10px;color:var(--paper-muted);font-size:.95rem;line-height:1.65}
+.faq .answer p:last-child{margin-bottom:0}
+.faq .answer code{font-size:.78rem;color:var(--paper-ink);background:rgba(26,25,22,.06);padding:1px 4px;border-radius:2px}
+.status-card{border:1px dashed var(--paper-ink);background:var(--paper-2);padding:clamp(18px,1.8vw,24px);position:sticky;top:16px}
+.status-card h3{font-family:var(--mono);font-weight:400;font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;margin:0 0 14px;color:var(--paper-muted)}
+.status-list{list-style:none;margin:0;padding:0}
+.status-list li{padding:11px 0;border-top:1px solid var(--paper-line);font-size:.9rem;line-height:1.55;color:var(--paper-ink)}
+.status-list li:first-child{border-top:0;padding-top:0}
+.status-list b{display:block;font-family:var(--mono);font-size:.625rem;letter-spacing:.1em;text-transform:uppercase;color:var(--paper-muted);font-weight:400;margin-bottom:3px}
+.status-list .ok{color:#2f6b2a}
+.status-list .wait{color:var(--paper-accent)}
+
+
+.band-night p code,.band-night li code{font-size:.86em;color:#e4e1d5;background:rgba(240,238,229,.06);padding:1px 4px;border-radius:2px}
+.band-paper p code,.band-paper li code{font-size:.86em;color:#26241f;background:rgba(26,25,22,.07);padding:1px 4px;border-radius:2px}
+/* footer */
+.site-footer{background:#070809;color:var(--ink);padding:clamp(44px,6vw,80px) 0 30px;border-top:1px solid var(--line-2)}
+.footer-word{font-family:var(--serif);font-size:clamp(2.5rem,7vw,5.2rem);line-height:.98;letter-spacing:-.03em;margin:0}
+.footer-tag{font-family:var(--mono);font-size:.6875rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:14px 0 0}
+.footer-grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr) minmax(0,.6fr);gap:clamp(20px,3vw,48px);margin-top:clamp(28px,3.4vw,46px);padding-top:22px;border-top:1px solid var(--line-2)}
+.footer-col h4{font-family:var(--mono);font-size:.625rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:400;margin:0 0 12px}
+.footer-col ul{list-style:none;margin:0;padding:0}
+.footer-col li{margin-bottom:9px}
+.footer-col a{font-size:.92rem;text-decoration:none;color:var(--ink);border-bottom:1px solid transparent;display:inline-block;padding:5px 0}
+.footer-col a:hover{border-bottom-color:var(--lamp);color:var(--lamp)}
+.footer-meta{margin-top:clamp(28px,3vw,40px);padding-top:16px;border-top:1px solid var(--line-2);font-family:var(--mono);font-size:.625rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);line-height:1.9;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px}
+
+/* responsive */
+@media (max-width:1060px){
+  .hero-grid{grid-template-columns:minmax(0,1fr);align-items:start}
+  .instrument{max-width:640px}
+  .dial{right:-34vw;top:-14vw;width:min(120vw,880px);opacity:.32}
+  .quick-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:980px){
+  .split,.paper-grid{grid-template-columns:minmax(0,1fr)}
+  .gates{grid-template-columns:minmax(0,1fr)}
+  .gate{border-left:0;border-top:1px solid var(--line);padding:20px 0 14px}
+  .gate:first-child{border-top:0;padding-top:10px}
+  .gate p{max-width:56ch}
+  .status-card{position:static}
+}
+@media (max-width:820px){
+  .site-header .wrap{grid-template-columns:auto 1fr auto;gap:10px}
+  .site-nav{grid-column:1 / -1;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;order:3;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .site-nav::-webkit-scrollbar{display:none}
+  .site-nav a{white-space:nowrap;padding:10px 2px}
+  .crew-row{grid-template-columns:36px minmax(0,1fr);row-gap:8px}
+  .crew-row h3{grid-column:2}
+  .crew-row p{grid-column:2}
+  .crew-row .tag{grid-column:2;border-left:0;padding-left:0;border-top:1px solid var(--line-2);padding-top:8px}
+  .crew-row .num{grid-row:1}
+  .footer-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .footer-grid .footer-col:first-child{grid-column:1 / -1}
+}
+@media (max-width:640px){
+  body{font-size:1rem}
+  .eyebrow{font-size:.58rem;letter-spacing:.09em;gap:8px}
+  .eyebrow-rule{width:22px}
+  .strip .wrap{flex-direction:column;justify-content:center;gap:2px;text-align:center}
+  .strip .wrap span:first-child{font-size:.56rem;letter-spacing:.08em}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .stats dd{font-size:1.45rem}
+  .ledger li{grid-template-columns:minmax(0,1fr) auto;row-gap:2px}
+  .ledger .op{grid-column:1 / -1;text-align:left;white-space:normal}
+  .code{font-size:.68rem}
+  .actions{gap:12px}
+  .btn{width:100%}
+  .btn-small{width:auto}
+  .actions .quiet-link{width:auto}
+  .footer-meta{flex-direction:column}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .btn:active{transform:none}
+}
+@media print{
+  .strip,.site-header,.dial,.bench-actions,.footer-meta{display:none}
+  body{background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="strip">
+  <div class="wrap">
+    <span>WeMakeDevs Night Shift 2026 · SonarQube × Tirion × Omega</span>
+    <a href="#morning">Read the morning report ↓</a>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Night Proof, back to top">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4" stroke="currentColor" stroke-width="1.5"/><path d="M12 12l5-5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></svg>
+      <span data-slot="brand">Night Proof</span>
+    </a>
+    <nav class="site-nav" aria-label="Sections">
+      <a href="#rule">Proof rule</a>
+      <a href="#bench">Bench</a>
+      <a href="#crew">Crew</a>
+      <a href="#morning">Report</a>
+      <a href="#run">Run it</a>
+    </nav>
+    <a class="btn btn-small" href="#morning">Read the report</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 00 · HERO -->
+<section class="hero" id="top" aria-labelledby="hero-title">
+  <svg class="dial" viewBox="0 0 900 900" aria-hidden="true" focusable="false"><circle class="ring" cx="450" cy="450" r="330"/>
+<circle class="ring" cx="450" cy="450" r="400"/>
+<line class="tick major" x1="784.0" y1="450.0" x2="848.0" y2="450.0"/>
+<line class="tick" x1="801.1" y1="474.6" x2="847.0" y2="477.8"/>
+<line class="tick" x1="798.6" y1="499.0" x2="844.1" y2="505.4"/>
+<line class="tick" x1="794.3" y1="523.2" x2="839.3" y2="532.7"/>
+<line class="tick" x1="788.4" y1="547.0" x2="832.6" y2="559.7"/>
+<line class="tick major" x1="763.9" y1="564.2" x2="824.0" y2="586.1"/>
+<line class="tick" x1="771.6" y1="593.2" x2="813.6" y2="611.9"/>
+<line class="tick" x1="760.8" y1="615.3" x2="801.4" y2="636.8"/>
+<line class="tick" x1="748.5" y1="636.5" x2="787.5" y2="660.9"/>
+<line class="tick" x1="734.8" y1="656.9" x2="772.0" y2="683.9"/>
+<line class="tick major" x1="705.9" y1="664.7" x2="754.9" y2="705.8"/>
+<line class="tick" x1="703.2" y1="694.5" x2="736.3" y2="726.5"/>
+<line class="tick" x1="685.5" y1="711.6" x2="716.3" y2="745.8"/>
+<line class="tick" x1="666.7" y1="727.4" x2="695.0" y2="763.6"/>
+<line class="tick" x1="646.8" y1="741.8" x2="672.6" y2="780.0"/>
+<line class="tick major" x1="617.0" y1="739.3" x2="649.0" y2="794.7"/>
+<line class="tick" x1="604.3" y1="766.4" x2="624.5" y2="807.7"/>
+<line class="tick" x1="581.9" y1="776.4" x2="599.1" y2="819.0"/>
+<line class="tick" x1="558.8" y1="784.8" x2="573.0" y2="828.5"/>
+<line class="tick" x1="535.2" y1="791.5" x2="546.3" y2="836.2"/>
+<line class="tick major" x1="508.0" y1="778.9" x2="519.1" y2="842.0"/>
+<line class="tick" x1="486.8" y1="800.1" x2="491.6" y2="845.8"/>
+<line class="tick" x1="462.3" y1="801.8" x2="463.9" y2="847.8"/>
+<line class="tick" x1="437.7" y1="801.8" x2="436.1" y2="847.8"/>
+<line class="tick" x1="413.2" y1="800.1" x2="408.4" y2="845.8"/>
+<line class="tick major" x1="392.0" y1="778.9" x2="380.9" y2="842.0"/>
+<line class="tick" x1="364.8" y1="791.5" x2="353.7" y2="836.2"/>
+<line class="tick" x1="341.2" y1="784.8" x2="327.0" y2="828.5"/>
+<line class="tick" x1="318.1" y1="776.4" x2="300.9" y2="819.0"/>
+<line class="tick" x1="295.7" y1="766.4" x2="275.5" y2="807.7"/>
+<line class="tick major" x1="283.0" y1="739.3" x2="251.0" y2="794.7"/>
+<line class="tick" x1="253.2" y1="741.8" x2="227.4" y2="780.0"/>
+<line class="tick" x1="233.3" y1="727.4" x2="205.0" y2="763.6"/>
+<line class="tick" x1="214.5" y1="711.6" x2="183.7" y2="745.8"/>
+<line class="tick" x1="196.8" y1="694.5" x2="163.7" y2="726.5"/>
+<line class="tick major" x1="194.1" y1="664.7" x2="145.1" y2="705.8"/>
+<line class="tick" x1="165.2" y1="656.9" x2="128.0" y2="683.9"/>
+<line class="tick" x1="151.5" y1="636.5" x2="112.5" y2="660.9"/>
+<line class="tick" x1="139.2" y1="615.3" x2="98.6" y2="636.8"/>
+<line class="tick" x1="128.4" y1="593.2" x2="86.4" y2="611.9"/>
+<line class="tick major" x1="136.1" y1="564.2" x2="76.0" y2="586.1"/>
+<line class="tick" x1="111.6" y1="547.0" x2="67.4" y2="559.7"/>
+<line class="tick" x1="105.7" y1="523.2" x2="60.7" y2="532.7"/>
+<line class="tick" x1="101.4" y1="499.0" x2="55.9" y2="505.4"/>
+<line class="tick" x1="98.9" y1="474.6" x2="53.0" y2="477.8"/>
+<line class="tick major" x1="116.0" y1="450.0" x2="52.0" y2="450.0"/>
+<line class="tick" x1="98.9" y1="425.4" x2="53.0" y2="422.2"/>
+<line class="tick" x1="101.4" y1="401.0" x2="55.9" y2="394.6"/>
+<line class="tick" x1="105.7" y1="376.8" x2="60.7" y2="367.3"/>
+<line class="tick" x1="111.6" y1="353.0" x2="67.4" y2="340.3"/>
+<line class="tick major" x1="136.1" y1="335.8" x2="76.0" y2="313.9"/>
+<line class="tick" x1="128.4" y1="306.8" x2="86.4" y2="288.1"/>
+<line class="tick" x1="139.2" y1="284.7" x2="98.6" y2="263.2"/>
+<line class="tick" x1="151.5" y1="263.5" x2="112.5" y2="239.1"/>
+<line class="tick" x1="165.2" y1="243.1" x2="128.0" y2="216.1"/>
+<line class="tick major" x1="194.1" y1="235.3" x2="145.1" y2="194.2"/>
+<line class="tick" x1="196.8" y1="205.5" x2="163.7" y2="173.5"/>
+<line class="tick" x1="214.5" y1="188.4" x2="183.7" y2="154.2"/>
+<line class="tick" x1="233.3" y1="172.6" x2="205.0" y2="136.4"/>
+<line class="tick" x1="253.2" y1="158.2" x2="227.4" y2="120.0"/>
+<line class="tick major" x1="283.0" y1="160.7" x2="251.0" y2="105.3"/>
+<line class="tick" x1="295.7" y1="133.6" x2="275.5" y2="92.3"/>
+<line class="tick" x1="318.1" y1="123.6" x2="300.9" y2="81.0"/>
+<line class="tick" x1="341.2" y1="115.2" x2="327.0" y2="71.5"/>
+<line class="tick" x1="364.8" y1="108.5" x2="353.7" y2="63.8"/>
+<line class="tick major" x1="392.0" y1="121.1" x2="380.9" y2="58.0"/>
+<line class="tick" x1="413.2" y1="99.9" x2="408.4" y2="54.2"/>
+<line class="tick" x1="437.7" y1="98.2" x2="436.1" y2="52.2"/>
+<line class="tick" x1="462.3" y1="98.2" x2="463.9" y2="52.2"/>
+<line class="tick" x1="486.8" y1="99.9" x2="491.6" y2="54.2"/>
+<line class="tick major" x1="508.0" y1="121.1" x2="519.1" y2="58.0"/>
+<line class="tick" x1="535.2" y1="108.5" x2="546.3" y2="63.8"/>
+<line class="tick" x1="558.8" y1="115.2" x2="573.0" y2="71.5"/>
+<line class="tick" x1="581.9" y1="123.6" x2="599.1" y2="81.0"/>
+<line class="tick" x1="604.3" y1="133.6" x2="624.5" y2="92.3"/>
+<line class="tick major" x1="617.0" y1="160.7" x2="649.0" y2="105.3"/>
+<line class="tick" x1="646.8" y1="158.2" x2="672.6" y2="120.0"/>
+<line class="tick" x1="666.7" y1="172.6" x2="695.0" y2="136.4"/>
+<line class="tick" x1="685.5" y1="188.4" x2="716.3" y2="154.2"/>
+<line class="tick" x1="703.2" y1="205.5" x2="736.3" y2="173.5"/>
+<line class="tick major" x1="705.9" y1="235.3" x2="754.9" y2="194.2"/>
+<line class="tick" x1="734.8" y1="243.1" x2="772.0" y2="216.1"/>
+<line class="tick" x1="748.5" y1="263.5" x2="787.5" y2="239.1"/>
+<line class="tick" x1="760.8" y1="284.7" x2="801.4" y2="263.2"/>
+<line class="tick" x1="771.6" y1="306.8" x2="813.6" y2="288.1"/>
+<line class="tick major" x1="763.9" y1="335.8" x2="824.0" y2="313.9"/>
+<line class="tick" x1="788.4" y1="353.0" x2="832.6" y2="340.3"/>
+<line class="tick" x1="794.3" y1="376.8" x2="839.3" y2="367.3"/>
+<line class="tick" x1="798.6" y1="401.0" x2="844.1" y2="394.6"/>
+<line class="tick" x1="801.1" y1="425.4" x2="847.0" y2="422.2"/>
+<path d="M90.6 242.5 A415 415 0 0 1 242.5 90.6" fill="none" stroke="#ffb454" stroke-width="2" opacity=".8"/>
+<path d="M308.1 60.0 A415 415 0 0 1 522.1 41.3" fill="none" stroke="#ffb454" stroke-width="2" opacity=".8"/>
+<path d="M591.9 60.0 A415 415 0 0 1 767.9 183.2" fill="none" stroke="#ffb454" stroke-width="2" opacity=".8"/></svg>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> Unattended test crew · 00:30 → 07:00 IST</p>
+      <h1 id="hero-title" data-slot="headline">We don’t count<br>coverage.<br><em>We prove it.</em></h1>
+      <p class="lede" data-slot="thesis">Night Proof is a five-agent crew that works the night shift on your repo. It finds uncovered lines, has <strong>Tirion</strong> write the tests, injects real bugs into the lines just covered, and merges a test only when that test kills the bug. Nothing is taken on trust — not even the test.</p>
+      <div class="actions">
+        <a class="btn" href="#morning" data-slot="action">Read the morning report</a>
+        <a class="quiet-link" href="#run">Run it locally →</a>
+      </div>
+      <dl class="stats" data-slot="inventory">
+        <div><dt>Uncovered units</dt><dd>367</dd></div>
+        <div><dt>With mutable sites</dt><dd>284</dd></div>
+        <div><dt>Killed, live unit</dt><dd>3<span class="slash">/</span>3</dd></div>
+      </dl>
+    </div>
+
+    <aside class="instrument" aria-label="Proof instrument: result of the live single-unit run" data-slot="proof" data-artifact="proof-instrument">
+      <div class="inst-head">
+        <span class="mono">Proof instrument</span>
+        <span class="chip chip-ok">Proven</span>
+      </div>
+      <p class="inst-unit">np-src-pricing-shipping-L6-L11</p>
+      <div class="inst-sub">Live run · 21 Dec 2026 · Tirion 33.6 s · 9 tests</div>
+      <ol class="ledger">
+        <li><span>mut-5e82265397</span><span class="op">L6 <code>&lt;</code> → <code>&lt;=</code></span><span class="kill">killed</span></li>
+        <li><span>mut-1de4b449c6</span><span class="op">L8 <code>&gt;=</code> → <code>&gt;</code></span><span class="kill">killed</span></li>
+        <li><span>mut-94031a7ed1</span><span class="op">L9 <code>&gt;=</code> → <code>&gt;</code></span><span class="kill">killed</span></li>
+      </ol>
+      <div class="meter" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span></div>
+      <div class="inst-foot">Baseline ✓ green · 3/3 killed · gate OK · PR&nbsp;#101 merged</div>
+    </aside>
+  </div>
+</section>
+
+<!-- 01 · RULE -->
+<section class="band band-night" id="rule" aria-labelledby="rule-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> 01 — The proof rule</p>
+    <h2 id="rule-title">Coverage is a claim. The mutant is the cross-examination.</h2>
+    <p class="lede">A generated test passes on the current code by construction. It can touch every line and still miss a flipped boundary. So Night Proof does not ask whether a test ran — it breaks the code on purpose and asks whether the test noticed.</p>
+
+    <div class="gates">
+      <article class="gate">
+        <span class="num">01</span>
+        <h3>Green on unmutated source.</h3>
+        <p>The new test file must pass before any mutation. If the baseline is red the pass is broken, not proven.</p>
+      </article>
+      <article class="gate">
+        <span class="num">02</span>
+        <h3>A real bug is injected.</h3>
+        <p>ts-morph flips a comparison (<code>&lt;</code> → <code>&lt;=</code>), a logical operator (<code>&amp;&amp;</code> → <code>||</code>) or a boolean literal inside the unit’s newly covered lines. At most three sites. No mutable site → <code>unverifiable</code>.</p>
+      </article>
+      <article class="gate">
+        <span class="num">03</span>
+        <h3>The test kills every valid mutant.</h3>
+        <p>Each mutant is applied to a copy of the worktree and only the new test runs. The test fails while the bug is live → killed. A surviving mutant bounces the unit back with the diff, up to three passes.</p>
+      </article>
+    </div>
+
+    <p class="formula"><span class="k">proven</span> = baseline green ∧ ≥1 valid mutant ∧ every valid mutant <span class="k">killed</span><br><span class="x">invalid</span> runs (error / timeout) never count as kills · survivors after the last pass park the unit as <strong>needs-human</strong> — weak test <em>or</em> equivalent mutant — and it is never merged</p>
+    <p class="fineprint">Equivalent mutants exist: some bugs cannot change behaviour. Night Proof parks them for triage instead of calling a good test vacuous.</p>
+  </div>
+</section>
+
+<!-- 02 · BENCH -->
+<section class="band band-night" id="bench" aria-labelledby="bench-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> 02 — The Adversary’s bench</p>
+    <div class="split">
+      <div>
+        <h2 id="bench-title">A test is a claim. Inject a bug and see if it holds.</h2>
+        <p class="lede">This is the real unit from the live run, reduced to one decision. Both tests pass on healthy code. Inject the mutant on line 8 and only one of them notices.</p>
+        <fieldset class="seg">
+          <legend>Choose the test</legend>
+          <label for="t-boundary">
+            <input type="radio" id="t-boundary" name="testkind" value="boundary" checked>
+            <span><strong>Boundary test</strong><small>Pins 0, 1999, 2000, 4999, 5000 — the exact tier edges</small></span>
+          </label>
+          <label for="t-weak">
+            <input type="radio" id="t-weak" name="testkind" value="weak">
+            <span><strong>Weak test</strong><small>Checks typeof and one mid-range value: shippingCents(50)</small></span>
+          </label>
+        </fieldset>
+        <div class="bench-actions">
+          <button class="btn" id="inject" type="button" aria-pressed="false">Inject mutant · line 8</button>
+          <span class="mono bench-note" id="mut-name">No mutant yet</span>
+        </div>
+        <p class="fineprint bench-fine">Simulation runs in this page, no network. It mirrors the second of the three live mutants (mut-1de4b449c6, line 8). The live run killed all three and merged PR #101.</p>
+      </div>
+
+      <div class="console" id="console" data-state="idle" data-artifact="adversary-bench">
+        <div class="tcode-cap">src/pricing/shipping.ts — lines 5–11</div>
+        <pre class="code" aria-label="The shippingCents function with the mutable line"><span class="cline"><span class="ln">5</span><span>export function shippingCents(orderCents, express = false) {</span></span><span class="cline"><span class="ln">6</span><span>  if (orderCents &lt; 0) throw new RangeError('orderCents must be &gt;= 0');</span></span><span class="cline"><span class="ln">7</span><span>  let base = 599;</span></span><span class="cline hl"><span class="ln">8</span><span>  if (orderCents <span class="op8" id="op8">&gt;=</span> 5000) base = 0;<span class="mutbadge" id="mutbadge" hidden>mutant</span></span></span><span class="cline"><span class="ln">9</span><span>  else if (orderCents &gt;= 2000) base = 299;</span></span><span class="cline"><span class="ln">10</span><span>  if (express) base += 999;</span></span><span class="cline"><span class="ln">11</span><span>  return base;</span></span></pre>
+        <div class="tcode-cap">The chosen test</div>
+        <pre class="tcode" id="tcode" aria-label="Test code for the selected test">expect(shippingCents(0)).toBe(599);
+expect(shippingCents(1999)).toBe(599);
+expect(shippingCents(2000)).toBe(299);
+expect(shippingCents(4999)).toBe(299);
+expect(shippingCents(5000)).toBe(0);
+expect(shippingCents(5000, true)).toBe(999);</pre>
+        <div class="readout" id="readout" role="status" aria-live="polite">No mutant injected. Baseline is green for either test — that is the trap: a test can pass and still prove nothing. Press <strong>Inject mutant</strong> to cross-examine it.</div>
+        <div class="counters">
+          <span>injected <b id="c-inj">0</b></span>
+          <span>killed <b id="c-kill">0</b></span>
+          <span>survived <b id="c-surv">0</b></span>
+          <span>verdict <b class="v" id="c-verdict">—</b></span>
+        </div>
+      </div>
+    </div>
+    <noscript><p class="fineprint">The bench needs JavaScript. The proof instrument above, the morning report below and the evidence ledger tell the same story without it.</p></noscript>
+  </div>
+</section>
+
+<!-- 03 · CREW -->
+<section class="band band-night" id="crew" aria-labelledby="crew-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> 03 — The night crew</p>
+    <h2 id="crew-title">Five roles, one Omega workflow.</h2>
+    <p class="lede">Each role is a step in an Omega <code>defineWorkflow</code> graph with branch edges and a bounce loop capped at three passes. Adversary and Gatekeeper notes are recorded in state — they are prose, and prose is never evidence.</p>
+
+    <div class="crew-list">
+      <article class="crew-row">
+        <span class="num">01</span>
+        <h3>Scout</h3>
+        <p>Reads <code>coverage-final.json</code> and turns contiguous uncovered ranges into a ranked queue of units: id, file, lines, source hash. Units with no mutable site are pre-screened and parked before an Author pass is spent.</p>
+        <div class="tag">coverage-final.json → 367 units<br>284 with mutable sites</div>
+      </article>
+      <article class="crew-row">
+        <span class="num">02</span>
+        <h3>Author</h3>
+        <p>Hands the unit to Tirion, Sonar’s coding agent, headless, as a supervised worker inside a fresh git worktree. Tests only: any change outside <code>test/</code> is reverted and fails the pass. Test files are attempt-scoped so a bounced pass cannot leak into the PR.</p>
+        <div class="tag">Tirion · headless<br>live: 33.6 s → 9 tests</div>
+      </article>
+      <article class="crew-row">
+        <span class="num">03</span>
+        <h3>Adversary</h3>
+        <p>Plans up to three mutable sites inside the covered lines, injects one mutant at a time into a copy of the worktree, and runs only the new test with Vitest. Killed, survived, or invalid — nothing else counts.</p>
+        <div class="tag">ts-morph · ROR / LCR / BOL<br>≤3 sites per unit</div>
+      </article>
+      <article class="crew-row">
+        <span class="num">04</span>
+        <h3>Gatekeeper</h3>
+        <p>Checks the proof itself (baseline green, at least one valid mutant, all valid killed), then in cloud mode polls the SonarQube PR gate until it reports OK. Only then does <code>merge_pr</code> squash-merge — and re-read the PR to confirm it.</p>
+        <div class="tag">proof + SonarQube PR gate<br>merge only on OK</div>
+      </article>
+      <article class="crew-row">
+        <span class="num">05</span>
+        <h3>Reporter</h3>
+        <p>Writes the morning report from durable state, not from memory: merged, parked, rewritten, what went wrong. Appends a chronicle line per unit and keeps the append-only JSONL log.</p>
+        <div class="tag">runs/ → reports/&lt;epoch&gt;.md<br>state.json + JSONL</div>
+      </article>
+    </div>
+
+    <p class="crew-foot">Underneath: checkpoints after every superstep <em>and</em> every mutant, a daily Omega durable schedule at 00:30 IST deduped per epoch, a <code>KILL_SWITCH</code> file checked between units, per-unit branches with lease-protected pushes, and a token that reaches git through an askpass helper — never argv, never a URL. The test process gets an allowlisted environment with no tokens in it.</p>
+  </div>
+</section>
+
+<!-- 04 · MORNING -->
+<section class="band band-paper" id="morning" aria-labelledby="morning-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> 04 — Morning report · 07:00 IST</p>
+    <h2 id="morning-title">The night ends with a report, not a victory lap.</h2>
+    <div class="paper-grid">
+      <div>
+        <p class="receipt-cap">runs-verify-3/reports/verify-3.md — verbatim, fixture-mode shift, 21 Dec 2026, 135.7 s</p>
+        <pre class="receipt" aria-label="Morning report sample"># NIGHT PROOF — Morning Report (verify-3)
+
+Shift 19:01–19:03 IST · 0 h 02 m unattended · 2 units attempted ·
+1 PRs merged · 1 needs-human · 0 rejected · status complete
+Tests written 4 · proven by mutant kill 1 · rewritten after bounce 2 ·
+parked unresolved 1
+Mutants injected 6 · killed 3 · survived 3 · invalid runs 0
+Merged: #101 np-src-pricing-shipping-L6-L11
+Needs you: np-src-pricing-discount-L15-L15 — 3/3 valid mutant(s)
+survived after 3 pass(es) — weak test or equivalent mutant; parked
+for human triage
+What went wrong: np-src-pricing-discount-L15-L15: 3/3 valid mutant(s)
+survived after 3 pass(es) — weak test or equivalent mutant; parked
+for human triage</pre>
+      </div>
+      <div class="paper-side">
+        <p><strong>Four ways a unit can end:</strong> merged, rejected, needs-human, or skipped as already done. The report counts tests written, proven by mutant kill, rewritten after a bounce, and parked unresolved. It names what went wrong instead of rounding it away.</p>
+        <p>Every number in that report is computed from <code>state.json</code> and the JSONL log at write time — after a kill and resume the headline counts still cover the whole queue.</p>
+        <ul class="fact-list">
+          <li><span class="n">A</span><span><b>kill -9 before mutant 2 of 3.</b> The fresh process skips the merged unit untouched, re-enters the probe, and runs only mutant 2 and 3. No recorded mutant is re-run.</span></li>
+          <li><span class="n">B</span><span><b>kill -9 while the Author is in flight.</b> The interrupted pass re-runs, writes the test, and the unit completes — authorPasses 1, not 2.</span></li>
+          <li><span class="n">C</span><span><b>One schedule per night.</b> A second cron firing the same night gets <code>alreadyQueued=1</code>; the worker drains exactly one shift.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · EVIDENCE -->
+<section class="band band-paper" id="evidence" aria-labelledby="evidence-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> 05 — Evidence ledger</p>
+    <h2 id="evidence-title">What we actually ran.</h2>
+    <div class="table-wrap">
+      <table class="evidence">
+        <caption>Measured on 21 Dec 2026 · every row is reproducible from the repo</caption>
+        <thead>
+          <tr><th scope="col">Claim</th><th scope="col">Measured</th><th scope="col">Provenance</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>One unit, fully live</td><td>Tirion wrote 9 tests in 33.6 s; baseline green; 3 of 3 ROR mutants killed; gate OK; PR #101 merged</td><td>fleet/evidence/live-run-1/</td></tr>
+          <tr><td>Pull the plug</td><td><code>CRASH-RESUME OK</code> — SIGKILL mid-probe and mid-author both resume without re-running recorded work</td><td>scripts/crash-test.ts</td></tr>
+          <tr><td>Two-unit shift</td><td>1 merged (proven, 3/3 killed) · 1 parked after 3 passes · 135.7 s · report written</td><td>runs-verify-3/</td></tr>
+          <tr><td>Zero-site pre-screen</td><td>83 of 367 units have no mutable site; parked as unverifiable in 10.8 s, no Author pass spent</td><td>runs-prescreen-1/</td></tr>
+          <tr><td>Queue depth</td><td>147 modules · 163 existing tests · 53.4% line coverage · 367 uncovered units</td><td>target-testbed/</td></tr>
+          <tr><td>Fleet tests</td><td>109 tests in 10 files pass · tsc clean · npm audit 0 · secret scan clean</td><td>npm test</td></tr>
+          <tr><td>Independent audit</td><td>1 blocker (orphan branch history) + 6 high/medium findings — fixed, each with a test</td><td>docs/audit-independent.md</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- 06 · RUN -->
+<section class="band band-night" id="run" aria-labelledby="run-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> 06 — Run it</p>
+    <h2 id="run-title">Point it at a repo. Go to bed.</h2>
+    <div class="quick-grid">
+      <pre class="term" aria-label="Commands to run Night Proof"><span class="c"># Node ≥ 22.18 · runs TypeScript directly · no keys for the rehearsal</span>
+<span class="p">$</span> cd fleet &amp;&amp; npm install
+
+<span class="c"># 1 · keyless rehearsal: fixture author + local gate</span>
+<span class="p">$</span> NIGHT_PROOF_AUTHOR_MODE=fixture NIGHT_PROOF_GATE=local \
+    node src/cli.ts shift np-src-pricing-shipping-L6-L11 \
+    --mode scripted --epoch demo --root runs-demo
+
+<span class="c"># 2 · pull-the-plug check: SIGKILL mid-probe and mid-author</span>
+<span class="p">$</span> node scripts/crash-test.ts
+
+<span class="c"># 3 · the real night: Omega live agents + Tirion + SonarQube gate</span>
+<span class="p">$</span> node src/cli.ts shift --mode live --epoch night-1
+<span class="p">$</span> node src/cli.ts schedule --mode live</pre>
+      <div class="run-side">
+        <h3>What it needs</h3>
+        <ul>
+          <li><code>NIGHT_PROOF_TARGET</code> — the repo to work on (defaults to the bundled testbed)</li>
+          <li><code>SONAR_TOKEN</code> · <code>SONAR_PROJECT_KEY</code> — SonarQube Cloud gate</li>
+          <li><code>GITHUB_TOKEN</code> · <code>GITHUB_REPO</code> — PR creation and merge</li>
+          <li><code>NIGHT_PROOF_LLM_KEY</code> — model endpoint for Tirion and the Omega agents</li>
+        </ul>
+        <h3>Read the paper trail</h3>
+        <ul class="doc-links">
+          <li><a href="docs/readme.md">README</a></li>
+          <li><a href="docs/prd.md">PRD</a></li>
+          <li><a href="docs/security.md">Security</a></li>
+          <li><a href="docs/verification-report.md">Verification</a></li>
+          <li><a href="docs/morning-report-sample.md">Report sample</a></li>
+          <li><a href="docs/env.example">.env.example</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 · QUESTIONS + STATUS -->
+<section class="band band-paper" id="questions" aria-labelledby="questions-title">
+  <div class="wrap">
+    <p class="eyebrow"><span class="eyebrow-rule" aria-hidden="true"></span> 07 — Questions, and what is still open</p>
+    <h2 id="questions-title">Ask it anything. It will tell you what it has not done yet.</h2>
+    <div class="split">
+      <div class="faq">
+        <details open>
+          <summary>What exactly is a mutant?</summary>
+          <div class="answer"><p>A small, deliberate bug in the lines the unit covers: a comparison flips (<code>&lt;</code> → <code>&lt;=</code>, <code>&gt;=</code> → <code>&gt;</code>), a logical operator flips (<code>&amp;&amp;</code> → <code>||</code>), or a boolean literal flips. The Adversary plans at most three sites per unit, applies one at a time to a copy of the worktree, and runs only the new test file against it.</p></div>
+        </details>
+        <details>
+          <summary>Why isn’t coverage enough?</summary>
+          <div class="answer"><p>Coverage counts lines touched. A test asserting <code>typeof x === 'number'</code> can touch every line and still pass while a boundary is wrong. The mutant is the judge: if the test still passes while the code is broken, it has not proven anything.</p></div>
+        </details>
+        <details>
+          <summary>What happens when a mutant survives?</summary>
+          <div class="answer"><p>The unit bounces back to the Author with the mutant diff and the failing evidence. After three passes, a still-surviving mutant parks the unit as <code>needs-human</code> — “weak test or equivalent mutant”. It is never merged, and the test is never called vacuous without evidence, because some mutants genuinely cannot change behaviour.</p></div>
+        </details>
+        <details>
+          <summary>Who writes the tests, and can it touch src?</summary>
+          <div class="answer"><p>Tirion, Sonar’s coding agent, runs headless as a supervised worker in a per-unit git worktree. After each pass the diff is checked: tracked edits outside <code>test/</code> are reverted, untracked files are removed, and the pass fails. The merge gate never sees a source change.</p></div>
+        </details>
+        <details>
+          <summary>What keeps a crash from losing the night?</summary>
+          <div class="answer"><p>Per-superstep checkpoints and per-mutant results live in durable state. A resumed shift skips finished units without reading their checkpoints, re-enters an interrupted probe at the next unrecorded mutant, and never re-runs a recorded one. The crash rehearsal is a real SIGKILL, not a simulated error.</p></div>
+        </details>
+        <details>
+          <summary>Does it really need SonarQube?</summary>
+          <div class="answer"><p>Every change goes through Tirion, and in cloud mode nothing merges until the SonarQube PR gate reports OK — the Gatekeeper polls the quality gate and fetches the PR’s issues on failure. Local mode swaps only the SonarQube and GitHub stand-ins so the rehearsal needs no credentials; the proof gate is real in both modes.</p></div>
+        </details>
+      </div>
+      <aside class="status-card" aria-label="Project status" data-slot="constraints">
+        <h3>Status — 21 Dec 2026 · 14:00 UTC</h3>
+        <ul class="status-list">
+          <li><b>Verified locally</b>109 tests · tsc clean · crash-resume OK · 3/3 live mutants killed · 367-unit queue · secret scan clean</li>
+          <li><b class="wait">Code-tested, not live yet</b>SonarQube PR gate and GitHub merge run against mocked fetch only — no tokens in this environment</li>
+          <li><b class="wait">Not done yet</b>the 6-hour run (must start by 23 Dec 12:29 UTC) · demo video · feedback form · submission</li>
+          <li><b>Self-scored completeness</b>71% — core 98 · security 92 · cloud 60 · submission pack 25</li>
+        </ul>
+      </aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="footer-word">Night Proof</p>
+    <p class="footer-tag">Coverage you can trust by morning.</p>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>What this is</h4>
+        <p style="margin:0;max-width:54ch;color:var(--muted);font-size:.92rem;line-height:1.6">A five-agent fleet built on Omega that hands every test to Tirion, proves it with injected mutants, and merges only through a SonarQube-green gate. Made for WeMakeDevs Night Shift 2026 (SonarQube × Future AGI).</p>
+      </div>
+      <div class="footer-col">
+        <h4>Read</h4>
+        <ul>
+          <li><a href="#rule">Proof rule</a></li>
+          <li><a href="#bench">Bench</a></li>
+          <li><a href="#morning">Morning report</a></li>
+          <li><a href="#run">Run it</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Paper trail</h4>
+        <ul>
+          <li><a href="docs/readme.md">README</a></li>
+          <li><a href="docs/prd.md">PRD</a></li>
+          <li><a href="docs/security.md">Security</a></li>
+          <li><a href="docs/verification-report.md">Verification</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>MIT · Omega 1.9 · Tirion headless · SonarQube gate</span>
+      <span>Design study: hermesagent.com — principles only, no assets. Our move: night ink → morning paper.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  "use strict";
+  // The unit under test: src/pricing/shipping.ts lines 5–11, verbatim.
+  const healthy = (orderCents, express = false) => {
+    if (orderCents < 0) throw new RangeError("orderCents must be >= 0");
+    let base = 599;
+    if (orderCents >= 5000) base = 0;
+    else if (orderCents >= 2000) base = 299;
+    if (express) base += 999;
+    return base;
+  };
+  // The injected mutant, mut-1de4b449c6: line 8, >= becomes > (only the full-price tier breaks).
+  const mutant = (orderCents, express = false) => {
+    if (orderCents < 0) throw new RangeError("orderCents must be >= 0");
+    let base = 599;
+    if (orderCents > 5000) base = 0;
+    else if (orderCents >= 2000) base = 299;
+    if (express) base += 999;
+    return base;
+  };
+
+  const tests = {
+    boundary: {
+      name: "Boundary test",
+      code: "expect(shippingCents(0)).toBe(599);\nexpect(shippingCents(1999)).toBe(599);\nexpect(shippingCents(2000)).toBe(299);\nexpect(shippingCents(4999)).toBe(299);\nexpect(shippingCents(5000)).toBe(0);\nexpect(shippingCents(5000, true)).toBe(999);",
+      cases: [
+        [0, 599, false],
+        [1999, 599, false],
+        [2000, 299, false],
+        [4999, 299, false],
+        [5000, 0, false],
+        [5000, 999, true]
+      ]
+    },
+    weak: {
+      name: "Weak test",
+      code: "expect(typeof shippingCents(50)).toBe('number');\nexpect(shippingCents(50)).toBe(599);",
+      cases: [[50, 599, false]]
+    }
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const consoleEl = $("console");
+  const readout = $("readout");
+  const tcode = $("tcode");
+  const op8 = $("op8");
+  const badge = $("mutbadge");
+  const button = $("inject");
+  const mutName = $("mut-name");
+  const cInj = $("c-inj");
+  const cKill = $("c-kill");
+  const cSurv = $("c-surv");
+  const cVerdict = $("c-verdict");
+  let injected = false;
+
+  const chosenKey = () => {
+    const checked = document.querySelector('input[name="testkind"]:checked');
+    return checked ? checked.value : "boundary";
+  };
+  const fmt = (c) => (c[2] ? "shippingCents(" + c[0] + ", true)" : "shippingCents(" + c[0] + ")");
+
+  function render() {
+    const test = tests[chosenKey()];
+    tcode.textContent = test.code;
+
+    // Baseline: both tests must pass on healthy code before any mutation counts.
+    let baselineGreen = true;
+    for (const c of test.cases) {
+      try {
+        if (healthy(c[0], c[2]) !== c[1]) baselineGreen = false;
+      } catch (_e) {
+        baselineGreen = false;
+      }
+    }
+
+    let killed = 0;
+    let survived = 0;
+    let fail = null;
+    if (injected) {
+      for (const c of test.cases) {
+        let got;
+        try {
+          got = mutant(c[0], c[2]);
+        } catch (_e) {
+          got = "throw";
+        }
+        if (got !== c[1]) {
+          fail = { c, got };
+          break;
+        }
+      }
+      if (fail) killed = 1;
+      else survived = 1;
+    }
+
+    consoleEl.dataset.state = !injected ? "idle" : killed ? "killed" : "survived";
+    op8.textContent = injected ? ">" : ">=";
+    badge.hidden = !injected;
+    button.setAttribute("aria-pressed", injected ? "true" : "false");
+    button.textContent = injected ? "Reset to healthy code" : "Inject mutant · line 8";
+    mutName.textContent = injected ? "mut-1de4b449c6 · L8 ≥→>" : "No mutant yet";
+    cInj.textContent = injected ? "1" : "0";
+    cKill.textContent = String(killed);
+    cSurv.textContent = String(survived);
+    cVerdict.textContent = !injected ? "—" : killed ? "PROVEN" : "NEEDS-HUMAN";
+
+    if (!injected) {
+      readout.innerHTML =
+        "No mutant injected. Baseline is " +
+        (baselineGreen ? "green" : "red") +
+        " for this test — that is the trap: a test can pass and still prove nothing. Press <strong>Inject mutant</strong> to cross-examine it.";
+      return;
+    }
+    if (killed) {
+      readout.innerHTML =
+        '<span class="k">KILLED.</span> On line 8 the mutant turned <code>&gt;=</code> into <code>&gt;</code>. ' +
+        "<code>" + fmt(fail.c) + "</code> returned <b>" + fail.got + "</b> where the test expects <b>" + fail.c[1] + "</b>, so the test fails while the bug is live. " +
+        "1 of 1 valid mutant killed → the unit is <strong>proven</strong>.";
+    } else {
+      readout.innerHTML =
+        '<span class="s">SURVIVED.</span> The bug is live on line 8, yet every case still passes — <code>' +
+        fmt(test.cases[0]) + "</code> returns <b>" + test.cases[0][1] + "</b> as before. " +
+        "0 of 1 killed → not proven. The Author gets the mutant diff and a bounce; after 3 passes the unit parks as <strong>needs-human</strong> (weak test or equivalent mutant). Never merged.";
+    }
+  }
+
+  button.addEventListener("click", () => {
+    injected = !injected;
+    render();
+  });
+  for (const input of document.querySelectorAll('input[name="testkind"]')) {
+    input.addEventListener("change", render);
+  }
+  render();
+})();
+</script>
+</body>
+</html>

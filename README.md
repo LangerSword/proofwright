@@ -108,8 +108,25 @@ otherwise it runs `local` (set `NIGHT_PROOF_GATE=cloud` to force cloud).
 | `src/model.ts` | live OpenAI-compatible model or deterministic scripted model for keyless runs |
 | `scripts/crash-test.ts` | pull-the-plug rehearsal (SIGKILL mid-probe, SIGKILL mid-author, resume) |
 | `docs/` | `PRD.md`, `SECURITY.md`, `verification-report.md`, design doc, Hermes teardown, REA notes on the shipped Hermes clients, role prompt pack, quality checklist, spike notes |
+| `site/` | the product site: single-file `index.html` (night ink → morning paper), `validate.py` (48 checks), `e2e_check.py` (26 Playwright checks), docs copies, evidence screenshots |
 | `fixtures/` | candidate test files used by fixture author mode (tests + crash rehearsal only) |
 | `../target-testbed` | the deterministic sample target repo (separate git repo) |
+
+## The site
+
+`site/index.html` is one static page — no external fonts, images or network calls. It opens on a
+night-ink console with a live proof instrument, makes the proof rule concrete, lets you pick a test
+and **inject a real mutant at the Adversary's bench** (the test kills it or survives it), walks the
+five-role crew, then turns to ruled paper for the morning report, the evidence ledger, run-it, FAQ
+and a status card that says what is not done yet. Built with the Mosaic method from a study of
+hermesagent.com — reference map, token table and contrast ratios in `site/README.md`; validation
+record in `site/VALIDATION.md`.
+
+```bash
+python3 -m http.server 4322 --directory site   # open http://127.0.0.1:4322/
+python3 site/validate.py                        # 48 static checks
+PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright /opt/data/.venv/bin/python site/e2e_check.py  # 26 browser checks
+```
 
 ## How Hermes shaped the design
 
