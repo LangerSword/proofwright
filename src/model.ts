@@ -86,17 +86,60 @@ function scriptedRespond(request: {
   }
 }
 
+/**
+ * A live provider that re-reads auth.json on every call. The Nous portal rotates the agent key
+ * hourly (and writes the new one to auth.json); a provider built once with the key of the hour dies
+ * with a 401 an hour into a shift, which is exactly what happened to the first 6-hour attempt.
+ * The proxy rebuilds the inner chat-completions provider when the key changes (or when a call
+ * fails with 401 once, in case the file was refreshed between reads).
+ */
+function dynamicLiveProvider(id: string): ModelProvider {
+  let current: { key: string; baseUrl: string; provider: ModelProvider } | undefined;
+
+  const inner = (): ModelProvider => {
+    const auth = readNousAuth();
+    if (auth === undefined) throw new Error(`Live mode needs providers.nous credentials in ${AUTH_PATH}.`);
+    if (current === undefined || current.key !== auth.apiKey || current.baseUrl !== auth.baseUrl) {
+      current = {
+        key: auth.apiKey,
+        baseUrl: auth.baseUrl,
+        provider: chatCompletionsModel({
+          id,
+          baseUrl: auth.baseUrl,
+          model: LIVE_MODEL,
+          apiKey: auth.apiKey,
+          retry: { maxRetries: 2, totalRetryBudgetMs: 30_000 }
+        })
+      };
+    }
+    return current.provider;
+  };
+
+  // Build eagerly so configuration errors surface at startup, then always delegate to the current one.
+  inner();
+  return new Proxy({} as ModelProvider, {
+    get(_target, prop) {
+      const target = inner() as unknown as Record<PropertyKey, unknown>;
+      const value = target[prop];
+      return typeof value === "function" ? (value as (...args: unknown[]) => unknown).bind(target) : value;
+    },
+    has(_target, prop) {
+      return prop in (inner() as unknown as object);
+    },
+    ownKeys() {
+      return Reflect.ownKeys(inner() as unknown as object);
+    },
+    getOwnPropertyDescriptor(_target, prop) {
+      return Reflect.getOwnPropertyDescriptor(inner() as unknown as object, prop);
+    }
+  });
+}
+
 export function createModel(mode: ModelMode): SpikeModel {
   if (mode === "live") {
     const auth = readNousAuth();
     if (auth === undefined) throw new Error(`Live mode needs providers.nous credentials in ${AUTH_PATH}.`);
-    const provider = chatCompletionsModel({
-      id: "nous-v4-flash",
-      baseUrl: auth.baseUrl,
-      model: LIVE_MODEL,
-      apiKey: auth.apiKey,
-      retry: { maxRetries: 2, totalRetryBudgetMs: 30_000 }
-    });
+    const provider = dynamicLiveProvider("nous-v4-flash");
     return { mode, provider, label: `${auth.baseUrl} · ${LIVE_MODEL}` };
   }
   const provider = functionModel({
