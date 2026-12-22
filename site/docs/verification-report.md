@@ -41,8 +41,8 @@ credentials, the 6-hour run, the video, and the form.
 | Dependencies | `npm audit` / `npm audit --omit=dev` | **0 vulnerabilities** |
 | Secret scan | regex `ghp_ / github_pat_ / AKIA / sk- / xox*` over `git grep` | **no matches** |
 | Env surface | `process.env.*` inventory across `src/` | documented in `.env.example`; `.env` now gitignored and loaded by CLI |
-| Site static checks | `python3 site/validate.py` | **48 / 48 pass** (structure, a11y, 14 contrast pairs, links, script parse, content slots) |
-| Site browser E2E | `site/e2e_check.py` (Playwright/Chromium) | **26 / 26 pass** — 1440/1024/390, bench pointer+keyboard, FAQ disclosure, reduced motion, mobile ≥24 px, 0 console errors |
+| Site static checks | `python3 site/validate.py` | **72 / 72 pass** (structure, a11y, 23 contrast pairs, links, local assets, embedded fonts, script parse, content slots) |
+| Site browser E2E | `site/e2e_check.py` (Playwright/Chromium) | **47 / 47 pass** — embedded fonts + h1 Oswald 200 120 px, 1440/1024/390 overflow, header transparent→solid, bench pointer+keyboard+counter flow, FAQ disclosure, mobile menu, reduced motion, 0 console errors |
 | Site visual gate | `mosaic visual --target site/index.html` | **16 / 16 gates, `visual_guarantee: true`**, 0 blockers; `mosaic audit` 100, `mosaic critique` 100 pass, `mosaic score` 8.7 ship |
 
 ## 2. Functional requirements (PRD §7) — completeness
