@@ -17,7 +17,7 @@ site/
     postbuild.mjs           rel=noopener on external links, optional sitemap, 404 + asset checks
   src/
     layouts/Base.astro      head/meta/OG/preload/inline critical tokens; header, footer, menu, skip
-    components/             Announce, Header, Footer, AppWindow, Features, Bench, Faq, CtaBand
+    components/             Announce, Header, Footer, AppWindow, Features, Stack, Bench, Faq, CtaBand
     pages/                  index, bench, receipts, faq, docs/index, docs/[slug], 404
     content/docs/           synced markdown (10 documents)
     styles/fonts.css        two @font-face rules (latin subsets, swap, variable axes)
@@ -26,9 +26,9 @@ site/
     lib/                    url() base-path helper, srcset() helper
   public/                   favicon.svg, favicon-32, apple-touch-icon, icon-192/512, og.png (1200×630),
                             manifest.webmanifest, robots.txt, art/*.png (31 1-bit variants)
-  dist/                     built static site (16 pages, 59 files, ~1.4 MB) — committed for preview
-  validate.py               67 static checks on dist/
-  e2e_check.py              63 Playwright checks over a local HTTP server
+  dist/                     built static site (16 pages, 59 files, ~1.2 MB) — committed for preview
+  validate.py               77 static checks on dist/
+  e2e_check.py              72 Playwright checks over a local HTTP server
   evidence/                 e2e screenshots at 1440 / DPR 2 / 390 @DPR 3
 ```
 
@@ -36,7 +36,7 @@ site/
 
 | URL | Page | Source |
 |---|---|---|
-| `/` | Hero + app window + 6-feature grid + CTA band | `src/pages/index.astro` |
+| `/` | Hero + app window + 6-feature grid + **latest-redesign stack band** + CTA band | `src/pages/index.astro` + `Stack.astro` |
 | `/bench/` | The interactive Adversary's bench | `src/pages/bench.astro` + `Bench.astro` |
 | `/receipts/` | Stat strip, banner, local-vs-cloud table, run-it block | `src/pages/receipts.astro` |
 | `/faq/` | Six-question native disclosure FAQ | `src/pages/faq.astro` + `Faq.astro` |
@@ -54,9 +54,9 @@ Internal links resolve in `dist/`; the validator checks every one of them.
 cd site
 npm install            # astro 7 + sharp + Fontsource variable fonts
 npm run build          # sync-docs → astro build → postbuild checks   (~2 s)
-python3 validate.py    # 67 static checks on dist/
+python3 validate.py    # 77 static checks on dist/
 PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright \
-  /opt/data/.venv/bin/python e2e_check.py    # 63 browser checks over a local HTTP server
+  /opt/data/.venv/bin/python e2e_check.py    # 72 browser checks over a local HTTP server
 ```
 
 **Hosting.** `dist/` is fully static. `npm run build` defaults to `base: "/"`. For a sub-path
@@ -69,6 +69,26 @@ SITE_URL=https://user.github.io BASE_PATH=/night-proof npm run build
 `SITE_URL` also turns on `dist/sitemap.xml` and appends the sitemap to `robots.txt`; without it no
 fake domain is written. `base` is threaded through every href/srcset by `lib/url.ts`, so the same
 build works at `/` or `/night-proof/`.
+
+## Latest redesigns, taken into account (captured 22 Dec 2026)
+
+Every site Night Proof sits between was re-measured live at 1440×900 with Playwright
+(`../rea/ref2/observations.json`, `accents.json`, `*-hero.png`). The home page now carries a
+**"Five tools. One night shift."** band that distils each current redesign into one tile, plus a
+real **shift log** window; the receipts page adopts their stat-card and terminal patterns.
+
+| Site | Measured latest redesign (22 Dec 2026) | Applied on our pages |
+|---|---|---|
+| **hermesagent.com** | unchanged: body `rgb(0,0,242)`, Oswald 200 120 px / 80 px, paper `rgb(242,242,242)`, rays + app window, header transparent → paper on scroll | the site's base language (kept) |
+| **futureagi.com** | near-black body `rgb(5,6,10)`, ink `rgb(244,246,250)`, H1 Inter 300 93.6 px ls −2.34, thin announcement bar "New in Future AGI: Omega…", white pill `rgb(238,241,247)` + ghost pill (border white .24), blue radial glow, mono scroll caption | night band base `--night:#05060a`, blue radial glow, Omega tile with glow + outline chip (radius kept 3 px) |
+| **tirioncode.com** | body `rgb(24,26,28)`, ink `rgb(233,235,240)`, H1 Outfit 300 67 px, accent **`rgb(18,110,211)`**, Space Mono buttons, radius 0, dashed frame with `|:` `:|` corners, install box with tabs + Copy, stat cards "32 PROVIDERS" (64 px blue numerals, mono labels) | `--stack-blue:#126ed3`; dashed frame + corner glyphs; Tirion tile with side rails and `33.6 s`; receipts stat strip → 4 hairline cards with 56 px numerals + mono labels; receipts run-it → terminal with **Fixture / Tirion live tabs + Copy** |
+| **sonarsource.com** | body `rgb(244,246,248)`, ink `rgb(10,10,10)`, H1 **Sentient serif** 84 px two-tone (ink + `rgb(18,110,211)`), Space Mono uppercase eyebrow with a blue square, black square button + outlined button, dashed grid frame, diagonal **hatch band** | SonarQube tile on `#f4f6f8` with two-tone "Confidence, gated." + mono black `GATE · PASSED` chip; `.eyebrow-sq` square bullet on receipts; `.hatch` band + table eyebrow |
+| **wemakedevs.org/hackathons/nightshift** | near-black `lab(2.06 …)`, Chakra Petch 700 144 px neon (magenta / cyan glow), `RUNS/NIGHT-SHIFT.LOG` terminal with coloured timestamps + green/amber statuses, yellow CTA `lab(92.7 −5.35 74.4)` ≈ `#ffd84d`, countdown chip | Night Shift tile with neon `NIGHT / SHIFT` + yellow `ENDS 23 DEC · 18:29 UTC` chip; the **shift log** window on home (`RUNS/SHIFT-VERIFY-3.LOG`, real lines from runs-verify-3, blue timestamps, green `3 / 3 killed`, amber `bounce 1 / 3`, `$ sleep 8h`) |
+
+Deliberately not taken: logos, wordmarks, screenshots, copy or typefaces (we keep Oswald + Mona Sans
+only), serif display, pill radii (radius system stays 3 px / `8px 8px 0 0` / 50 %), neon on the hero,
+and external links to sponsor sites (marketing pages stay link-clean). Tiles use measured accents
+and layout motifs, not brand assets.
 
 ## Typography (Mosaic `mosaic-type` applied in full)
 
@@ -120,6 +140,11 @@ build works at `/` or `/night-proof/`.
 | `--line` / `--line-blue` / `--fail` | hairlines / `#b3261e` | 6.5 with white |
 | radius | 3 px, `8px 8px 0 0`, 50 % | three values only |
 | motion | `.16–.25s cubic-bezier(.22,.61,.36,1)` | zeroed under `prefers-reduced-motion` |
+| `--night` / `--night-2` | `#05060a` / `#0a0c12` | stack band + shift log ground |
+| `--night-ink` / `--night-muted` | `#eef0f6` / `#a3a8b8` | 17.8 / 8.5 on night |
+| `--night-line` | `rgba(238,240,246,.16)` | dashed frame + night hairlines |
+| `--stack-blue` | `#126ed3` | Sonar + Tirion accent; large text on night 4.05, on `#f4f6f8` 4.62 |
+| `--neon-pink` / `--neon-cyan` / `--yellow` | `#ff4fd8` / `#57e6ff` / `#ffd84d` | Night Shift tile only; `#05060a` on yellow 14.6 |
 
 The inline critical block in `Base.astro` carries the tokens and the `:focus-visible` rule so first
 paint has colour and a visible focus ring before the bundled CSS arrives (also what the Mosaic text
@@ -175,3 +200,11 @@ never names Hermes (documentation pages cite their sources honestly).
   docs-article pages score 8.7 "ship".
 - 44 px tap-target preference is not met on small inline links (soft gate); the hard 24 px gate
   passes on every page, and the docs layout wraps link targets as inline-blocks with padding ≥ 24 px.
+
+## Validation snapshot (22 Dec 2026, after the latest-redesign pass)
+
+- `npm run build`: 16 pages, 59 files, dist **1.2 MB** (CSS 36.5 KB, home HTML 22.8 KB, two woff2 126 KB, 31 art PNGs 349 KB)
+- `python3 validate.py`: **77 / 77** static checks
+- `e2e_check.py`: **72 / 72** browser checks (10 routes, clean URLs, skip link, bench flow, tabs/copy, docs, 404, DPR 2/3 srcset, mobile, reduced motion, 0 console errors)
+- Mosaic: visual **16 / 16 gates, `visual_guarantee: true`, 0 blockers on all 16 routes**; audit 100; critique 100 pass; score **8.7 ship** on home / bench / receipts / docs article, 7.8 (0 blockers) on FAQ and the docs hub
+- Full record: `VALIDATION.md`

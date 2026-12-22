@@ -10,6 +10,7 @@ import { srcset } from "../lib/art";
   <section class="band-paper section receipts page-top" id="receipts" aria-labelledby="receipts-title">
     <div class="wrap">
       <div class="section-head">
+        <span class="eyebrow-sq">Proof, not promises</span>
         <h1 id="receipts-title">The Receipts</h1>
         <p>What is already proven on this machine — and what still needs GitHub and SonarQube credentials before 23 Dec, 18:29 UTC.</p>
       </div>
@@ -28,12 +29,14 @@ import { srcset } from "../lib/art";
       </figure>
 
       <div class="stat-strip" data-slot="inventory">
-        <div><span class="n">367</span><span class="l">uncovered units in the queue</span></div>
-        <div><span class="n">284</span><span class="l">with mutable sites; 83 parked unverifiable</span></div>
-        <div><span class="n">3/3</span><span class="l">mutants killed by the live unit · PR #101</span></div>
-        <div><span class="n">109</span><span class="l">fleet tests passing · 10 files</span></div>
+        <div class="stat"><div class="stat-top"><span class="n">367</span><span class="k">Queued units</span></div><span class="l">147 modules · 53.4 % line coverage before the shift</span></div>
+        <div class="stat"><div class="stat-top"><span class="n">284</span><span class="k">Provable units</span></div><span class="l">83 parked by pre-screen — no mutable site to kill</span></div>
+        <div class="stat"><div class="stat-top"><span class="n">3/3</span><span class="k">Mutants killed</span></div><span class="l">live unit · PR #101 merged after the gate passed</span></div>
+        <div class="stat"><div class="stat-top"><span class="n">109</span><span class="k">Fleet tests</span></div><span class="l">10 files · tsc clean · crash-resume OK</span></div>
       </div>
 
+      <div class="hatch" aria-hidden="true"></div>
+      <span class="eyebrow-sq">Local vs cloud · the honest table</span>
       <div class="table-scroll" role="region" aria-label="Local versus cloud capability table" tabindex="0">
         <table class="compare">
           <caption class="sr">What works in local mode and what needs cloud credentials</caption>
@@ -91,13 +94,23 @@ import { srcset } from "../lib/art";
         <div>
           <h2>Run It Yourself</h2>
           <p>Fixture mode needs no key. Set <code>NIGHT_PROOF_AUTHOR_MODE=tirion</code> and point <code>NIGHT_PROOF_LLM_KEY_FILE</code> at the key file for the live author.</p>
-<pre class="codeblock"><span class="c"># from the fleet repo</span>
-cp .env.example .env
-npm install
-node src/cli.ts shift --root runs-verify-1
 
-<span class="c"># crash rehearsal: SIGKILL mid-probe, mid-author, resume</span>
-node scripts/crash-test.ts</pre>
+          <div class="term" data-term>
+            <div class="term-bar">
+              <div class="term-tabs" role="tablist" aria-label="Run mode">
+                <button type="button" class="term-tab" role="tab" id="tab-fixture" aria-selected="true" aria-controls="panel-fixture">Fixture</button>
+                <button type="button" class="term-tab" role="tab" id="tab-live" aria-selected="false" aria-controls="panel-live" tabindex="-1">Tirion live</button>
+              </div>
+              <button type="button" class="term-copy" id="copyCmd" aria-label="Copy the visible command">Copy</button>
+            </div>
+<pre class="codeblock" id="panel-fixture" role="tabpanel" aria-labelledby="tab-fixture"><span class="c"># deterministic · no key needed</span>
+NIGHT_PROOF_AUTHOR_MODE=fixture NIGHT_PROOF_GATE=local \
+  node src/cli.ts shift --root runs-verify-1</pre>
+<pre class="codeblock" id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden><span class="c"># key is read at runtime, never from argv</span>
+NIGHT_PROOF_AUTHOR_MODE=tirion NIGHT_PROOF_GATE=local \
+  node src/cli.ts run np-src-pricing-shipping-L6-L11 --mode live</pre>
+            <div class="term-foot"><span>crash rehearsal:</span><code>node scripts/crash-test.ts</code></div>
+          </div>
         </div>
         <div class="run-side">
           <h2>What You Get</h2>
@@ -114,3 +127,42 @@ node scripts/crash-test.ts</pre>
     </div>
   </section>
 </Base>
+
+<script>
+  // Tabs (Tirion-style segmented terminal) + copy button
+  const root = document.querySelector<HTMLElement>("[data-term]");
+  if (root) {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls") || "")!);
+    const copyBtn = root.querySelector<HTMLButtonElement>("#copyCmd")!;
+    const select = (idx: number) => {
+      tabs.forEach((t, i) => {
+        const on = i === idx;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        if (panels[i]) panels[i].hidden = !on;
+      });
+      tabs[idx]?.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => select(i));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+          e.preventDefault();
+          select((i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length);
+        }
+      });
+    });
+    copyBtn?.addEventListener("click", async () => {
+      const visible = panels.find((p) => p && !p.hidden);
+      const text = (visible?.textContent || "").replace(/^#.*\n/gm, "").trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = "Copied";
+      } catch {
+        copyBtn.textContent = "Select & copy";
+      }
+      window.setTimeout(() => { copyBtn.textContent = "Copy"; }, 1600);
+    });
+  }
+</script>

@@ -1,0 +1,74 @@
+---
+// "The stack, tonight" — the latest redesign of every tool Night Proof sits between,
+// distilled into five tiles (measured 22 Dec 2026, see site/README.md) plus the real shift log.
+---
+<section class="band-night stack" id="stack" aria-labelledby="stack-title">
+  <div class="wrap">
+    <div class="stack-frame">
+      <span class="eyebrow-sq">The stack, as redesigned</span>
+      <h2 id="stack-title">Five tools.<br><em>One night shift.</em></h2>
+      <p class="lede">Night Proof is the seam where five current redesigns meet: Hermes’ editorial blue, Omega’s dark infrastructure, Tirion’s ruled terminal, Sonar’s confident gate and Night Shift’s neon deadline.</p>
+
+      <div class="stack-grid">
+        <article class="tool tool-hermes">
+          <span class="k">Hermes · Nous Research</span>
+          <h3>The editorial blue</h3>
+          <p>Field, paper bands, Oswald light display — the visual language this site runs on.</p>
+          <span class="big">#0000f2</span>
+        </article>
+        <article class="tool tool-fagi">
+          <span class="k">Omega · Future AGI</span>
+          <h3>Runs the supersteps</h3>
+          <p>Open-source agent framework. Workflow, checkpoints, durable nightly schedule.</p>
+          <span class="pill">open source · self-hostable</span>
+        </article>
+        <article class="tool tool-tirion">
+          <span class="k">Tirion · by Sonar</span>
+          <h3>Writes the tests</h3>
+          <p>Three passes max, nine tests for the live unit.</p>
+          <span class="big">33.6 s</span>
+        </article>
+        <article class="tool tool-sonar">
+          <span class="k">SonarQube · the gate</span>
+          <h3>Confidence, <em>gated.</em></h3>
+          <p>Blocks the merge unless the pull-request gate is green.</p>
+          <span class="gate">GATE · PASSED</span>
+        </article>
+        <article class="tool tool-nights">
+          <span class="k">WeMakeDevs · Night Shift</span>
+          <h3 class="neon">NIGHT<b>SHIFT</b></h3>
+          <p>Submit 23 Dec · 18:29 UTC. Six-hour log must start by 12:29 UTC.</p>
+          <span class="chip-y">ENDS 23 DEC · 18:29 UTC</span>
+        </article>
+      </div>
+
+      <div class="stack-log">
+        <div class="shiftlog" data-artifact="shift-log" role="img" aria-label="Shift log for runs-verify-3: 00:30 shift start, 367 units queued and 284 provable, Tirion author pass, baseline green with 9 tests, 3 of 3 mutants killed, SonarQube gate passed, PR 101 merged, one unit bounced once, morning report sent at 06:30.">
+          <div class="shiftlog-bar"><span><b>●</b> RUNS/SHIFT-VERIFY-3.LOG</span><span>06:30 AM IST</span></div>
+<pre><span class="sl-t">00:30</span> shift.start    window 00:30–07:00 IST · epoch verify-3
+<span class="sl-t">00:31</span> queue.scan     367 units · 284 provable · 83 zero-site
+<span class="sl-t">00:33</span> author.pass    np-src-pricing-shipping-L6-L11 · tirion
+<span class="sl-t">00:34</span> probe.baseline <span class="sl-ok">green</span> · 9 tests
+<span class="sl-t">00:36</span> probe.mutants  <span class="sl-ok">3 / 3 killed</span> · mut-5e82265397 · mut-1de4b449c6
+<span class="sl-t">00:37</span> gate.pass      sonarqube · <span class="sl-ok">OK</span> · PR #101
+<span class="sl-t">00:37</span> merge.done     squash → main
+<span class="sl-t">00:41</span> author.pass    np-src-strings-words-L8-L15 · <span class="sl-warn">bounce 1 / 3</span>
+<span class="sl-t">06:30</span> report.sent    runs-verify-3 · <span class="sl-ok">1 merged</span> · <span class="sl-warn">1 needs-human</span></pre>
+          <div class="shiftlog-foot">$ sleep 8h</div>
+        </div>
+
+        <div class="stack-side">
+          <h3>What the night actually does</h3>
+          <p>No dashboard to babysit. The crew wakes on a schedule, writes tests only where coverage is missing, and proves each one against a real injected bug before anything can merge.</p>
+          <ul>
+            <li><b>Omega</b> runs the five-role workflow from a durable checkpoint — SIGKILL mid-probe or mid-author and it resumes without re-running recorded mutants.</li>
+            <li><b>Tirion</b> is the only author; three passes max, then the Bouncer parks the unit as needs-human instead of forcing a merge.</li>
+            <li><b>SonarQube</b> is the only door to <code>main</code>: the PR gate must be green, and the merge re-checks the proof first.</li>
+            <li><b>Night Shift</b> sets the clock: a bounded 00:30–07:00 IST window, one morning report by 07:00, and a submission deadline of 23 Dec, 18:29 UTC.</li>
+          </ul>
+          <p class="stack-foot">Design cues measured 22 Dec 2026 · see the site README for the reference table.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

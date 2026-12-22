@@ -63,6 +63,7 @@ try:
 
         # ============================================================ desktop, DPR 1
         ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+        ctx.grant_permissions(["clipboard-read", "clipboard-write"], origin=BASE)
         page = ctx.new_page()
         errors: list[str] = []
         page.on("pageerror", lambda e: errors.append(str(e)))
@@ -170,6 +171,21 @@ try:
         check(dial["ss"] and dial["w"] >= 450, "hero dial is a responsive srcset image", json.dumps(dial))
         page.screenshot(path=str(SHOTS / "e2e-home-full.png"), full_page=True)
 
+        # latest-redesign stack band
+        stack = page.evaluate("""(() => {
+          const s = document.getElementById('stack');
+          if (!s) return null;
+          const tiles = [...s.querySelectorAll('.tool')].map(t => (t.querySelector('h3')?.innerText || '').replace(/\\n/g, ' '));
+          const log = s.querySelector('.shiftlog');
+          return {tiles, log: log ? (log.innerText.includes('00:30') && log.innerText.includes('06:30') && log.innerText.includes('3 / 3 killed')) : false, h2: (s.querySelector('h2')?.innerText || '').replace(/\\n/g, ' ')};
+        })()""")
+        check(stack is not None and len(stack["tiles"]) == 5 and stack["log"], "stack band renders 5 tool tiles + real shift log", json.dumps(stack)[:160] if stack else "")
+        check(bool(stack) and "Five tools" in stack["h2"] and "One night shift" in stack["h2"], "stack band headline present")
+        page.evaluate("document.getElementById('stack').scrollIntoView({behavior: 'instant', block: 'start'})")
+        page.wait_for_timeout(300)
+        page.screenshot(path=str(SHOTS / "e2e-stack.png"))
+        page.evaluate("window.scrollTo(0, 0)")
+
         # ------------------------------------------------------------------ bench
         page.goto(BASE + "/bench/", wait_until="networkidle")
         page.wait_for_timeout(300)
@@ -210,6 +226,18 @@ try:
         check(page.locator("table.compare tbody tr").count() == 6, "comparison table has 6 stages")
         banner = page.evaluate("(() => { const i = document.querySelector('.banner img'); return {ss: !!i.srcset, ok: i.complete && i.naturalWidth > 0, w: i.getAttribute('width')}; })()")
         check(banner["ss"] and banner["ok"] and banner["w"] == "1048", "banner is a responsive srcset image with intrinsic size", json.dumps(banner))
+        check(page.locator(".stat-top").count() == 4, "stat strip is four hairline cards with numeral + label")
+        page.click("#tab-live")
+        check(page.locator("#panel-live").is_visible() and page.locator("#panel-fixture").is_hidden() and page.locator("#tab-live").get_attribute("aria-selected") == "true", "terminal tabs switch to the Tirion live command")
+        check("node src/cli.ts run np-src-pricing-shipping-L6-L11 --mode live" in page.locator("#panel-live").inner_text(), "live tab shows the live command")
+        page.keyboard.press("ArrowLeft")
+        check(page.locator("#panel-fixture").is_visible() and page.locator("#tab-fixture").get_attribute("aria-selected") == "true", "ArrowLeft moves back to the Fixture tab")
+        check(page.locator("#copyCmd").get_attribute("aria-label") == "Copy the visible command", "copy button has an accessible name")
+        page.click("#copyCmd")
+        page.wait_for_timeout(250)
+        clip = page.evaluate("navigator.clipboard.readText()")
+        check("Copied" in page.locator("#copyCmd").inner_text() and "node src/cli.ts shift --root runs-verify-1" in clip, "copy button copies the visible command", f"{page.locator('#copyCmd').inner_text()} | {clip[:44]}")
+        page.wait_for_timeout(1650)
         page.screenshot(path=str(SHOTS / "e2e-receipts.png"), full_page=True)
 
         # ------------------------------------------------------------------ faq
@@ -291,6 +319,8 @@ try:
         p3.wait_for_timeout(600)
         over = p3.evaluate("document.documentElement.scrollWidth - window.innerWidth")
         check(over <= 0, "no horizontal overflow at 390", f"delta {over}")
+        cols = p3.evaluate("getComputedStyle(document.querySelector('.stack-grid')).gridTemplateColumns.split(' ').length")
+        check(cols == 1, "stack tiles stack to one column at 390", str(cols))
         small = p3.evaluate("""(() => {
           const out = [];
           for (const el of document.querySelectorAll('a, button, input, summary')) {

@@ -108,7 +108,7 @@ otherwise it runs `local` (set `NIGHT_PROOF_GATE=cloud` to force cloud).
 | `src/model.ts` | live OpenAI-compatible model or deterministic scripted model for keyless runs |
 | `scripts/crash-test.ts` | pull-the-plug rehearsal (SIGKILL mid-probe, SIGKILL mid-author, resume) |
 | `docs/` | `PRD.md`, `SECURITY.md`, `verification-report.md`, design doc, Hermes teardown, REA notes on the shipped Hermes clients, role prompt pack, quality checklist, spike notes |
-| `site/` | the product site: an Astro static build (16 pages, clean URLs, no `.html`/`#`), `src/` components + pages + synced docs, self-hosted Fontsource variable fonts (Oswald + Mona Sans), 1-bit halftone art variants with PPI `srcset`, `validate.py` (67 checks), `e2e_check.py` (63 checks), `dist/` committed for preview |
+| `site/` | the product site: an Astro static build (16 pages, clean URLs, no `.html`/`#`), `src/` components + pages + synced docs, self-hosted Fontsource variable fonts (Oswald + Mona Sans), 1-bit halftone art variants with PPI `srcset`, the latest-redesign stack band (Hermes, Omega, Tirion, Sonar, Night Shift tiles + real shift log), `validate.py` (77 checks), `e2e_check.py` (72 checks), `dist/` committed for preview |
 | `fixtures/` | candidate test files used by fixture author mode (tests + crash rehearsal only) |
 | `../target-testbed` | the deterministic sample target repo (separate git repo) |
 
@@ -121,7 +121,7 @@ preloaded, `font-display: swap`), a centred two-line wordmark header that turns 
 an app-window screenshot peeking at the fold, a 3-column numbered features grid with blue duotone
 halftone art, and a giant wordmark footer. Routes are clean directories — `/`, `/bench/`,
 `/receipts/`, `/faq/`, `/docs/`, `/docs/<slug>/` (10 docs rendered from the project's markdown) and
-a branded 404; **no link shows `.html` or `#` in the address bar** (the skip link is intercepted so
+a branded 404; home also carries a **latest-redesign stack band** ("Five tools. One night shift." — the current redesigns of Hermes, Future AGI/Omega, Tirion, SonarQube and WeMakeDevs distilled into five tiles plus a real shift log) and receipts uses Tirion-style stat cards and a terminal with Fixture/Tirion-live tabs + Copy; **no link shows `.html` or `#` in the address bar** (the skip link is intercepted so
 it never writes `#main`). The interactive **Adversary's bench** on `/bench/` runs the second live
 mutant (`mut-1de4b449c6`, line 8 `>=` → `>`) in the page: pick Boundary or Weak, inject, and the
 window reports Proven or Needs-human with the real returned values.
@@ -130,14 +130,15 @@ Illustrations are original two-colour halftone art served as **1-bit palette PNG
 widths with `srcset`/`sizes` (DPR 2 picks 664 w, DPR 3 picks 996 w — asserted in E2E); the whole
 `dist/` is 1.4 MB. `site/README.md` has the reference table, type and token system, build/deploy
 notes (`SITE_URL` / `BASE_PATH` for sub-path hosting) and provenance; `site/VALIDATION.md` has the
-full record (67 static checks, 63 browser checks, Mosaic visual 16/16 on all 16 routes, audit and
-critique 100, score 8.7 ship on the main pages).
+full record (77 static checks, 72 browser checks, Mosaic visual 16/16 on all 16 routes, audit and
+critique 100, score 8.7 ship on the main pages). Reference captures of the five latest redesigns live
+in `../rea/ref2/`; the self-assessment against the hackathon rubric is in `docs/grading.md`.
 
 ```bash
 cd site && npm install && npm run build      # sync-docs → astro build → postbuild (≈2 s)
-python3 validate.py                          # 67 static checks on dist/
+python3 validate.py                          # 77 static checks on dist/
 python3 -m http.server 4322 --directory dist # http://127.0.0.1:4322/
-PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright /opt/data/.venv/bin/python e2e_check.py  # 63 checks
+PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright /opt/data/.venv/bin/python e2e_check.py  # 72 checks
 ```
 
 ## How Hermes shaped the design

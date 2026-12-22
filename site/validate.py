@@ -384,6 +384,25 @@ def main() -> int:
         ("window url", "#33363d", "#e9ecf2", 7.0),
         ("card copy", "#565b66", "#fcfcfe", 4.5),
         ("mutant tag", "#3c404a", "#eef0f6", 4.5),
+        ("night ink on night", "#eef0f6", "#05060a", 7.0),
+        ("night muted on night", "#a3a8b8", "#05060a", 4.5),
+        ("night muted on tirion tile", "#a3a8b8", "#181a1c", 4.5),
+        ("stack blue on night (large)", "#126ed3", "#05060a", 3.0),
+        ("stack blue on sonar tile", "#126ed3", "#f4f6f8", 4.5),
+        ("sonar copy on tile", "#3d4048", "#f4f6f8", 4.5),
+        ("sonar ink on tile", "#0a0a0a", "#f4f6f8", 7.0),
+        ("gate chip", "#f4f6f8", "#0a0a0a", 7.0),
+        ("white on neon night", "#ffffff", "#120b2c", 7.0),
+        ("yellow chip text", "#05060a", "#ffd84d", 7.0),
+        ("log timestamp", "#6aa5f5", "#0a0c12", 4.5),
+        ("log ok", "#3ee07f", "#0a0c12", 4.5),
+        ("log warn", "#ffb454", "#0a0c12", 4.5),
+        ("log dim", "#7c8494", "#0a0c12", 4.5),
+        ("log text", "#d6dbe6", "#0a0c12", 7.0),
+        ("log bar", "#9aa3b2", "#0a0c12", 4.5),
+        ("log foot yellow", "#ffd84d", "#0a0c12", 4.5),
+        ("term tab", "#a9b0d6", "#11122e", 4.5),
+        ("term tab active", "#ffffff", "#11122e", 7.0),
     ]
     cbad = [f"{n}: {contrast(f, b):.2f}<{need}" for n, f, b, need in pairs if contrast(f, b) < need]
     check(not cbad, "token contrast pairs meet AA/AAA", "; ".join(cbad) or f"{len(pairs)} pairs, min {min(contrast(f, b) for _, f, b, _ in pairs):.2f}")
@@ -461,6 +480,22 @@ def main() -> int:
     check(everything.count("data-artifact=") >= 1, "artifact marker on the bench")
     marketing = read("index.html") + read("bench/index.html") + read("receipts/index.html") + read("faq/index.html")
     check("hermesagent.com" not in marketing.lower() and "hermes agent" not in marketing.lower(), "no Hermes brand names in marketing copy")
+
+    # --- latest-redesign stack band + terminal tabs --------------------------------------
+    stack_html = read("index.html")
+    check('id="stack"' in stack_html and "Five tools." in stack_html, "home carries the stack band (latest redesigns)")
+    tiles = re.findall(r'class="tool tool-([a-z]+)"', stack_html)
+    check(tiles == ["hermes", "fagi", "tirion", "sonar", "nights"], "five stack tiles: hermes, fagi, tirion, sonar, nights", ", ".join(tiles))
+    check('data-artifact="shift-log"' in stack_html and "RUNS/SHIFT-VERIFY-3.LOG" in stack_html and "06:30" in stack_html and "3 / 3 killed" in stack_html, "shift log artifact with real run lines")
+    check("--night:#05060a" in stack_html and "--stack-blue:#126ed3" in stack_html, "night + stack tokens inlined")
+    check("--neon-pink:#ff4fd8" in stack_html and "--yellow:#ffd84d" in stack_html, "neon + deadline tokens inlined")
+    rp = parsed["receipts/index.html"]
+    rhtml = read("receipts/index.html")
+    check(len(re.findall(r'role="tab"[\s>]', rhtml)) == 2 and len(re.findall(r'role="tabpanel"', rhtml)) == 2, "receipts run-it has two tabs + two tabpanels")
+    check('role="tablist"' in rhtml and 'id="tab-fixture"' in rhtml and 'id="tab-live"' in rhtml and 'aria-controls="panel-fixture"' in rhtml and 'aria-controls="panel-live"' in rhtml, "tablist wiring (aria-controls ↔ panel ids)")
+    check('id="copyCmd"' in rhtml and 'aria-label="Copy the visible command"' in rhtml, "copy button with accessible name")
+    check(len(re.findall(r'class="stat"', rhtml)) == 4 and rhtml.count('class="stat-top"') == 4, "four stat cards with numeral + mono label")
+    check('class="hatch"' in rhtml and "eyebrow-sq" in rhtml, "hatch rule + square eyebrow on receipts")
 
     # --- brand, manifest, robots ----------------------------------------------------------
     for f in ("favicon.svg", "favicon-32.png", "apple-touch-icon.png", "icon-192.png", "icon-512.png", "og.png", "manifest.webmanifest", "robots.txt"):

@@ -48,8 +48,8 @@ credentials, the 6-hour run, the video, and the form.
 | Secret scan | regex `ghp_ / github_pat_ / AKIA / sk- / xox*` over `git grep` | **no matches** |
 | Env surface | `process.env.*` inventory across `src/` | documented in `.env.example`; `.env` now gitignored and loaded by CLI |
 | Site build | `cd site && npm run build` | **16 pages**, 59 files, dist **1.4 MB** (Astro static, clean URLs) |
-| Site static checks | `python3 site/validate.py` | **67 / 67 pass** (clean URLs, 16 pages, meta/OG/icons/manifest, fonts preload+swap, 1-bit art + srcset, 23 contrast pairs, docs link rewriting, payload budgets) |
-| Site browser E2E | `site/e2e_check.py` (Playwright over HTTP) | **63 / 63 pass** — 10 routes, no `.html`/`#` in the address bar, skip link, header states, bench flow + counters, docs pages + rel=noopener, 404, DPR 2 → 664 w / DPR 3 → 996 w srcset picks, reduced motion, mobile menu + table scroll, 0 console errors |
+| Site static checks | `python3 site/validate.py` | **77 / 77 pass** (clean URLs, 16 pages, meta/OG/icons/manifest, fonts preload+swap, 1-bit art + srcset, 43 contrast pairs, stack band + shift log, terminal tabs/copy, docs link rewriting, payload budgets) |
+| Site browser E2E | `site/e2e_check.py` (Playwright over HTTP) | **72 / 72 pass** — 10 routes, clean URLs (no `.html`/`#`), skip link, header states, stack band + shift log, bench flow + counters, terminal tabs + clipboard copy, docs pages + rel=noopener, 404, DPR 2 → 664 w / DPR 3 → 996 w, reduced motion, mobile menu + table scroll, 0 console errors |
 | Site visual gate | `mosaic visual` over HTTP, all 16 routes | **16 / 16 gates, `visual_guarantee: true`**, 0 blockers on every route; audit 100, critique 100 pass; score 8.7 ship (home, bench, receipts, docs article) / 7.8 no-blocker (faq, docs hub) |
 
 ## 2. Functional requirements (PRD §7) — completeness
