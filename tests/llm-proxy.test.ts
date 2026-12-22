@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { repairResponseInput, repairToolCalls, type ChatMessage } from "../src/workers/llm-proxy.ts";
+import { repairRequestBody, repairResponseInput, repairToolCalls, type ChatMessage } from "../src/workers/llm-proxy.ts";
 
 describe("llm proxy transcript repair", () => {
   it("leaves a valid transcript untouched", () => {
@@ -58,5 +58,19 @@ describe("llm proxy transcript repair", () => {
     const clean = repairResponseInput(out);
     expect(clean.fixed).toEqual([]);
     expect(clean.input).toEqual(out);
+  });
+
+  it("reports changed=true when two complete parallel calls+outputs only need re-ordering", () => {
+    const input = [
+      { type: "function_call", call_id: "c1" },
+      { type: "function_call", call_id: "c2" },
+      { type: "function_call_output", call_id: "c1", output: "a" },
+      { type: "function_call_output", call_id: "c2", output: "b" }
+    ];
+    const { input: out, fixed } = repairResponseInput(input);
+    expect(fixed).toEqual([]);
+    expect(out.map((x) => x.type)).toEqual(["function_call", "function_call_output", "function_call", "function_call_output"]);
+    expect(repairRequestBody({ input }).changed).toBe(true);
+    expect(repairRequestBody({ input: out }).changed).toBe(false);
   });
 });

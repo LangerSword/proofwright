@@ -135,19 +135,21 @@ export interface LlmProxy {
   close(): Promise<void>;
 }
 
-/** Apply the right repair to a parsed request body. Returns the possibly new body and fixed ids. */
-export function repairRequestBody(parsed: unknown): { body: unknown; fixed: string[] } {
-  if (parsed === null || typeof parsed !== "object") return { body: parsed, fixed: [] };
+/** Apply the right repair to a parsed request body. Returns the (possibly new) body and fixed ids. */
+export function repairRequestBody(parsed: unknown): { body: unknown; fixed: string[]; changed: boolean } {
+  if (parsed === null || typeof parsed !== "object") return { body: parsed, fixed: [], changed: false };
   const record = parsed as { messages?: unknown; input?: unknown };
   if (Array.isArray(record.messages)) {
     const { messages, fixed } = repairToolCalls(record.messages as ChatMessage[]);
-    return { body: fixed.length === 0 ? parsed : { ...record, messages }, fixed };
+    const changed = fixed.length > 0;
+    return { body: changed ? { ...record, messages } : parsed, fixed, changed };
   }
   if (Array.isArray(record.input)) {
     const { input, fixed } = repairResponseInput(record.input as ResponseItem[]);
-    return { body: fixed.length === 0 ? parsed : { ...record, input }, fixed };
+    const changed = JSON.stringify(input) !== JSON.stringify(record.input);
+    return { body: changed ? { ...record, input } : parsed, fixed, changed };
   }
-  return { body: parsed, fixed: [] };
+  return { body: parsed, fixed: [], changed: false };
 }
 
 export async function startLlmProxy(options: {
@@ -188,12 +190,12 @@ export async function startLlmProxy(options: {
             );
           }
         }
-        const { body: next, fixed } = repairRequestBody(parsed);
-        if (fixed.length > 0) {
+        const { body: next, fixed, changed } = repairRequestBody(parsed);
+        if (changed) {
           fixedCount = fixed.length;
           repaired += fixed.length;
           body = Buffer.from(JSON.stringify(next), "utf8");
-          log(`repaired ${fixed.length} dangling tool call id(s): ${fixed.join(",")}`);
+          log(`repaired transcript (${fixed.length} dangling call id(s): ${fixed.join(",") || "none"}, reordered=${String(fixed.length === 0)})`);
         }
       } catch {
         /* not JSON: forward untouched */
