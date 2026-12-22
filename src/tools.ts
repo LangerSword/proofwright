@@ -26,7 +26,7 @@ import { note } from "./log.ts";
 import { FLEET_ROOT, loadConfig } from "./config.ts";
 import { loadCoverage, mutate, sortMutantsForProof, runTestFile, type Mutant, type RunResult } from "./core/index.ts";
 import { createGitHubClient, type GitHubClient } from "./gates/github.ts";
-import { createSonarClient, SonarHttpError, type GateStatusResult, type SonarClient } from "./gates/sonar.ts";
+import { createSonarClient, isPendingPullRequestAnalysis, SonarHttpError, type GateStatusResult, type SonarClient } from "./gates/sonar.ts";
 import { assertSafeUnitId, safeJoin } from "./safety.ts";
 import { branchName, changedPaths, commitPaths, ensureGitWorktree, git, isTracked, pushBranch } from "./gates/git.ts";
 import {
@@ -672,7 +672,9 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
             } catch (error) {
               pollError = messageOf(error);
               // Bad credentials or a missing project will not heal by waiting: surface immediately.
-              if (error instanceof SonarHttpError && [401, 403, 404].includes(error.status)) break;
+              // A 404 saying the PR's component is not found yet is transient (CI has not submitted
+              // the PR analysis): keep polling until the deadline.
+              if (error instanceof SonarHttpError && [401, 403, 404].includes(error.status) && !isPendingPullRequestAnalysis(error)) break;
             }
             await sleep(cfg.gatePollIntervalMs);
           }

@@ -92,6 +92,16 @@ export class SonarHttpError extends SonarError {
   }
 }
 
+/**
+ * True for the 404 SonarQube Cloud returns while a fresh pull request has not been analysed yet
+ * ("Component '<key>' of pull request '<n>' not found"). CI needs a minute or two to submit the
+ * analysis, so the gate must keep polling instead of giving up. Any other 404 (unknown project key,
+ * wrong organization) will not heal by waiting and stays fatal.
+ */
+export function isPendingPullRequestAnalysis(error: unknown): boolean {
+  return error instanceof SonarHttpError && error.status === 404 && /pull request/i.test(error.message);
+}
+
 export class SonarParseError extends SonarError {
   readonly url?: string;
 

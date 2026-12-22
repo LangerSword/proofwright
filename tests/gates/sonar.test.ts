@@ -9,6 +9,7 @@ import {
   SonarTimeoutError,
   type SonarClientOptions,
   createSonarClient,
+  isPendingPullRequestAnalysis,
 } from '../../src/gates/sonar.ts';
 import { jsonResponse, sleepRecorder, stubFetch, textResponse } from './helpers.ts';
 
@@ -493,5 +494,30 @@ describe('getMeasures', () => {
 
     stubFetch(() => jsonResponse({ component: { name: 'no key' } }));
     await expect(client.getMeasures({ projectKey: 'acme' })).rejects.toBeInstanceOf(SonarParseError);
+  });
+});
+
+describe('pending pull-request analysis vs fatal 404s', () => {
+  it('keeps polling when Sonar returns 404 for a PR whose analysis has not landed yet', () => {
+    const error = new SonarHttpError({
+      status: 404,
+      url: 'https://sonarcloud.io/api/qualitygates/project_status?projectKey=k&pullRequest=1',
+      bodySnippet: '{"errors":[{"msg":"Component \'k\' of pull request \'1\' not found"}]}',
+      message: "Sonar quality gate (PR) failed: HTTP 404 — {\"errors\":[{\"msg\":\"Component 'k' of pull request '1' not found\"}]}",
+    });
+    expect(isPendingPullRequestAnalysis(error)).toBe(true);
+    expect(isPendingPullRequestAnalysis(new Error('Component of pull request not found'))).toBe(false);
+  });
+
+  it('treats unknown-project 404s and auth failures as fatal', () => {
+    const unknownProject = new SonarHttpError({
+      status: 404,
+      url: 'https://sonarcloud.io/api/qualitygates/project_status?projectKey=nope',
+      bodySnippet: '{"errors":[{"msg":"Component key \'nope\' not found"}]}',
+      message: "Sonar quality gate (PR) failed: HTTP 404 — Component key 'nope' not found",
+    });
+    const unauthorized = new SonarHttpError({ status: 401, url: 'u', bodySnippet: '', message: 'HTTP 401 pull request' });
+    expect(isPendingPullRequestAnalysis(unknownProject)).toBe(false);
+    expect(isPendingPullRequestAnalysis(unauthorized)).toBe(false);
   });
 });
