@@ -1,0 +1,116 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/url";
+import { srcset } from "../lib/art";
+---
+<Base
+  title="The Receipts — Night Proof"
+  description="What is already proven on this machine — live unit, mutant kills, crash rehearsal, 109 fleet tests — and what still needs GitHub and SonarQube credentials before 23 Dec, 18:29 UTC."
+>
+  <section class="band-paper section receipts page-top" id="receipts" aria-labelledby="receipts-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h1 id="receipts-title">The Receipts</h1>
+        <p>What is already proven on this machine — and what still needs GitHub and SonarQube credentials before 23 Dec, 18:29 UTC.</p>
+      </div>
+
+      <figure class="banner" data-artifact="halftone-horizon">
+        <img
+          src={url("art/banner-1048.png")}
+          srcset={srcset("banner", [524, 786, 1048, 1572, 2096])}
+          sizes="(max-width: 1132px) 92vw, 1048px"
+          width="1048"
+          height="306"
+          alt="Halftone illustration: a dotted blue night sky with stars rising into a sun over layered hills."
+          loading="lazy"
+          decoding="async"
+        />
+      </figure>
+
+      <div class="stat-strip" data-slot="inventory">
+        <div><span class="n">367</span><span class="l">uncovered units in the queue</span></div>
+        <div><span class="n">284</span><span class="l">with mutable sites; 83 parked unverifiable</span></div>
+        <div><span class="n">3/3</span><span class="l">mutants killed by the live unit · PR #101</span></div>
+        <div><span class="n">109</span><span class="l">fleet tests passing · 10 files</span></div>
+      </div>
+
+      <div class="table-scroll" role="region" aria-label="Local versus cloud capability table" tabindex="0">
+        <table class="compare">
+          <caption class="sr">What works in local mode and what needs cloud credentials</caption>
+          <thead>
+            <tr>
+              <th scope="col">Stage</th>
+              <th scope="col">Local · fixture author</th>
+              <th scope="col" class="hot">Local · Tirion live</th>
+              <th scope="col">Cloud · GitHub + SonarQube</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">Writes missing tests</th>
+              <td>Fixture author (deterministic)</td>
+              <td class="hot"><span class="yes">✓ Tirion</span> · 3 passes · 9 tests</td>
+              <td>Same fleet, real repo target</td>
+            </tr>
+            <tr>
+              <th scope="row">Mutation proof</th>
+              <td><span class="yes">✓ 3 / 3 killed</span></td>
+              <td class="hot"><span class="yes">✓ 3 / 3 killed</span></td>
+              <td>Same probe, larger queue</td>
+            </tr>
+            <tr>
+              <th scope="row">SonarQube PR gate</th>
+              <td>Simulated gate · S9999</td>
+              <td class="hot">Simulated gate · local mode</td>
+              <td class="no">Needs SONAR_TOKEN + project key</td>
+            </tr>
+            <tr>
+              <th scope="row">GitHub pull request</th>
+              <td>Local gate · PR #101</td>
+              <td class="hot">Local gate · PR #101</td>
+              <td class="no">Needs GitHub token + repo</td>
+            </tr>
+            <tr>
+              <th scope="row">Unattended run</th>
+              <td>Crash-resume · SIGKILL rehearsal OK</td>
+              <td class="hot">Scheduled window smoke-tested</td>
+              <td class="no">6 h cloud shift not yet run</td>
+            </tr>
+            <tr>
+              <th scope="row">Status</th>
+              <td><span class="yes">✓ Working</span></td>
+              <td class="hot"><span class="yes">✓ Working</span></td>
+              <td class="no">Needs credentials</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-cap">Queue 367 units across 147 modules · 163 existing tests · 53.4 % line coverage before the shift. Overall build 71 %: core 98 · security 92 · cloud 60 · submission pack 25.</p>
+
+      <div class="run" id="run">
+        <div>
+          <h2>Run It Yourself</h2>
+          <p>Fixture mode needs no key. Set <code>NIGHT_PROOF_AUTHOR_MODE=tirion</code> and point <code>NIGHT_PROOF_LLM_KEY_FILE</code> at the key file for the live author.</p>
+<pre class="codeblock"><span class="c"># from the fleet repo</span>
+cp .env.example .env
+npm install
+node src/cli.ts shift --root runs-verify-1
+
+<span class="c"># crash rehearsal: SIGKILL mid-probe, mid-author, resume</span>
+node scripts/crash-test.ts</pre>
+        </div>
+        <div class="run-side">
+          <h2>What You Get</h2>
+          <dl>
+            <div><dt>Merged only on proof</dt><dd>3 / 3 killed</dd></div>
+            <div><dt>Survivors after 3 passes</dt><dd>needs-human</dd></div>
+            <div><dt>Pre-screen before authoring</dt><dd>83 parked</dd></div>
+            <div><dt>Fleet tests passing</dt><dd>109 / 109</dd></div>
+            <div><dt>Crash rehearsal</dt><dd>resume OK</dd></div>
+            <div><dt>Cloud gate</dt><dd>not yet run</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

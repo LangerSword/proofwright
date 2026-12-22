@@ -1,129 +1,177 @@
-# Night Proof — product site
+# Night Proof — the site
 
-A landing page built in the **visual language of hermesagent.com** (the Hermes Agent page): full-bleed
-electric blue, paper bands, ultra-light condensed display type, a centred wordmark header, a product
-window peeking at the fold, numbered feature grid with blue duotone halftone art, a comparison table
-in place of pricing, and a huge-wordmark footer. All content, copy, illustrations and the interactive
-bench are original to Night Proof.
+A static, multi-page **Astro** site for Night Proof in the visual language of hermesagent.com:
+electric-blue field alternating with paper bands, ultra-light condensed **Oswald Variable** display
+type, **Mona Sans Variable** body, a centred two-line wordmark header, blue-duotone halftone
+illustrations and an interactive "Adversary's bench". Built as a real site: clean URLs, no `.html`
+or `#` in the address bar, PPI-aware responsive art, preloaded variable fonts, docs rendered from
+the project's own markdown, OG image, favicons, web manifest, robots and a branded 404.
 
 ```
 site/
-  index.html            58 KB page: markup, inline CSS, one inline script
-  fonts.css             117 KB: embedded WOFF2 subsets of Oswald + Mona Sans (base64 data URIs)
-  img/                  8 original halftone PNGs (~1.3 MB): hero dial, 6 feature arts, receipt banner
-  LICENSES.md           SIL OFL 1.1 notices for the two embedded fonts
-  validate.py           72 static checks (structure, a11y, contrast, links, fonts, script, content)
-  e2e_check.py          47 browser checks with Playwright (fonts, layout, bench, header, menu, motion)
-  evidence/             e2e screenshots at 1440 / 1024 / 390 (+ mobile bench)
-  docs/                 copies of the paper trail served beside the page
+  astro.config.mjs          site/base, trailingSlash: "always" (directory-format clean URLs)
+  package.json              astro 7, sharp, @fontsource-variable/{oswald,mona-sans}
+  scripts/
+    sync-docs.mjs           copies ../../ docs → src/content/docs/*.md with frontmatter, rewrites links
+    gen-art-variants.py     hi-res halftone art → 1-bit palette PNGs at 332–2096px (public/art)
+    postbuild.mjs           rel=noopener on external links, optional sitemap, 404 + asset checks
+  src/
+    layouts/Base.astro      head/meta/OG/preload/inline critical tokens; header, footer, menu, skip
+    components/             Announce, Header, Footer, AppWindow, Features, Bench, Faq, CtaBand
+    pages/                  index, bench, receipts, faq, docs/index, docs/[slug], 404
+    content/docs/           synced markdown (10 documents)
+    styles/fonts.css        two @font-face rules (latin subsets, swap, variable axes)
+    styles/global.css       tokens, components, docs prose, responsive, reduced motion, print
+    assets/art/             hi-res source halftones (LA PNG, 1280px / 2192px / 1960px)
+    lib/                    url() base-path helper, srcset() helper
+  public/                   favicon.svg, favicon-32, apple-touch-icon, icon-192/512, og.png (1200×630),
+                            manifest.webmanifest, robots.txt, art/*.png (31 1-bit variants)
+  dist/                     built static site (16 pages, 59 files, ~1.4 MB) — committed for preview
+  validate.py               67 static checks on dist/
+  e2e_check.py              63 Playwright checks over a local HTTP server
+  evidence/                 e2e screenshots at 1440 / DPR 2 / 390 @DPR 3
 ```
 
-## View it
+## Routes (clean URLs, trailing slash)
+
+| URL | Page | Source |
+|---|---|---|
+| `/` | Hero + app window + 6-feature grid + CTA band | `src/pages/index.astro` |
+| `/bench/` | The interactive Adversary's bench | `src/pages/bench.astro` + `Bench.astro` |
+| `/receipts/` | Stat strip, banner, local-vs-cloud table, run-it block | `src/pages/receipts.astro` |
+| `/faq/` | Six-question native disclosure FAQ | `src/pages/faq.astro` + `Faq.astro` |
+| `/docs/` | Documentation hub (10 documents) | `src/pages/docs/index.astro` |
+| `/docs/<slug>/` | 10 docs rendered from markdown: `readme`, `prd`, `verification-report`, `morning-report-sample`, `security`, `audit-independent`, `rea-hermes-client`, `hermes-teardown`, `quality-checklist`, `env-example` | `src/pages/docs/[slug].astro` + content collection |
+| `/404.html` | Branded 404 (noindex, visible 404 h1) — served by static hosts for unknown paths | `src/pages/404.astro` |
+
+No link in the site's navigation, footer, docs or CTAs contains `.html` or a `#fragment`. The skip
+link is the only `#` anchor and its click is intercepted so the address bar never shows `#main`.
+Internal links resolve in `dist/`; the validator checks every one of them.
+
+## Stack & build
 
 ```bash
-cd fleet
-python3 -m http.server 4322 --directory site     # open http://127.0.0.1:4322/
+cd site
+npm install            # astro 7 + sharp + Fontsource variable fonts
+npm run build          # sync-docs → astro build → postbuild checks   (~2 s)
+python3 validate.py    # 67 static checks on dist/
+PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright \
+  /opt/data/.venv/bin/python e2e_check.py    # 63 browser checks over a local HTTP server
 ```
 
-Works from `file://` too (fonts are embedded, all paths local, no network calls). Any static host
-works — publish `site/` as-is; `docs/` sits beside the page so the paper-trail links resolve.
-
-## What was taken from the Hermes Agent page (reference study)
-
-Measured live at 1440×900 on 22 Dec 2026 with Playwright (`getComputedStyle` + bounding boxes):
-
-| Element | hermesagent.com (measured) | Night Proof (this page) |
-|---|---|---|
-| Body / field | `rgb(0,0,242)` full-bleed | `--blue: #0000f2`, body + `.sheet` blue, paper bands on top |
-| Paper band | `rgb(242,242,242)` | `--paper: #f2f2f2` |
-| Announce strip | 46 px blue bar, 13 px uppercase white text + white 3 px-radius button | same geometry: "Night Shift 2026 · Live unit proven: 3/3 mutants killed" + "Read the morning report" |
-| Header | transparent over the hero; on scroll becomes paper with blue text/CTA; left links at x≈162/414, centred 2-line wordmark (Oswald 300, 30 px, −2.4 px), right links + CTA | sticky header, same behaviour (`html.js .site-header:not(.solid)` → transparent; `.solid` on scroll), 96 px tall, max-width 1144 px, same layout order |
-| Nav type | Mona Sans condensed 14 px, weight 500, tracking 1.4 px, uppercase, padding 10/12 | identical (font-stretch 80 %, 14 px, ls 1.4 px) |
-| Hero H1 | Oswald 200, 120 px, ls −3.6 px, lh ~1.08, `#f2f2f2`, 2 lines centred | Oswald 200, clamp → 120 px at 1440, ls −0.03 em, lh 0.98, 2 lines: "Tests That Earn / Their Merge." |
-| Hero sub | 16 px/24, weight 500, 2 lines, max 450 px | same (16 px, 500, max 470 px) |
-| Hero actions | white rect button (3 px radius, blue text) + underlined white text link | `.btn-white` "Put a mutant on trial" + underlined "Read the morning report ↓" |
-| Hero art | radial line-art burst + blue duotone halftone illustration behind the headline | 100-ray inline SVG fan (centre 58 % down) + generated halftone dial (`img/hero-dial.png`, opacity .26) |
-| App window | macOS-style browser chrome, pill URL bar, light app UI peeking at the fold (top ≈ 750 px) | `.hero-window` (1060 px wide, top ≈ 731 px): chrome, URL `nightproof.local/runs-verify-3`, sidebar + morning-report cards from the real run |
-| Features | paper band, H2 Oswald 200 80 px (dark blue `rgb(0,0,145)`), 3-col grid, micro label `01 CONNECT`, H3 Oswald 300 48 px, ~15.6 px body, square blue duotone image | identical grid & type scale with 01–06 Prove/Park/Report/Fleet/Gates/Resume and six generated halftone images (640×520) |
-| Table band | paper, H2 80 px, wide duotone banner, comparison table with a highlighted column and check marks | "The Receipts": H2, `img/banner.png` (1096×320), 4-column local/cloud table, highlighted "Local · Tirion live" column, ✓ marks |
-| Blue second half | "Hermes Agent In Any Surface": centred white H2 80 px, 2-col copy + app window | "Put A Mutant On Trial": centred white H2, 2-col bench copy + live code window (the interactive take on that section) |
-| FAQ | paper, 80 px heading, thin blue rules, condensed blue questions, `+`/`−` toggle, small answers | 6 native `<details>` with `+`/`−` rotation, same rule/type system |
-| Footer | giant wordmark + columns + legal line | giant "NIGHT PROOF" (Oswald 200, 150 px), 4 columns, status line |
-| Typefaces | Oswald (headings) + Mona Sans (body), OFL | the same two families, subset and embedded from the public web-assets bundle; no external requests |
-
-**Not copied:** no Hermes copy, wordmark, logo, layout screenshot, feature art, or the starburst
-illustration. The sidebar/morning-report UI, the bench code window, the comparison content, the
-six feature halftones, the hero dial and every sentence are Night Proof's own. The page copy never
-names Hermes; `docs/rea-hermes-client.md` is linked only as a project artifact name.
-
-## Design system
-
-**Concept:** "a night-shift instrument rendered in Hermes' editorial language" — the blue field is
-the night, the paper bands are the morning report, halftone dot-matrix art is the proof print-out.
-
-Tokens (`:root`):
-
-| Token | Value | Use / contrast |
-|---|---|---|
-| `--blue` | `#0000f2` | field, buttons, chips · white on blue 8.22 |
-| `--blue-deep` | `#000092` | headings on paper 13.26, links on paper 13.26 |
-| `--paper` / `--paper-2` | `#f2f2f2` / `#fdfdfd` | paper bands, cards · ink 15.55, muted 6.49 |
-| `--ink` / `--muted` | `#1a1a1a` / `#56565f` | body copy / secondary |
-| `--on-blue` / `--on-blue-dim` | `#f2f2f2` / `#d5dbff` | on blue 8.22 / 6.75 |
-| `--line` / `--line-blue` | `rgba(0,0,146,.30)` / `rgba(242,242,242,.34)` | hairlines on paper / on blue |
-| `--fail` | `#b3261e` | Needs-human chip, 6.54 with white |
-| type | `--font-heading: Oswald` (200/300/400), `--font-body: "Mona Sans"` (420/500/600, stretch 80–85 %), `--font-mono: ui-monospace…` | 3 families, subset + embedded (25 KB + 94 KB base64) |
-| radius | 3 px (buttons, chips, tags, rows, code), `8px 8px 0 0` (windows), 50 % (dots, radios) | 3 values only |
-
-Sizes: display clamp(60, 8.34vw, 120) px; section H2 clamp(48, 5.6vw, 80) px; feature H3
-clamp(34, 3.4vw, 48) px; body 15.5–16 px / 1.5; micro labels 12.5 px uppercase tracking .115 em.
-Layout: sheet max 1568 px on a blue body (blue gutters on wide screens); content 1096 px; header
-max 1144 px; features grid 3 cols / gap 26 px; breakpoints 960 px and 640 px.
-
-**Signature moves:** (1) the page alternates electric blue and paper exactly like the reference, with
-a halftone "proof dial" of ticks and stars behind the hero and six generated halftone prints that
-each encode a feature (target, orbit + parked satellite, sunrise sheet, five-node constellation,
-shield, interrupted pulse); (2) the second blue band is a working **Adversary's bench**: the real
-`shippingCents` from `target-testbed/src/pricing/shipping.ts` and its mutant `mut-1de4b449c6`
-(line 8, `>=` → `>`) run in the page — pick Boundary or Weak, inject, and the window shows the
-operator flip, the highlighted line, a Proven / Needs-human verdict, the concrete values and
-cumulative counters. Both tests pass on the healthy code (the trap); changing the test removes
-the mutant so the verdict always belongs to the current test. The verdict lives in a
-`role="status" aria-live="polite"` region and the button exposes `aria-pressed`.
-
-**Accessibility & motion:** skip link first, one h1, labelled sections and navs, radio group in
-fieldset/legend with 24 px custom radios, native `<details>` FAQ, visible focus ring (`:focus-visible`
-blue on paper / white on blue), reduced-motion media query zeroes transitions and smooth scroll,
-mobile menu with `aria-expanded`/`aria-controls` and Escape close, 390 px layout has no horizontal
-overflow (the comparison table scrolls inside its own region), all controls ≥ 24 px.
-
-**Honest limits:** the 44 px tap-target preference is met by primary controls but not by small
-inline links (17 controls, soft gate); the artwork is abstract halftone illustration, not a
-literal screenshot library; the score gate's `reference_studies` stays 0 because its CLI takes no
-references (the study is above).
-
-## Regenerate the art and fonts
-
-- Art: `python3 ../rea/site_art.py` (see `night-proof/rea/site_art.py`) — pure luminance fields
-  converted to halftone dots with PIL; outputs `img/*.png` in LA mode over transparent background.
-- Fonts: `fonts.css` holds the two base64 WOFF2 subsets (Oswald-latin, MonaSans-latin from the
-  public hermesagent.com asset bundle, subset to the page's characters with fontTools). Licenses
-  in `LICENSES.md`.
-
-## Validation
-
-See `VALIDATION.md`. Current: **72/72** static checks · **47/47** browser checks · Mosaic visual
-**16/16 gates (visual_guarantee true)**, audit **100**, critique **100 pass**, score **8.7 ship**.
-
-## Refresh the docs copies
+**Hosting.** `dist/` is fully static. `npm run build` defaults to `base: "/"`. For a sub-path
+(GitHub Pages project site):
 
 ```bash
-cp ../README.md docs/readme.md
-cp ../../PRD.md docs/prd.md
-cp ../docs/SECURITY.md docs/security.md
-cp ../../VERIFICATION.md docs/verification-report.md
-cp ../evidence/morning-report-sample.md docs/morning-report-sample.md
-cp ../.env.example docs/env.example
-cp ../docs/audit-independent.md docs/audit-independent.md
-cp ../docs/rea-hermes-client.md docs/rea-hermes-client.md
+SITE_URL=https://user.github.io BASE_PATH=/night-proof npm run build
 ```
+
+`SITE_URL` also turns on `dist/sitemap.xml` and appends the sitemap to `robots.txt`; without it no
+fake domain is written. `base` is threaded through every href/srcset by `lib/url.ts`, so the same
+build works at `/` or `/night-proof/`.
+
+## Typography (Mosaic `mosaic-type` applied in full)
+
+- **Display / body / utility**: `Oswald Variable` (wght 200–700) for all headings and numerals,
+  `Mona Sans Variable` (wght 200–900 × wdth 75–125%) for body, labels and nav (condensed at 80–85%
+  width), `ui-monospace` for code. Three roles only; no fourth face.
+- **Fonts via Fontsource** (`@fontsource-variable/oswald`, `@fontsource-variable/mona-sans`), self-
+  hosted: **latin subset only** (28 KB Oswald + 98 KB Mona Sans, WOFF2 variable), declared in
+  `src/styles/fonts.css` with `font-display: swap` and the full variable ranges. No Google Fonts
+  request, no third-party CDN.
+- **Preload only the display face** above the fold: every page has
+  `<link rel="preload" as="font" type="font/woff2" crossorigin>` pointing at the hashed Oswald
+  latin file; body text swaps in from `font-display: swap` and sits on a metric-friendly fallback
+  stack (`"Arial Narrow"`, `"Helvetica Neue"`, Arial).
+- **Scale & measure**: H1 `clamp(60px, 8.34vw, 120px)` / 0.98 line-height / −0.03em tracking
+  (Mosaic: keep display line-height below 1); section H2 `clamp(48px, 5.6vw, 80px)`; feature H3
+  `clamp(34px, 3.4vw, 48px)`; body 15.5–17 px at 1.5–1.62; prose measure capped at 74 ch.
+- **Labels & data**: uppercase labels 11–12.5 px at 0.10–0.13em tracking; `font-variant-numeric:
+  tabular-nums` on counters, stat strip, table, docs tables and code; numerals set in the display
+  face; units and captions quieter than the numbers.
+- **Fallback safety**: `-webkit-font-smoothing: antialiased`, `font-optical-sizing: auto`,
+  `text-wrap: balance` on big headlines; no fixed-height text containers (mobile window height is
+  `auto`), so 200% zoom / text scaling does not clip copy.
+
+## PPI scaling & images
+
+- All illustration is **two-colour halftone** (page blue `#0000f2` + paper `#f2f2f2`), so each
+  variant is encoded as a **1-bit indexed PNG** — lossless, 10–20× smaller than WebP/AVIF for this
+  dot pattern, and crisp at any density. Every file carries real `width`/`height`.
+- **Responsive width descriptors** (`srcset` + `sizes`, generated by `lib/art.ts`):
+  - feature art: `332 / 498 / 664 / 996` w, `sizes="(max-width:640px) 92vw, (max-width:960px) 44vw, 332px"`
+    → DPR 1 picks 332, DPR 2 picks 664, DPR 3 picks 996 (verified in E2E).
+  - receipts banner: `524 / 786 / 1048 / 1572 / 2096` w.
+  - hero dial (decorative): `450 / 900` w at `opacity .26`.
+- The product "screenshot" in the hero and the bench is **HTML/CSS**, not a raster image, so it is
+  pixel-crisp at every DPR and on zoom.
+- Viewport: `width=device-width, initial-scale=1, viewport-fit=cover`; `theme-color`, `color-scheme`.
+- Brand assets: SVG favicon + 32 px PNG, 180 px apple-touch-icon, 192/512 PWA icons (maskable),
+  1200×630 `og.png`, web manifest (standalone, `#0000f2` theme), `robots.txt`.
+
+## Design system & tokens
+
+| Token | Value | Notes |
+|---|---|---|
+| `--blue` / `--blue-deep` | `#0000f2` / `#000092` | field & buttons / headings & links on paper; 8.2 on paper, 13.3 |
+| `--paper` / `--paper-2` | `#f2f2f2` / `#fdfdfd` | paper bands, cards; ink 15.6, muted 6.5 |
+| `--ink` / `--muted` | `#1a1a1a` / `#56565f` | body / secondary |
+| `--on-blue` / `--on-blue-dim` | `#f2f2f2` / `#d5dbff` | 8.2 / 6.75 on blue |
+| `--line` / `--line-blue` / `--fail` | hairlines / `#b3261e` | 6.5 with white |
+| radius | 3 px, `8px 8px 0 0`, 50 % | three values only |
+| motion | `.16–.25s cubic-bezier(.22,.61,.36,1)` | zeroed under `prefers-reduced-motion` |
+
+The inline critical block in `Base.astro` carries the tokens and the `:focus-visible` rule so first
+paint has colour and a visible focus ring before the bundled CSS arrives (also what the Mosaic text
+gates read). Contrast pairs are asserted in `validate.py` (23 pairs, lowest 4.69).
+
+## The Adversary's bench (`/bench/`)
+
+Real `shippingCents` from `target-testbed/src/pricing/shipping.ts` and mutant `mut-1de4b449c6`
+(line 8, `>=` → `>`) run in the page. Pick Boundary or Weak, inject: both pass on healthy code (the
+trap); with the mutant, Boundary returns `shippingCents(5000) = 299` → **KILLED / Proven**; Weak
+still passes → **SURVIVED / Needs-human** (bounce ×3, then park). Changing the test removes the
+mutant so the verdict always belongs to the current test. Live region `role=status aria-live=polite`,
+`aria-pressed` on the button, 24 px custom radios in a fieldset, tabular counters.
+
+## Docs pipeline
+
+`npm run sync-docs` reads `fleet/README.md`, `../PRD.md`, `../VERIFICATION.md`, `fleet/docs/*`,
+`fleet/evidence/morning-report-sample.md` and `fleet/.env.example`, adds frontmatter (title, kicker,
+description, order), demotes the leading H1 to H2, escapes stray angle-bracket placeholders, and
+rewrites relative links to `/docs/<slug>/`. Astro renders them as prose inside a sticky-sidebar
+docs layout with prev/next pager; external citations get `rel="noopener noreferrer"` in
+`postbuild.mjs`. Markdown syntax highlighting is disabled so code blocks use the site's own
+palette (dark well, 16.2 contrast).
+
+## Art pipeline
+
+`../rea/site_art.py` (via `../rea/site_art_hires.py`) computes luminance fields (target, moon +
+parked satellite, sunrise report sheet, five-node constellation, shield, interrupted pulse, night→
+morning horizon, hero dial) and renders halftone dots into `src/assets/art/*.png`. Then
+`scripts/gen-art-variants.py` thresholds each into 1-bit palette PNGs at the widths above (31 files,
+349 KB total). No third-party images; fonts under OFL (see `LICENSES.md`).
+
+## What comes from hermesagent.com (reference study)
+
+Measured live at 1440×900 with Playwright on 22 Dec 2026: body `rgb(0,0,242)`; paper `rgb(242,242,242)`;
+H1 Oswald 200 120 px, −3.6 px tracking; H2 80 px; H3 48 px; nav 14 px condensed, 1.4 px tracking;
+header transparent over blue → paper on scroll; 46 px announce strip; app window peeking at the fold.
+This site keeps that rhythm and type scale with its own copy, layout, art, app window, bench and
+docs. No Hermes copy, wordmark, logo, screenshot, feature art or starburst is used; marketing copy
+never names Hermes (documentation pages cite their sources honestly).
+
+## Honest limits
+
+- Fontsource latin subset covers the page's English glyphs and punctuation; a few decorative UI
+  arrows (`↻ ⋯ ⌕`) fall back to the system font — intentional, they are not brand glyphs.
+- `og:image` / canonical use relative paths unless `SITE_URL` is set at build time (no fabricated
+  domain); set `SITE_URL` before deploying so social cards resolve absolutely.
+- Hero-dial art tops out at 900 px (900 w descriptor): at DPR 3 on a 390 px phone the browser takes
+  the 900 px file for a ~468 CSS px slot (≈1.9×), slightly under 3×, acceptable for a 26 %-opacity
+  decorative layer. Feature art and the banner do reach 3×.
+- Mosaic text-score heuristic gives FAQ and the docs hub 7.8 (no `data-artifact` specimen on those
+  pages) while the rendered visual gate passes 16/16 on every page; the home, bench, receipts and
+  docs-article pages score 8.7 "ship".
+- 44 px tap-target preference is not met on small inline links (soft gate); the hard 24 px gate
+  passes on every page, and the docs layout wraps link targets as inline-blocks with padding ≥ 24 px.

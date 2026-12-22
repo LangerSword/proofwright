@@ -41,9 +41,10 @@ credentials, the 6-hour run, the video, and the form.
 | Dependencies | `npm audit` / `npm audit --omit=dev` | **0 vulnerabilities** |
 | Secret scan | regex `ghp_ / github_pat_ / AKIA / sk- / xox*` over `git grep` | **no matches** |
 | Env surface | `process.env.*` inventory across `src/` | documented in `.env.example`; `.env` now gitignored and loaded by CLI |
-| Site static checks | `python3 site/validate.py` | **48 / 48 pass** (structure, a11y, 14 contrast pairs, links, script parse, content slots) |
-| Site browser E2E | `site/e2e_check.py` (Playwright/Chromium) | **26 / 26 pass** — 1440/1024/390, bench pointer+keyboard, FAQ disclosure, reduced motion, mobile ≥24 px, 0 console errors |
-| Site visual gate | `mosaic visual --target site/index.html` | **16 / 16 gates, `visual_guarantee: true`**, 0 blockers; `mosaic audit` 100, `mosaic critique` 100 pass, `mosaic score` 8.7 ship |
+| Site build | `cd site && npm run build` | **16 pages**, 59 files, dist **1.4 MB** (Astro static, clean URLs) |
+| Site static checks | `python3 site/validate.py` | **67 / 67 pass** (clean URLs, 16 pages, meta/OG/icons/manifest, fonts preload+swap, 1-bit art + srcset, 23 contrast pairs, docs link rewriting, payload budgets) |
+| Site browser E2E | `site/e2e_check.py` (Playwright over HTTP) | **63 / 63 pass** — 10 routes, no `.html`/`#` in the address bar, skip link, header states, bench flow + counters, docs pages + rel=noopener, 404, DPR 2 → 664 w / DPR 3 → 996 w srcset picks, reduced motion, mobile menu + table scroll, 0 console errors |
+| Site visual gate | `mosaic visual` over HTTP, all 16 routes | **16 / 16 gates, `visual_guarantee: true`**, 0 blockers on every route; audit 100, critique 100 pass; score 8.7 ship (home, bench, receipts, docs article) / 7.8 no-blocker (faq, docs hub) |
 
 ## 2. Functional requirements (PRD §7) — completeness
 

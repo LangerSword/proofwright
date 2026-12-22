@@ -1,0 +1,32 @@
+---
+import Base from "../../layouts/Base.astro";
+import CtaBandStandalone from "../../components/CtaBand.astro";
+import { getCollection } from "astro:content";
+import { url } from "../../lib/url";
+
+const docs = (await getCollection("docs")).sort((a, b) => a.data.order - b.data.order);
+---
+<Base
+  title="Documentation — Night Proof"
+  description="Every claim on the Night Proof site has a document behind it: README, PRD, verification report, security notes, the morning report, independent audit, REA notes and the Hermes teardown."
+>
+  <section class="band-paper section page-top">
+    <div class="wrap">
+      <div class="section-head">
+        <h1>Documentation</h1>
+        <p>Every claim on this site has a document behind it — the README, the PRD, the verification report, the security notes and the evidence trail.</p>
+      </div>
+      <div class="docs-grid">
+        {docs.map((d, i) => (
+          <a class="doc-card" href={url(`docs/${d.id}/`)}>
+            <span class="doc-num">{String(i + 1).padStart(2, "0")}</span>
+            <span class="doc-kicker">{d.data.kicker}</span>
+            <span class="doc-title">{d.data.title}</span>
+            <span class="doc-desc">{d.data.description}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBandStandalone title="Read It. Then Break It." text="The bench lets you inject a real mutant from the live run and see whether a test earns its merge." />
+</Base>
