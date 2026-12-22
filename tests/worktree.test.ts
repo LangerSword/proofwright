@@ -3,7 +3,7 @@ import os from "node:os";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { changedPaths, commitPaths, git } from "../src/gates/git.ts";
-import { ensureWorktree, isAllowedChange, revertIllegalPaths } from "../src/tools.ts";
+import { ensureWorktree, illegalChanges, isAllowedChange, revertIllegalPaths } from "../src/tools.ts";
 import type { Unit } from "../src/types.ts";
 
 function initRepo(dir: string): void {
@@ -67,6 +67,40 @@ describe("unit worktrees share history with main (a PR must be mergeable)", () =
       revertIllegalPaths(wt, illegal);
       expect(changedPaths(wt).filter((p) => !isAllowedChange(p))).toEqual([]);
       expect(readFileSync(path.join(wt, "src/shipping.ts"), "utf8")).toContain("x > 0 ? 1 : 0");
+    } finally {
+      if (savedTarget === undefined) delete process.env.PROOFWRIGHT_TARGET;
+      else process.env.PROOFWRIGHT_TARGET = savedTarget;
+      if (savedRuns === undefined) delete process.env.PROOFWRIGHT_RUNS;
+      else process.env.PROOFWRIGHT_RUNS = savedRuns;
+      rmSync(base, { recursive: true, force: true });
+    }
+  });
+
+  it("treats the worktree's node_modules symlink as infrastructure, not an illegal author change", () => {
+    const base = mkdtempSync(path.join(os.tmpdir(), "np-wt-nm-"));
+    const target = path.join(base, "target");
+    const runs = path.join(base, "runs");
+    mkdirSync(path.join(target, "src"), { recursive: true });
+    mkdirSync(path.join(target, "node_modules", "pkg"), { recursive: true });
+    writeFileSync(path.join(target, "node_modules", "pkg", "index.js"), "export {};\n");
+    // A trailing-slash ignore pattern does not match a symlink, so git status lists node_modules even
+    // though it is fleet-created infrastructure (copyTree symlinks the target's node_modules in).
+    writeFileSync(path.join(target, ".gitignore"), "node_modules/\ncoverage/\n");
+    writeFileSync(path.join(target, "src", "a.ts"), "export const a = 1;\n");
+    initRepo(target);
+
+    const savedTarget = process.env.PROOFWRIGHT_TARGET;
+    const savedRuns = process.env.PROOFWRIGHT_RUNS;
+    process.env.PROOFWRIGHT_TARGET = target;
+    process.env.PROOFWRIGHT_RUNS = runs;
+    try {
+      const unit: Unit = { unitId: "np-src-a-L1-L1", file: "src/a.ts", symbol: "a", startLine: 1, endLine: 1, uncoveredLines: [1], srcHash: "x" };
+      const wt = ensureWorktree(unit);
+      expect(changedPaths(wt)).toContain("node_modules");
+      expect(illegalChanges(wt)).toEqual([]);
+
+      writeFileSync(path.join(wt, "src", "evil.ts"), "export const evil = 1;\n");
+      expect(illegalChanges(wt)).toEqual(["src/evil.ts"]);
     } finally {
       if (savedTarget === undefined) delete process.env.PROOFWRIGHT_TARGET;
       else process.env.PROOFWRIGHT_TARGET = savedTarget;

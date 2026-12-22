@@ -192,6 +192,15 @@ export function isAllowedChange(path: string): boolean {
   return path.startsWith("test/") || path === ".proofwright" || path.startsWith(".proofwright/");
 }
 
+/** Worktree infrastructure the fleet itself creates (the node_modules symlink from copyTree). It is
+ * not author content, so it must never fail the trust boundary even when a target's .gitignore uses a
+ * trailing-slash pattern that does not match symlinks. */
+const WORKTREE_INFRA = new Set(["node_modules"]);
+
+export function illegalChanges(worktree: string): string[] {
+  return changedPaths(worktree).filter((p) => !WORKTREE_INFRA.has(p) && !isAllowedChange(p));
+}
+
 function parseCliJson(record: SubagentSessionRecord): Record<string, unknown> | undefined {
   const lines = (record.result?.stdout ?? "").trim().split("\n");
   for (let i = lines.length - 1; i >= 0; i--) {
@@ -389,10 +398,10 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
         }
         // Trust boundary: only test files may change. Anything else is reverted (tracked files checked
         // out, untracked files removed) and fails the pass; a second pass confirms nothing survived.
-        const illegal = changedPaths(worktree).filter((p) => !isAllowedChange(p));
+        const illegal = illegalChanges(worktree);
         if (illegal.length > 0) {
           revertIllegalPaths(worktree, illegal);
-          const remaining = changedPaths(worktree).filter((p) => !isAllowedChange(p));
+          const remaining = illegalChanges(worktree);
           if (remaining.length > 0) throw new Error(`tirion touched files outside tests/ and they could not be reverted: ${remaining.join(", ")}`);
           throw new Error(`tirion touched files outside tests/: ${illegal.join(", ")} (reverted)`);
         }
