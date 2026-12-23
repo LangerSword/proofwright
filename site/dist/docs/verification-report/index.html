@@ -1,0 +1,171 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><title>Verification report — Proofwright docs</title><meta name="description" content="Weighted completeness matrix against the PRD — what is proven locally, what is mocked, and the P0 gaps that need credentials."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0000f2"><meta name="color-scheme" content="light"><link rel="canonical" href="/docs/verification-report/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta property="og:site_name" content="Proofwright"><meta property="og:title" content="Verification report — Proofwright docs"><meta property="og:description" content="Weighted completeness matrix against the PRD — what is proven locally, what is mocked, and the P0 gaps that need credentials."><meta property="og:type" content="website"><meta property="og:image" content="/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Proofwright — Tests That Earn Their Merge."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Verification report — Proofwright docs"><meta name="twitter:description" content="Weighted completeness matrix against the PRD — what is proven locally, what is mocked, and the P0 gaps that need credentials."><meta name="twitter:image" content="/og.png"><link rel="preload" href="/_astro/oswald-latin-wght-normal.CzS3kehr.woff2" as="font" type="font/woff2" crossorigin><script>document.documentElement.classList.add("js");</script><style>
+    :root{--blue:#0000f2;--blue-deep:#000092;--paper:#f2f2f2;--paper-2:#fdfdfd;--ink:#1a1a1a;--muted:#56565f;--on-blue:#f2f2f2;--on-blue-dim:#d5dbff;--line:rgba(0,0,146,.30);--line-blue:rgba(242,242,242,.34);--fail:#b3261e;--font-heading:"Oswald Variable","Arial Narrow",sans-serif;--font-body:"Mona Sans Variable","Helvetica Neue",Arial,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--shell:1568px;--content:1096px;--ease:cubic-bezier(.22,.61,.36,1);--night:#05060a;--night-2:#0a0c12;--night-ink:#eef0f6;--night-muted:#a3a8b8;--night-line:rgba(238,240,246,.16);--stack-blue:#126ed3;--neon-pink:#ff4fd8;--neon-cyan:#57e6ff;--yellow:#ffd84d}
+    :focus-visible{outline:3px solid var(--blue-deep);outline-offset:2px}
+    .band-blue :focus-visible,.site-footer :focus-visible{outline-color:var(--on-blue)}
+  </style><link rel="stylesheet" href="/_astro/Base.hOJ5iiqu.css"><script type="module" src="/_astro/page.CQVzs717.js"></script></head> <body> <a class="skip" href="#main">Skip to the proof</a> <div class="sheet"> <div class="announce"> <p>Night Shift 2026 · Live unit proven: 3/3 mutants killed</p> <a class="announce-btn" href="/docs/morning-report-sample/">Read the morning report</a> </div> <header class="site-header" id="top"> <div class="wrap"> <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><i></i><i></i><i></i></button> <nav class="nav-group nav-left" aria-label="Sections"> <a class="nav-link" href="/bench/">The bench</a><a class="nav-link" href="/receipts/">Receipts</a> </nav> <a class="wordmark" href="/" data-slot="brand" aria-label="Proofwright — home"><span>Proof</span><span>wright</span></a> <div class="nav-group nav-right"> <a class="nav-link" href="/faq/">FAQ</a><a class="nav-link" href="/docs/" aria-current="page">Docs</a> <a class="cta" href="/docs/morning-report-sample/">Read the report</a> </div> </div> <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile sections"> <a href="/bench/">The bench</a><a href="/receipts/">Receipts</a><a href="/faq/">FAQ</a><a href="/docs/" aria-current="page">Docs</a> <a href="/docs/morning-report-sample/">Read the report</a> </nav> </header> <main id="main" tabindex="-1">  <section class="band-paper section page-top"> <div class="wrap docs-layout"> <aside class="docs-nav" aria-label="Documentation"> <span class="label">Documentation</span> <ul> <li><a href="/docs/readme/">Project README</a></li><li><a href="/docs/prd/">Product requirements</a></li><li><a href="/docs/verification-report/" aria-current="page">Verification report</a></li><li><a href="/docs/morning-report-sample/">Morning report · sample</a></li><li><a href="/docs/security/">Security notes</a></li><li><a href="/docs/audit-independent/">Independent audit</a></li><li><a href="/docs/rea-hermes-client/">REA on the Hermes clients</a></li><li><a href="/docs/hermes-teardown/">Hermes teardown</a></li><li><a href="/docs/quality-checklist/">Quality checklist</a></li><li><a href="/docs/env-example/">Environment template</a></li> </ul> </aside> <article class="docs-article"> <a class="doc-back" href="/docs/">← All documentation</a> <span class="docs-kicker">Evidence</span> <h1 class="docs-title">Verification report</h1> <p class="docs-desc">Weighted completeness matrix against the PRD — what is proven locally, what is mocked, and the P0 gaps that need credentials.</p> <div class="prose"><h2 id="verification-report--proofwright-post-run">Verification report — Proofwright (post-run)</h2>
+<p>Date: 2026-12-23 (IST) · Scope: <code>/opt/data/night-proof/fleet</code>, <code>target-testbed</code>
+(<code>LangerSword/proofwright-target</code>), cloud records on GitHub + SonarQube Cloud, the Astro site in
+<code>fleet/site</code>, and the two unattended shift epochs.</p>
+<p>Every number in this file and on the site comes from one of: the committed JSONL event logs
+(<code>runs-shift-1/</code>, <code>runs-shift-2/</code>), the shift summaries, a fresh clone of the target’s <code>main</code>, the
+GitHub API, or the SonarQube API. <code>fleet/docs/real-data.json</code> is the extracted dataset.</p>
+<h2 id="headline">Headline</h2>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value</th>
+<th>How it was measured</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Units queued</td>
+<td>367 from 147 modules (53.4 % line coverage before the shift)</td>
+<td><code>node scripts/probe-queue.ts</code>; <code>runs-shift-1/queue.json</code></td>
+</tr>
+<tr>
+<td>Proven &amp; merged</td>
+<td><strong>264</strong> (PR #1 … #283, one file per PR, <code>test/proofwright/&amp;lt;unit&amp;gt;.test.ts</code>)</td>
+<td>GitHub API audit of every merged PR’s files; <code>runs-shift-1</code> + <code>runs-shift-2</code> state</td>
+</tr>
+<tr>
+<td>Parked needs-human</td>
+<td><strong>103</strong> = 83 no mutable site (pre-screen) + 17 weak test after 3 passes + 2 author-session failures + 1 gate timeout</td>
+<td>final union of both roots, latest reason per unit (<code>docs/real-data.json</code>)</td>
+</tr>
+<tr>
+<td>Rejected</td>
+<td>0</td>
+<td>shift summaries</td>
+</tr>
+<tr>
+<td>Tests added</td>
+<td><strong>1,757</strong>; target now 1,920 tests in 281 files</td>
+<td>fresh <code>git clone</code> → <code>npm ci</code> → <code>npm test</code> = 281 files, 1,920 passed</td>
+</tr>
+<tr>
+<td>Mutants</td>
+<td>754 injected, <strong>646 killed</strong>, 108 survived (on bounced/vacuous passes), 0 invalid</td>
+<td><code>mutant</code> events in both roots; 359 <code>probe.done</code> events (268 proven, 91 vacuous)</td>
+</tr>
+<tr>
+<td>Author passes</td>
+<td>359 <code>author.done</code>; median 44.3 s, max 369 s</td>
+<td>event logs</td>
+</tr>
+<tr>
+<td>Cloud gate</td>
+<td>OK on every merged PR; main branch gate <strong>OK</strong></td>
+<td><code>gate</code> events; SonarQube API <code>api/qualitygates/project_status</code></td>
+</tr>
+<tr>
+<td><code>night-shift-1</code></td>
+<td>window 6 h 40 m (19:32:19Z → 02:12:19Z = 22:12 → 07:42 IST), 367 attempted, 102 merged, 265 needs-human, 0 rejected</td>
+<td><code>runs-shift-1/shifts/night-shift-1.json</code></td>
+</tr>
+<tr>
+<td><code>night-shift-2</code></td>
+<td>window 4 h (00:01:00Z → 04:01:00Z = 05:31 → 09:31 IST), <code>--parallel 4</code>, 181 re-tried, 161 merged, 20 needs-human</td>
+<td><code>runs-shift-2/shifts/night-shift-2.json</code></td>
+</tr>
+<tr>
+<td>Live crash-resume</td>
+<td>2 (18:45:01Z, 19:32:13Z); second resumed <code>at superstep 4</code> after SIGKILL mid-workflow</td>
+<td><code>evidence/crash-demo-live.md</code>, <code>evidence/crash-demo-live-2.md</code></td>
+</tr>
+<tr>
+<td>Target main</td>
+<td>1,920 tests pass, <code>tsc --noEmit</code> clean, SonarQube main gate OK</td>
+<td>fresh clone + <code>rea/sonar_main_gate.py</code></td>
+</tr>
+<tr>
+<td>Branch protection</td>
+<td>PR required + status check <code>test + sonar</code>, enforce admins, no force pushes/deletions; early merge on probe PR #284 → HTTP 405, merged after check green</td>
+<td>GitHub API (<code>rea/branch_protection.py</code>)</td>
+</tr>
+<tr>
+<td>Fleet tests</td>
+<td><strong>116 passed in 11 files</strong>, <code>tsc</code> clean</td>
+<td><code>npm test</code>, <code>npx tsc -p tsconfig.json</code></td>
+</tr>
+<tr>
+<td>Site</td>
+<td>16 pages, clean routes; <code>validate.py</code> / <code>e2e_check.py</code> / Mosaic visual</td>
+<td>see <code>site/VALIDATION.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="rubric-map-wemakedevs-night-shift">Rubric map (WeMakeDevs Night Shift)</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Points</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tirion + SonarQube</td>
+<td>25</td>
+<td>Tirion headless is the only author (359 author passes; 264 merged units); SonarQube Cloud runs via the GitHub Action on every PR, the Gatekeeper polls the PR gate and blocks merges (1 gate timeout parked honestly), Sonar issues are fetched on FAIL, main gate OK; gate clients driven by 68 tests</td>
+</tr>
+<tr>
+<td>Omega</td>
+<td>25</td>
+<td>five-role <code>defineWorkflow</code> graph with branch/loop edges, per-superstep + per-mutant checkpoints, durable nightly schedule, live SIGKILL resume at superstep 4, <code>SubagentSupervisor</code> author sessions</td>
+</tr>
+<tr>
+<td>How they work together</td>
+<td>20</td>
+<td>one queue → Scout → Author (Tirion) → Adversary (mutants) → Gatekeeper (proof + Sonar PR gate) → merge → Reporter; 264 real PRs; a bad gate parks the unit with the Sonar issues; merge re-checks proof + gate</td>
+</tr>
+<tr>
+<td>Would a real team leave it running</td>
+<td>20</td>
+<td>6 h 40 m unattended window + 4 h parallel epoch; pre-screen saves wasted author passes; bounded 3-pass loops; crash-resume proven live twice; morning report + “Needs you” triage list; branch protection enforces the gate</td>
+</tr>
+<tr>
+<td>Demo video</td>
+<td>10</td>
+<td>script + links in <code>DEMO-VIDEO-BRIEF.md</code> (user records via local Hermes)</td>
+</tr>
+</tbody>
+</table>
+<h2 id="failures-we-hit-and-how-they-are-reflected">Failures we hit, and how they are reflected</h2>
+<ul>
+<li><strong>03:33 IST regression:</strong> the endpoint’s Responses translator rejected parallel tool-call blocks.
+172 author sessions died with HTTP 400; all parked <code>needs-human</code> honestly. Fix: loopback proxy
+(<code>src/workers/llm-proxy.ts</code>) that interleaves call/output pairs and synthesises missing outputs;
+verified on PR #113, then 161 more merges at <code>--parallel 4</code>.</li>
+<li><strong>CI side:</strong> a Tirion test once imported with a <code>.ts</code> suffix and failed <code>tsc</code> (parked, later fixed
+by an Author prompt rule); one SonarQube upload failed transiently (parked, retried later and merged).</li>
+<li><strong>Gate 404 on early PRs:</strong> before the first CI-based Sonar scan indexed the project, PR #1’s gate
+404’d for 720 s and parked. Fixed by switching to the CI scan (Automatic Analysis was not offered).</li>
+</ul>
+<h2 id="reproduce">Reproduce</h2>
+<pre><code class="language-bash">cd /opt/data/night-proof/fleet
+npm test                                     # 116 passed (11 files)
+python3 /opt/data/night-proof/rea/build_real_data.py   # re-extract docs/real-data.json from the logs
+python3 /opt/data/night-proof/rea/sonar_main_gate.py   # SonarQube main gate + branch status
+python3 /opt/data/night-proof/rea/audit_merged_prs.py  # every merged PR touches only test/proofwright/*.test.ts
+# fresh-clone check:
+git clone --depth 1 https://github.com/LangerSword/proofwright-target.git /tmp/pw-verify
+cd /tmp/pw-verify &amp;&amp; npm ci &amp;&amp; npm test &amp;&amp; npx tsc --noEmit
+</code></pre>
+<h2 id="honest-limits">Honest limits</h2>
+<ul>
+<li>Target must be Vitest-based with an Istanbul <code>coverage-final.json</code>; the sample testbed is small
+(147 modules) and mostly ROR/LCR/BOL mutation sites.</li>
+<li>83 of 367 units are unverifiable by construction (no mutable sites) — pre-screened, never merged.</li>
+<li>The automatic Sonar-issue fix round is not wired; gate failures park the unit.</li>
+<li>The Author depends on a live OpenAI-compatible endpoint; the Responses-API repair proxy is a
+workaround for one provider quirk, not a general gateway.</li>
+<li>Fleet runs single-process; <code>--parallel 4</code> is proven, 8 is the hard cap. No multi-machine runner.</li>
+<li>Submission tasks still owned by the user: 3-minute demo video, feedback form, social post,
+starring <code>future-agi/omega</code>.</li>
+</ul>
+</div> <nav class="docs-pager" aria-label="Documentation pages"> <a href="/docs/prd/">← Product requirements</a> <a href="/docs/morning-report-sample/">Morning report · sample →</a> </nav> </article> </div> </section>  </main> <footer class="site-footer" aria-label="Footer"> <div class="wrap"> <p class="footer-word">Proofwright</p> <div class="footer-grid"> <div class="footer-lead"> <h2>The claim</h2> <p>We don’t count coverage. We prove it: a test merges only when it kills a real injected mutant.</p> <p class="footer-status" data-slot="constraints">Status · 71 % complete
+Core 98 · Security 92 · Cloud 60 · Submission 25
+Cloud gate: not yet run (credentials pending)</p> </div> <div> <h2>Project</h2> <ul> <li><a href="/docs/readme/">README</a></li> <li><a href="/docs/prd/">PRD</a></li> <li><a href="/docs/verification-report/">Verification report</a></li> <li><a href="/docs/security/">Security notes</a></li> </ul> </div> <div> <h2>Evidence</h2> <ul> <li><a href="/docs/morning-report-sample/">Morning report</a></li> <li><a href="/docs/audit-independent/">Independent audit</a></li> <li><a href="/docs/rea-hermes-client/">REA notes</a></li> <li><a href="/docs/quality-checklist/">Quality checklist</a></li> </ul> </div> <div> <h2>Hackathon</h2> <ul> <li>WeMakeDevs Night Shift 2026</li> <li>Omega × Tirion × SonarQube</li> <li>Submission 23 Dec · 18:29 UTC</li> <li>Unattended window 00:30–07:00 IST</li> </ul> </div> </div> <div class="footer-bottom"> <span>Proofwright — tests that earn their merge.</span> <span>Built for WeMakeDevs Night Shift 2026 · Dec 2026</span> </div> </div> </footer> </div><script type="module">var e=document.getElementById(`main`);document.querySelector(`.skip`)?.addEventListener(`click`,t=>{t.preventDefault(),e?.focus({preventScroll:!0}),e?.scrollIntoView({behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`auto`:`smooth`})});var t=document.querySelector(`.site-header`),n=document.body.classList.contains(`blue-top`),r=()=>t?.classList.toggle(`solid`,!n||window.scrollY>56);window.addEventListener(`scroll`,r,{passive:!0}),r();var i=document.getElementById(`menuBtn`),a=document.getElementById(`mobileMenu`),o=e=>{a?.classList.toggle(`open`,e),i?.setAttribute(`aria-expanded`,String(e))};i?.addEventListener(`click`,()=>o(i.getAttribute(`aria-expanded`)!==`true`)),a?.addEventListener(`click`,e=>{e.target.closest(`a`)&&o(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&o(!1)});</script> </body> </html>

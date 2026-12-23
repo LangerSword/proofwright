@@ -422,7 +422,7 @@ def main() -> int:
     check(all(b.get("type") == "button" for b in bench.buttons), "buttons declare type=button")
     check(bench.details == 0, "bench page carries no stray details")
     faq = parsed["faq/index.html"]
-    check(faq.details == 6 and faq.summaries == 6, "FAQ has six details/summary pairs")
+    check(faq.details == 8 and faq.summaries == 8, "FAQ has eight details/summary pairs")
     for rel, pg in parsed.items():
         if any("alt" not in a for a in pg.imgs):
             check(False, f"{PAGES[rel]}: img without alt")
@@ -464,13 +464,13 @@ def main() -> int:
     for needle, label in (
         ("Tests That Earn", "headline"),
         ("367", "queue 367"),
-        ("284", "mutable 284"),
-        ("33.6", "live run 33.6 s"),
+        ("264", "merged 264"),
+        ("44.3", "median author pass 44.3 s"),
         ("mut-5e82265397", "mutant 1"),
         ("mut-1de4b449c6", "mutant 2"),
         ("np-src-pricing-shipping-L6-L11", "live unit id"),
-        ("PR #101", "PR #101"),
-        ("109", "109 tests"),
+        ("Merged as PR #1", "PR #1 merged"),
+        ("116", "116 fleet tests"),
     ):
         check(needle in everything, f"real claim present: {label}")
     check("SURVIVED. Every case still passes" in everything and "the mutant on line 8 is dead" in everything and "shippingCents(5000) === 0" in everything, "bench verdict + probe copy in built output")
@@ -486,7 +486,7 @@ def main() -> int:
     check('id="stack"' in stack_html and "Five tools." in stack_html, "home carries the stack band (latest redesigns)")
     tiles = re.findall(r'class="tool tool-([a-z]+)"', stack_html)
     check(tiles == ["hermes", "fagi", "tirion", "sonar", "nights"], "five stack tiles: hermes, fagi, tirion, sonar, nights", ", ".join(tiles))
-    check('data-artifact="shift-log"' in stack_html and "RUNS/SHIFT-VERIFY-3.LOG" in stack_html and "06:30" in stack_html and "3 / 3 killed" in stack_html, "shift log artifact with real run lines")
+    check('data-artifact="shift-log"' in stack_html and "RUNS/NIGHT-SHIFT-2.LOG" in stack_html and "09:31" in stack_html and "3 / 3 killed" in stack_html and "PR #283" in stack_html, "shift log artifact with real run lines")
     check("--night:#05060a" in stack_html and "--stack-blue:#126ed3" in stack_html, "night + stack tokens inlined")
     check("--neon-pink:#ff4fd8" in stack_html and "--yellow:#ffd84d" in stack_html, "neon + deadline tokens inlined")
     rp = parsed["receipts/index.html"]

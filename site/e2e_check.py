@@ -177,7 +177,7 @@ try:
           if (!s) return null;
           const tiles = [...s.querySelectorAll('.tool')].map(t => (t.querySelector('h3')?.innerText || '').replace(/\\n/g, ' '));
           const log = s.querySelector('.shiftlog');
-          return {tiles, log: log ? (log.innerText.includes('00:30') && log.innerText.includes('06:30') && log.innerText.includes('3 / 3 killed')) : false, h2: (s.querySelector('h2')?.innerText || '').replace(/\\n/g, ' ')};
+          return {tiles, log: log ? (log.innerText.includes('05:31') && log.innerText.includes('09:31') && log.innerText.includes('3 / 3 killed') && log.innerText.includes('PR #283')) : false, h2: (s.querySelector('h2')?.innerText || '').replace(/\\n/g, ' ')};
         })()""")
         check(stack is not None and len(stack["tiles"]) == 5 and stack["log"], "stack band renders 5 tool tiles + real shift log", json.dumps(stack)[:160] if stack else "")
         check(bool(stack) and "Five tools" in stack["h2"] and "One night shift" in stack["h2"], "stack band headline present")
@@ -222,7 +222,7 @@ try:
         page.goto(BASE + "/receipts/", wait_until="networkidle")
         page.wait_for_timeout(300)
         stats = page.evaluate("[...document.querySelectorAll('.stat-strip .n')].map(e => e.textContent).join(' ')")
-        check(stats == "367 284 3/3 109", "stat strip shows 367 / 284 / 3/3 / 109", stats)
+        check(stats == "367 264 3/3 116", "stat strip shows 367 / 264 / 3/3 / 116", stats)
         check(page.locator("table.compare tbody tr").count() == 6, "comparison table has 6 stages")
         banner = page.evaluate("(() => { const i = document.querySelector('.banner img'); return {ss: !!i.srcset, ok: i.complete && i.naturalWidth > 0, w: i.getAttribute('width')}; })()")
         check(banner["ss"] and banner["ok"] and banner["w"] == "1048", "banner is a responsive srcset image with intrinsic size", json.dumps(banner))
@@ -236,7 +236,7 @@ try:
         page.click("#copyCmd")
         page.wait_for_timeout(250)
         clip = page.evaluate("navigator.clipboard.readText()")
-        check("Copied" in page.locator("#copyCmd").inner_text() and "node src/cli.ts shift --root runs-verify-1" in clip, "copy button copies the visible command", f"{page.locator('#copyCmd').inner_text()} | {clip[:44]}")
+        check("Copied" in page.locator("#copyCmd").inner_text() and "node src/cli.ts shift --epoch demo-1 --root runs-demo-1" in clip, "copy button copies the visible command", f"{page.locator('#copyCmd').inner_text()} | {clip[:44]}")
         page.wait_for_timeout(1650)
         page.screenshot(path=str(SHOTS / "e2e-receipts.png"), full_page=True)
 
@@ -251,7 +251,7 @@ try:
         now = second.evaluate("el => el.parentElement.open")
         check(was != now and now is True, "Enter opens a FAQ disclosure", f"{was}->{now}")
         check(page.locator(".faq details").nth(1).locator(".answer").is_visible(), "FAQ answer becomes visible")
-        check(page.locator(".faq details").count() == 6, "six FAQ items")
+        check(page.locator(".faq details").count() == 8, "eight FAQ items")
 
         # ------------------------------------------------------------------ docs
         page.goto(BASE + "/docs/", wait_until="networkidle")

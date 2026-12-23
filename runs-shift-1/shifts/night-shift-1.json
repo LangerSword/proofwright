@@ -1,0 +1,2951 @@
+{
+  "epochId": "night-shift-1",
+  "status": "complete",
+  "startedAt": "2026-12-22T19:32:19.279Z",
+  "endedAt": "2026-12-23T02:12:19.329Z",
+  "durationMs": 24000050,
+  "attempted": 367,
+  "merged": 102,
+  "rejected": 0,
+  "needsHuman": 265,
+  "skipped": 140,
+  "units": [
+    {
+      "unitId": "np-src-strings-anagram-L16-L26",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-collections-groupby-L19-L28",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-ipv4-L26-L34",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-collections-uniqueby-L15-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-checksum-L8-L15",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-palindrome-L11-L18",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-words-L8-L15",
+      "phase": "needs-human",
+      "verdict": "vacuous",
+      "killRate": 0,
+      "passes": 3,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-math-factorial-L17-L23",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-math-gcdlcm-L29-L35",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-whitespace-L17-L23",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-collections-flatten-L11-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-collections-zip-L9-L14",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-age-L23-L28",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-dateclamp-L8-L13",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-dateclamp-L17-L22",
+      "phase": "needs-human",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-timezoneoffset-L10-L15",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-morse-L13-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-runlength-L18-L23",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-numbergroup-L13-L18",
+      "phase": "needs-human",
+      "verdict": "vacuous",
+      "killRate": 0.5,
+      "passes": 3,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-relativetime-L10-L15",
+      "phase": "needs-human",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-geometry-box-L20-L25",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-boolstring-L18-L23",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-versiontag-L24-L29",
+      "phase": "needs-human",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-shipping-L6-L11",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-words-L25-L30",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-hostname-L20-L25",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-isodatestring-L20-L25",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-password-L6-L11",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-password-L25-L30",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-port-L6-L11",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-collections-stats-L11-L15",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-monthnames-L16-L20",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-timezoneoffset-L23-L27",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-checksum-L23-L27",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-rot13-L23-L27",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-accountmask-L22-L26",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-bytes-L15-L19",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 3,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-initialsname-L24-L28",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-percent-L28-L32",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-phone-L8-L12",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-geometry-cylinder-L12-L16",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-geometry-triangle-L16-L20",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-intlist-L35-L39",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 2,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-couponstack-L12-L16",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 2,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-caseconversions-L21-L25",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-charstats-L12-L16",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-levenshtein-L27-L31",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-wrap-L28-L32",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 3,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-urls-porturl-L17-L21",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-hexcolor-L21-L25",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-isbn10-L15-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-timeofday-L20-L24",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-uuid-L19-L23",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-vin-L12-L16",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-collections-stats-L19-L22",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-dayofyear-L7-L10",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-rangeoverlap-L8-L11",
+      "phase": "needs-human",
+      "verdict": "vacuous",
+      "killRate": 0,
+      "passes": 3,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-hexencoding-L8-L11",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-htmlentities-L24-L27",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-ordinal-L15-L18",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-pluralize-L19-L22",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-roman-L37-L40",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-geometry-point-L22-L25",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-geometry-polygon-L26-L29",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-geometry-polygon-L33-L36",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-geometry-vector-L26-L29",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-math-averages-L23-L26",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-math-averages-L30-L33",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-math-clampmath-L17-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-gcdlcm-L22-L25",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-math-primes-L16-L19",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-parsers-keyvalue-L18-L21",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-parsers-query-L20-L23",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-pricing-bundleprice-L16-L19",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-pricing-discount-L19-L22",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-pricing-installments-L20-L23",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-pricing-invoicetotals-L14-L17",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-pricing-latefee-L10-L13",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-pricing-markup-L20-L23",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-pricing-membershiprate-L11-L14",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-pricing-prorate-L8-L11",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-pricing-refundpolicy-L8-L11",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-pricing-volumetiers-L10-L13",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-strings-slug-L11-L14",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-units-distance-L19-L22",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-units-energy-L19-L22",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-units-fuel-L21-L24",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-units-length-L19-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-units-pressure-L19-L22",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-units-speed-L19-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-units-temperature-L17-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-units-weight-L19-L22",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-urls-hostfromurl-L15-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-urls-protocolurl-L18-L21",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-urls-relativeurl-L13-L16",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-validators-card-L30-L33",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-validators-email-L8-L11",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-validators-humidity-L16-L19",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-validators-humidity-L23-L26",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-validators-latitude-L16-L19",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-validators-latitude-L23-L26",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-validators-longitude-L16-L19",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-validators-longitude-L23-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-macaddress-L20-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-opacity-L16-L19",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-validators-opacity-L23-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-vin-L28-L31",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-collections-chunk-L15-L17",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-dates-addmonths-L9-L11",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-dates-leap-L6-L8",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-weeknumber-L11-L13",
+      "phase": "needs-human",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-weekdayindex-L17-L19",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-encoding-base64encoding-L15-L17",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-encoding-leetspeak-L20-L22",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-encoding-unicodeescape-L16-L18",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-formatters-currency-L23-L25",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-formatters-currency-L29-L31",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-formatters-duration-L24-L26",
+      "phase": "needs-human",
+      "verdict": "vacuous",
+      "killRate": 0,
+      "passes": 3,
+      "note": "1/1 valid mutants survived"
+    },
+    {
+      "unitId": "np-src-formatters-initialsname-L18-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-listjoin-L9-L11",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-percent-L22-L24",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-truncate-L25-L27",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-cone-L12-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-line-L18-L20",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-geometry-line-L24-L26",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-geometry-triangle-L24-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-vector-L16-L18",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-math-interest-L14-L16",
+      "phase": "needs-human",
+      "verdict": "vacuous",
+      "killRate": 0,
+      "passes": 3,
+      "note": "1/1 valid mutants survived"
+    },
+    {
+      "unitId": "np-src-math-lerp-L13-L15",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-parsers-csv-L45-L47",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-parsers-envlines-L17-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-parsers-intlist-L29-L31",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-parsers-query-L27-L29",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-rangespec-L21-L23",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-parsers-semver-L28-L30",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-parsers-versiontag-L18-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-prorate-L20-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-shippingzones-L10-L12",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-tax-L6-L8",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-tax-L12-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-abbreviate-L18-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-caseconversions-L15-L17",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-mask-L10-L12",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-mask-L16-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-quote-L17-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-words-L19-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-words-L34-L36",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-urls-joinurl-L19-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-urls-protocolurl-L12-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-urls-queryparams-L14-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-urls-urlextension-L14-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-urls-urlpath-L20-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-email-L15-L17",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-email-L21-L23",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-validators-email-L27-L29",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-macaddress-L27-L29",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-password-L19-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-port-L15-L17",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-timeofday-L28-L30",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-collections-flatten-L20-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-collections-partition-L17-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-collections-partition-L22-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-collections-setops-L16-L17",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-collections-topn-L7-L8",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-collections-topn-L17-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-leap-L16-L17",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-quarter-L18-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-weekday-L20-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-weekdayindex-L12-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-encoding-base64encoding-L21-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-binarystring-L31-L32",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-bytes-L32-L33",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-currency-L18-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-filepathlabel-L22-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-pluralize-L14-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-cone-L22-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-sphere-L16-L17",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-sphere-L21-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-circlemath-L16-L17",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-interest-L20-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-roundingmath-L12-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-roundingmath-L17-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-parsers-boolstring-L13-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-colorcode-L20-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-parsers-inisections-L34-L35",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-prorate-L15-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-round-L18-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-round-L23-L24",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-tax-L22-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-charstats-L20-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-mask-L22-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-mask-L27-L28",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-whitespace-L27-L28",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-units-angle-L19-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-units-datarate-L21-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-urls-normalizeurl-L15-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-card-L25-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-hexcolor-L29-L30",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-hostname-L29-L30",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-isbn10-L31-L32",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-uuid-L27-L28",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-collections-chunk-L21-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-collections-groupby-L32-L32",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-collections-range-L16-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-collections-range-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-collections-setops-L12-L12",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-collections-uniqueby-L30-L30",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-collections-zip-L28-L28",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-adddays-L6-L6",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-adddays-L22-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-addmonths-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-age-L19-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-dayofyear-L14-L14",
+      "phase": "merged",
+      "verdict": "proven",
+      "killRate": 1,
+      "passes": 1,
+      "note": ""
+    },
+    {
+      "unitId": "np-src-dates-leap-L12-L12",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-dates-leap-L21-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-monthbounds-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-monthbounds-L19-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-monthnames-L11-L11",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-monthnames-L24-L24",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-quarter-L14-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-rangeoverlap-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-timezoneoffset-L19-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-dates-weeknumber-L21-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-encoding-binarystring-L27-L27",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-encoding-hexencoding-L19-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-htmlentities-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-leetspeak-L26-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-encoding-morse-L26-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-encoding-rot13-L19-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-encoding-runlength-L32-L32",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-encoding-unicodeescape-L22-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-accountmask-L3-L3",
+      "phase": "needs-human",
+      "verdict": "vacuous",
+      "killRate": 0,
+      "passes": 3,
+      "note": "1/1 valid mutants survived"
+    },
+    {
+      "unitId": "np-src-formatters-accountmask-L9-L9",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-accountmask-L18-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-bytes-L37-L37",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-filepathlabel-L27-L27",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-initialsname-L9-L9",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-listjoin-L2-L2",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-listjoin-L16-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-listjoin-L19-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-numbergroup-L23-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-numbergroup-L32-L32",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-ordinal-L7-L7",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-ordinal-L24-L24",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-ordinal-L30-L30",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-percent-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-phone-L16-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-pluralize-L3-L3",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-pluralize-L26-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-relativetime-L4-L4",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-relativetime-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-relativetime-L27-L27",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-formatters-roman-L11-L11",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-formatters-roman-L44-L44",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-box-L7-L7",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-box-L16-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-box-L29-L29",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-cone-L18-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-cylinder-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-grid-L21-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-grid-L25-L25",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-geometry-grid-L29-L29",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-point-L18-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-point-L29-L29",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-sphere-L12-L12",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-triangle-L12-L12",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-geometry-vector-L22-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-averages-L8-L8",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-math-averages-L17-L17",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-math-circlemath-L12-L12",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-clampmath-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-factorial-L11-L11",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-math-factorial-L27-L27",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-math-gcdlcm-L18-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-lerp-L19-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-primes-L23-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-rectmath-L12-L12",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-rectmath-L16-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-math-roundingmath-L22-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-parsers-colorcode-L14-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-dimension-L14-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-dimension-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-envlines-L32-L32",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-inisections-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-parsers-inisections-L28-L28",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-intlist-L18-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-parsers-keyvalue-L26-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-parsers-keyvalue-L31-L31",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-pathparts-L14-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-parsers-pathparts-L18-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-parsers-rangespec-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-parsers-semver-L24-L24",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-parsers-versiontag-L12-L12",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-bundleprice-L23-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-couponstack-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-couponstack-L25-L25",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-discount-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-installments-L27-L27",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-invoicetotals-L21-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-invoicetotals-L26-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-latefee-L3-L3",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-latefee-L17-L17",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-latefee-L22-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-latefee-L24-L24",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-markup-L14-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-markup-L27-L27",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-membershiprate-L18-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-membershiprate-L23-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-prorate-L26-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-refundpolicy-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-refundpolicy-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-shippingzones-L16-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-shippingzones-L21-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-tax-L18-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-volumetiers-L6-L6",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-volumetiers-L17-L17",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-pricing-volumetiers-L22-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-pricing-volumetiers-L24-L24",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-abbreviate-L24-L24",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-anagram-L30-L30",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-levenshtein-L23-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-palindrome-L22-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-quote-L23-L23",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-reverse-L10-L10",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-strings-reverse-L14-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-slug-L18-L18",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-slug-L22-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-slug-L26-L26",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-strings-wrap-L36-L36",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-units-angle-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-units-datarate-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-units-datarate-L19-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-units-distance-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-units-energy-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-units-fuel-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-units-length-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-units-pressure-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-units-speed-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-units-temperature-L11-L11",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-units-weight-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-urls-hostfromurl-L22-L22",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-urls-joinurl-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-urls-normalizeurl-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-urls-porturl-L25-L25",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-urls-queryparams-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-urls-relativeurl-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-urls-sanitizeurl-L19-L19",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-urls-urlextension-L20-L20",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-urls-urlpath-L16-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-card-L16-L16",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-hexcolor-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-hostname-L14-L14",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-humidity-L30-L30",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-isbn10-L3-L3",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-isbn10-L8-L8",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-isbn10-L24-L24",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-isodatestring-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-isodatestring-L29-L29",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-latitude-L30-L30",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-longitude-L30-L30",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-macaddress-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-opacity-L30-L30",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-password-L15-L15",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-port-L21-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "workflow ended failed"
+    },
+    {
+      "unitId": "np-src-validators-timeofday-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-uuid-L13-L13",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    },
+    {
+      "unitId": "np-src-validators-vin-L21-L21",
+      "phase": "needs-human",
+      "verdict": null,
+      "killRate": null,
+      "passes": 0,
+      "note": "already done — skipped without touching its checkpoint"
+    }
+  ],
+  "reportPath": "/opt/data/night-proof/fleet/runs-shift-1/reports/night-shift-1.md"
+}

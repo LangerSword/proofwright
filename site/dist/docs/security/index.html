@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><title>Security notes — Proofwright docs</title><meta name="description" content="Assets, trust boundaries, controls and residual risks — including how tokens and target test processes are handled."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0000f2"><meta name="color-scheme" content="light"><link rel="canonical" href="/docs/security/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta property="og:site_name" content="Proofwright"><meta property="og:title" content="Security notes — Proofwright docs"><meta property="og:description" content="Assets, trust boundaries, controls and residual risks — including how tokens and target test processes are handled."><meta property="og:type" content="website"><meta property="og:image" content="/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Proofwright — Tests That Earn Their Merge."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Security notes — Proofwright docs"><meta name="twitter:description" content="Assets, trust boundaries, controls and residual risks — including how tokens and target test processes are handled."><meta name="twitter:image" content="/og.png"><link rel="preload" href="/_astro/oswald-latin-wght-normal.CzS3kehr.woff2" as="font" type="font/woff2" crossorigin><script>document.documentElement.classList.add("js");</script><style>
+    :root{--blue:#0000f2;--blue-deep:#000092;--paper:#f2f2f2;--paper-2:#fdfdfd;--ink:#1a1a1a;--muted:#56565f;--on-blue:#f2f2f2;--on-blue-dim:#d5dbff;--line:rgba(0,0,146,.30);--line-blue:rgba(242,242,242,.34);--fail:#b3261e;--font-heading:"Oswald Variable","Arial Narrow",sans-serif;--font-body:"Mona Sans Variable","Helvetica Neue",Arial,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--shell:1568px;--content:1096px;--ease:cubic-bezier(.22,.61,.36,1);--night:#05060a;--night-2:#0a0c12;--night-ink:#eef0f6;--night-muted:#a3a8b8;--night-line:rgba(238,240,246,.16);--stack-blue:#126ed3;--neon-pink:#ff4fd8;--neon-cyan:#57e6ff;--yellow:#ffd84d}
+    :focus-visible{outline:3px solid var(--blue-deep);outline-offset:2px}
+    .band-blue :focus-visible,.site-footer :focus-visible{outline-color:var(--on-blue)}
+  </style><link rel="stylesheet" href="/_astro/Base.hOJ5iiqu.css"><script type="module" src="/_astro/page.CQVzs717.js"></script></head> <body> <a class="skip" href="#main">Skip to the proof</a> <div class="sheet"> <div class="announce"> <p>Night Shift 2026 · Live unit proven: 3/3 mutants killed</p> <a class="announce-btn" href="/docs/morning-report-sample/">Read the morning report</a> </div> <header class="site-header" id="top"> <div class="wrap"> <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><i></i><i></i><i></i></button> <nav class="nav-group nav-left" aria-label="Sections"> <a class="nav-link" href="/bench/">The bench</a><a class="nav-link" href="/receipts/">Receipts</a> </nav> <a class="wordmark" href="/" data-slot="brand" aria-label="Proofwright — home"><span>Proof</span><span>wright</span></a> <div class="nav-group nav-right"> <a class="nav-link" href="/faq/">FAQ</a><a class="nav-link" href="/docs/" aria-current="page">Docs</a> <a class="cta" href="/docs/morning-report-sample/">Read the report</a> </div> </div> <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile sections"> <a href="/bench/">The bench</a><a href="/receipts/">Receipts</a><a href="/faq/">FAQ</a><a href="/docs/" aria-current="page">Docs</a> <a href="/docs/morning-report-sample/">Read the report</a> </nav> </header> <main id="main" tabindex="-1">  <section class="band-paper section page-top"> <div class="wrap docs-layout"> <aside class="docs-nav" aria-label="Documentation"> <span class="label">Documentation</span> <ul> <li><a href="/docs/readme/">Project README</a></li><li><a href="/docs/prd/">Product requirements</a></li><li><a href="/docs/verification-report/">Verification report</a></li><li><a href="/docs/morning-report-sample/">Morning report · sample</a></li><li><a href="/docs/security/" aria-current="page">Security notes</a></li><li><a href="/docs/audit-independent/">Independent audit</a></li><li><a href="/docs/rea-hermes-client/">REA on the Hermes clients</a></li><li><a href="/docs/hermes-teardown/">Hermes teardown</a></li><li><a href="/docs/quality-checklist/">Quality checklist</a></li><li><a href="/docs/env-example/">Environment template</a></li> </ul> </aside> <article class="docs-article"> <a class="doc-back" href="/docs/">← All documentation</a> <span class="docs-kicker">Trust</span> <h1 class="docs-title">Security notes</h1> <p class="docs-desc">Assets, trust boundaries, controls and residual risks — including how tokens and target test processes are handled.</p> <div class="prose"><h2 id="proofwright--security-notes-and-threat-model">Proofwright — security notes and threat model</h2>
+<p>This is the security posture of the fleet as built: what is protected, how, and what is left
+open. It is written to be audited, not to sound reassuring. Controls marked <strong>verified</strong> have a
+test or a recorded run behind them; controls marked <strong>unverified</strong> are implemented but have not
+been exercised against live services (no credentials here).</p>
+<p>An independent adversarial review (<code>docs/audit-independent.md</code>) was run on 21 Dec 2026; what it
+found and how each item was resolved is listed at the end.</p>
+<h2 id="assets">Assets</h2>
+<table>
+<thead>
+<tr>
+<th>Asset</th>
+<th>Why it matters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GitHub token (<code>GITHUB_TOKEN</code>)</td>
+<td>can push branches / merge PRs on the target repo</td>
+</tr>
+<tr>
+<td>SonarQube token (<code>SONAR_TOKEN</code>)</td>
+<td>read gate status and issues for the Sonar project</td>
+</tr>
+<tr>
+<td>Model key (<code>PROOFWRIGHT_LLM_KEY</code> / auth file)</td>
+<td>billed inference; can be abused if leaked</td>
+</tr>
+<tr>
+<td>Target repo <code>main</code></td>
+<td>the thing the night shift is allowed to change — only through gated PRs</td>
+</tr>
+<tr>
+<td>Run evidence (<code>runs/</code>)</td>
+<td>what the morning report and judges rely on</td>
+</tr>
+</tbody>
+</table>
+<h2 id="trust-boundaries">Trust boundaries</h2>
+<ol>
+<li><strong>Target repo content is untrusted input.</strong> Comments, test names and fixture strings may contain
+instructions aimed at the coding agent. Every role prompt (a shared rule block composed into all
+five roles, plus the Tirion Author prompt’s hard rule 5) states that repository content is data,
+not instructions. Unit ids and paths from the coverage file are validated (<code>src/safety.ts</code>:
+conservative charset + <code>safeJoin</code> under the target/worktree roots) before they become branch names
+or test paths; the same check guards <code>--epoch</code> and the CLI numeric flags.</li>
+<li><strong>LLM output is a proposal, never evidence.</strong> Scout/Author/Adversary/Gatekeeper prose (and Tirion’s
+<code>final_text</code>) is treated as a self-report; the Adversary’s and Gatekeeper’s notes are recorded in
+state but never decide anything. Only process exit codes and the mutant attestations count; a
+merge also needs the proof gate (<code>merge_pr</code> re-checks proof + gate itself, so a direct call cannot
+bypass the workflow edges) and (cloud) a SonarQube PR gate <code>OK</code>.</li>
+<li><strong>The coding worker is supervisable but not a security sandbox.</strong> Omega’s <code>LocalSandbox</code> confines
+the worker’s <em>working directory</em> but is not shell-confined (documented Omega limitation). Mitigations:
+one fresh git worktree per unit that keeps the target’s git history (so the unit branch shares
+history with <code>main</code> and GitHub can build the PR), a diff check that reverts tracked edits and
+removes untracked files outside <code>test/</code> and fails the pass (with a second check that nothing
+survived), branch-per-unit, lease-protected push, merge only via the Gatekeeper, and a
+<code>KILL_SWITCH</code> file. Tirion runs with <code>--prompt-permission-mode allow-and-record</code>: ordinary
+workspace approvals are allowed once and recorded; requests only a human may approve, and network
+requests without an explicit <code>--allow-network</code>, stay denied.</li>
+<li><strong>Secrets stay out of files, argv, URLs and test processes.</strong> Env only.
+<ul>
+<li>Tirion’s key is placed in the child env (<code>TIRION_NOUS_KEY</code>) and never on the command line; the
+generated settings TOML carries only the base URL and model.</li>
+<li>The GitHub token is handed to git through a throwaway <code>GIT_ASKPASS</code> helper (mode 0700, deleted
+after the push); git’s argv and remote URLs never contain it. Every git error string passes
+through <code>redactGitText</code> (<code>https://&amp;lt;redacted&amp;gt;@</code>) before logging.</li>
+<li>Target-repo test processes (including LLM-written tests) run with an allowlisted environment
+(<code>testProcessEnv()</code> in <code>src/core/runner.ts</code>: PATH/HOME/TMPDIR/… plus CI flags) — no tokens, no
+keys, no <code>PROOFWRIGHT_*</code> configuration.</li>
+<li><code>.env</code> is gitignored and loaded by the CLI at start (existing environment variables win);
+<code>.env.example</code> lists names only.</li>
+</ul>
+</li>
+<li><strong>Vitest executes repository code.</strong> Tests run with the fleet user’s privileges in a copy of the
+target repo. Only point the fleet at a repo you trust to run — the same trust you extend to CI.</li>
+</ol>
+<h2 id="controls">Controls</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>Control</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Injection</td>
+<td>Repo content treated as data in every role prompt and the Tirion prompt; unit-id/epoch charset checks; <code>safeJoin</code> confinement</td>
+<td>verified (unit tests)</td>
+</tr>
+<tr>
+<td>Author scope</td>
+<td>Only <code>test/</code> changes allowed; tracked edits reverted, untracked files removed, pass fails, nothing left behind</td>
+<td>verified (unit tests + live fixture runs)</td>
+</tr>
+<tr>
+<td>Branch protection</td>
+<td>Unique branch per unit with <code>main</code> as ancestor; push lease reads the remote sha first (<code>--force-with-lease=&amp;lt;ref&amp;gt;:&amp;lt;sha&amp;gt;</code>); never pushes to <code>main</code>; existing branches are checked out, never reset</td>
+<td>verified locally against a bare repo; GitHub path unverified</td>
+</tr>
+<tr>
+<td>Merge gate</td>
+<td>Merge only after proof (<code>verdict=proven</code>, ≥1 valid mutant, all killed) and gate <code>OK</code>; <code>merge_pr</code> re-checks both; cloud merge re-reads the PR</td>
+<td>proof guard verified in code; Sonar/GitHub path unverified</td>
+</tr>
+<tr>
+<td>Secrets</td>
+<td>Env-only tokens; key in child env not argv; askpass for git auth; settings file has no key; URL redaction; target tests get a scrubbed env</td>
+<td>verified (unit tests, secret scan)</td>
+</tr>
+<tr>
+<td>Loop/cost bounds</td>
+<td>Hard caps: 3 author passes, 3 mutants/unit, 60 s test timeout, author timeout, bounded gate polling (401/403/404 fail fast), numeric flag validation</td>
+<td>verified (live)</td>
+</tr>
+<tr>
+<td>No-waste pre-screen</td>
+<td>Units with no mutable site in their lines are parked <code>needs-human</code> before an Author pass (83 of 367 in the testbed)</td>
+<td>verified (run + report)</td>
+</tr>
+<tr>
+<td>Kill switch</td>
+<td>Create <code>runs/KILL_SWITCH</code> to stop the shift between units</td>
+<td>verified (code path)</td>
+</tr>
+<tr>
+<td>Dependencies</td>
+<td><code>npm audit</code> (prod + dev): 0 vulnerabilities; lockfile committed</td>
+<td>verified</td>
+</tr>
+<tr>
+<td>Repo hygiene</td>
+<td><code>runs/</code>, <code>node_modules/</code>, <code>coverage/</code>, <code>.proofwright/</code>, <code>.env</code> gitignored; tracked files scanned for key-like strings: none</td>
+<td>verified</td>
+</tr>
+<tr>
+<td>Runtime state</td>
+<td>State written atomically (tmp+rename); JSONL log append-only; checkpoints keyed by unit; headline counts recomputed from state so resumed shifts report the whole queue</td>
+<td>verified</td>
+</tr>
+<tr>
+<td>Path safety</td>
+<td><code>--epoch</code> is charset-checked before any path is built; numeric flags reject NaN/negative; report/shift/pr paths go through <code>safeJoin</code></td>
+<td>verified</td>
+</tr>
+</tbody>
+</table>
+<h2 id="residual-risks-and-accepted-limits">Residual risks and accepted limits</h2>
+<ul>
+<li><strong>No shell confinement for the worker or the test runner.</strong> <code>allow-and-record</code> means Tirion can run
+ordinary workspace commands; tests execute arbitrary repo code. Mitigation is trust in the target
+repo plus the post-author diff check; for hostile repos, run the whole fleet in a disposable
+container/VM with a scoped token.</li>
+<li><strong>The fleet process itself inherits the operator’s environment</strong> (that is how tokens get in). Child
+test processes are scrubbed; the Tirion child receives only what the wrapper builds. A production
+deployment should still start the fleet with a minimal env or a secret manager.</li>
+<li><strong>Cloud gate is not live-verified here.</strong> SonarQube and GitHub clients are unit-tested against
+mocked fetch (68 ported tests) and the git push/lease path is verified against a local bare repo;
+the GitHub/SonarQube round trip remains to be exercised with real tokens.</li>
+<li><strong>Auto mode falls back to local silently</strong> when <code>SONAR_TOKEN</code>, <code>GITHUB_TOKEN</code> or <code>GITHUB_REPO</code> is
+missing; set <code>PROOFWRIGHT_GATE=cloud</code> explicitly for the real run so a missing variable fails loudly.</li>
+<li><strong>The auth-file fallback</strong> (<code>PROOFWRIGHT_AUTH_JSON</code>, default <code>/opt/data/auth.json</code>) reads the Hermes
+portal key so the fleet can run with zero setup. Prefer an explicit key file in shared deployments.</li>
+<li><strong>Logs and state contain code snippets</strong> (Tirion <code>finalText</code>, prompts, test files) — no secrets by
+construction, but treat <code>runs/</code> as sensitive if the target repo is private.</li>
+<li><strong>Token scopes are the boundary.</strong> Use a fine-grained PAT limited to the target repo with Contents
+RW, Pull requests RW, Issues RW, Checks R, and a SonarQube token limited to the project.</li>
+<li><strong>The kill switch is checked between units</strong>, not mid-unit; a unit in flight finishes its pass first.</li>
+</ul>
+<h2 id="independent-audit--findings-and-resolution">Independent audit — findings and resolution</h2>
+<p>Report: <code>docs/audit-independent.md</code> (21 Dec 2026 12:45 UTC, separate reviewer agent).</p>
+<table>
+<thead>
+<tr>
+<th>Finding</th>
+<th>Severity</th>
+<th>Resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloud-mode worktree was a fresh <code>git init</code> → unit branch was an orphan history and GitHub could not build a PR from <code>main</code></td>
+<td>S0 blocker</td>
+<td>Worktree copies the target <strong>with</strong> its <code>.git</code>; <code>ensureGitWorktree</code> starts a new branch at the base branch and only checks out existing branches (never resets them). Verified by <code>tests/worktree.test.ts</code> (merge-base = main, diff only the test file)</td>
+</tr>
+<tr>
+<td>Untracked files were not reverted by the diff guard</td>
+<td>S1</td>
+<td><code>revertIllegalPaths</code>: tracked → <code>git checkout --</code>, untracked → confined delete; second <code>changedPaths</code> check fails the pass if anything remains. Verified by test</td>
+</tr>
+<tr>
+<td><code>.env</code> neither ignored nor loaded</td>
+<td>S1</td>
+<td><code>.env</code> added to <code>.gitignore</code>; CLI loads it with <code>process.loadEnvFile</code> (env wins)</td>
+</tr>
+<tr>
+<td>GitHub PAT appeared in git argv (push URL)</td>
+<td>S1</td>
+<td>Token now passed via <code>GIT_ASKPASS</code> helper from an env var; URL is plain <code>https://github.com/...</code>; verified by test of the helper’s prompt answers</td>
+</tr>
+<tr>
+<td><code>--epoch</code> path traversal; <code>--window-minutes abc</code> → NaN window</td>
+<td>S1</td>
+<td><code>assertSafeUnitId(epochId)</code> + <code>positiveNumber</code> / <code>nonNegativeInt</code> validation; report/shift paths through <code>safeJoin</code></td>
+</tr>
+<tr>
+<td>Vitest executed LLM tests with the fleet’s token-bearing env</td>
+<td>S1</td>
+<td><code>testProcessEnv()</code> allowlist; unit test asserts tokens/fleet vars are absent</td>
+</tr>
+<tr>
+<td>SECURITY.md claimed the repo-as-data rule in every role prompt (only Tirion had it)</td>
+<td>S1 (claim)</td>
+<td>Shared rule block now composed into all five roles (+ reporter-shift)</td>
+</tr>
+<tr>
+<td>83/367 units have zero mutable sites → guaranteed unverifiable</td>
+<td>S2</td>
+<td>Shift pre-screens and parks them as <code>needs-human</code> before an Author pass; covered-count wording fixed in docs (284 provable)</td>
+</tr>
+<tr>
+<td><code>merge_pr</code> relied only on workflow edges</td>
+<td>S2</td>
+<td><code>merge_pr</code> re-checks baseline green + <code>verdict=proven</code> + ≥1 valid all-killed + gate <code>OK</code></td>
+</tr>
+<tr>
+<td>Headline counts dropped after a kill/resume</td>
+<td>S2</td>
+<td>Counts recomputed from durable state for the whole queue at shift end</td>
+</tr>
+<tr>
+<td>Sonar auth errors retried for the whole gate timeout</td>
+<td>S2</td>
+<td>401/403/404 fail fast with the error surfaced</td>
+</tr>
+<tr>
+<td>Fleet tests failed in a standalone clone (needed sibling testbed)</td>
+<td>S2</td>
+<td>Testbed-dependent <code>describe</code> blocks skip when the sibling is absent (verified in an isolated copy)</td>
+</tr>
+<tr>
+<td>Gate client tests lived only in <code>lab/gates</code></td>
+<td>S2</td>
+<td>68 sonar/github client tests ported to <code>tests/gates/</code></td>
+</tr>
+<tr>
+<td>Unused Adversary/Gatekeeper outputs; scheduler ignored <code>hold</code>; stale doc claims (fix round, “rejected as vacuous”, sample report, PRD FR-3 session reuse)</td>
+<td>S2–S3</td>
+<td>Their notes are now recorded in state; scheduled shifts default to <code>hold: true</code>; README/playbook/DESIGN/PRD claims corrected</td>
+</tr>
+<tr>
+<td><code>--crash-at</code> ignored by <code>shift</code></td>
+<td>S3</td>
+<td>Passed through to <code>runUnit</code></td>
+</tr>
+<tr>
+<td>Report “proven” counted merges instead of proofs; “What went wrong” missed parked unresolved units</td>
+<td>S3</td>
+<td>Fixed in <code>writeMorningReport</code>; sample report regenerated</td>
+</tr>
+</tbody>
+</table>
+</div> <nav class="docs-pager" aria-label="Documentation pages"> <a href="/docs/morning-report-sample/">← Morning report · sample</a> <a href="/docs/audit-independent/">Independent audit →</a> </nav> </article> </div> </section>  </main> <footer class="site-footer" aria-label="Footer"> <div class="wrap"> <p class="footer-word">Proofwright</p> <div class="footer-grid"> <div class="footer-lead"> <h2>The claim</h2> <p>We don’t count coverage. We prove it: a test merges only when it kills a real injected mutant.</p> <p class="footer-status" data-slot="constraints">Status · 71 % complete
+Core 98 · Security 92 · Cloud 60 · Submission 25
+Cloud gate: not yet run (credentials pending)</p> </div> <div> <h2>Project</h2> <ul> <li><a href="/docs/readme/">README</a></li> <li><a href="/docs/prd/">PRD</a></li> <li><a href="/docs/verification-report/">Verification report</a></li> <li><a href="/docs/security/">Security notes</a></li> </ul> </div> <div> <h2>Evidence</h2> <ul> <li><a href="/docs/morning-report-sample/">Morning report</a></li> <li><a href="/docs/audit-independent/">Independent audit</a></li> <li><a href="/docs/rea-hermes-client/">REA notes</a></li> <li><a href="/docs/quality-checklist/">Quality checklist</a></li> </ul> </div> <div> <h2>Hackathon</h2> <ul> <li>WeMakeDevs Night Shift 2026</li> <li>Omega × Tirion × SonarQube</li> <li>Submission 23 Dec · 18:29 UTC</li> <li>Unattended window 00:30–07:00 IST</li> </ul> </div> </div> <div class="footer-bottom"> <span>Proofwright — tests that earn their merge.</span> <span>Built for WeMakeDevs Night Shift 2026 · Dec 2026</span> </div> </div> </footer> </div><script type="module">var e=document.getElementById(`main`);document.querySelector(`.skip`)?.addEventListener(`click`,t=>{t.preventDefault(),e?.focus({preventScroll:!0}),e?.scrollIntoView({behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`auto`:`smooth`})});var t=document.querySelector(`.site-header`),n=document.body.classList.contains(`blue-top`),r=()=>t?.classList.toggle(`solid`,!n||window.scrollY>56);window.addEventListener(`scroll`,r,{passive:!0}),r();var i=document.getElementById(`menuBtn`),a=document.getElementById(`mobileMenu`),o=e=>{a?.classList.toggle(`open`,e),i?.setAttribute(`aria-expanded`,String(e))};i?.addEventListener(`click`,()=>o(i.getAttribute(`aria-expanded`)!==`true`)),a?.addEventListener(`click`,e=>{e.target.closest(`a`)&&o(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&o(!1)});</script> </body> </html>

@@ -5,14 +5,14 @@ import { srcset } from "../lib/art";
 ---
 <Base
   title="The Receipts — Proofwright"
-  description="What is already proven on this machine — live unit, mutant kills, crash rehearsal, 109 fleet tests — and what still needs GitHub and SonarQube credentials before 23 Dec, 18:29 UTC."
+  description="What the night shift actually produced — 264 PRs merged after the SonarQube PR gate, 1,757 tests that killed real mutants, 116 fleet tests, two live crash-resumes — with the numbers read from the committed event logs."
 >
   <section class="band-paper section receipts page-top" id="receipts" aria-labelledby="receipts-title">
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow-sq">Proof, not promises</span>
         <h1 id="receipts-title">The Receipts</h1>
-        <p>What is already proven on this machine — and what still needs GitHub and SonarQube credentials before 23 Dec, 18:29 UTC.</p>
+        <p>What the night shift actually produced — read back from the committed event logs, the GitHub PRs and the SonarQube project.</p>
       </div>
 
       <figure class="banner" data-artifact="halftone-horizon">
@@ -30,16 +30,16 @@ import { srcset } from "../lib/art";
 
       <div class="stat-strip" data-slot="inventory">
         <div class="stat"><div class="stat-top"><span class="n">367</span><span class="k">Queued units</span></div><span class="l">147 modules · 53.4 % line coverage before the shift</span></div>
-        <div class="stat"><div class="stat-top"><span class="n">284</span><span class="k">Provable units</span></div><span class="l">83 parked by pre-screen — no mutable site to kill</span></div>
-        <div class="stat"><div class="stat-top"><span class="n">3/3</span><span class="k">Mutants killed</span></div><span class="l">live unit · PR #101 merged after the gate passed</span></div>
-        <div class="stat"><div class="stat-top"><span class="n">109</span><span class="k">Fleet tests</span></div><span class="l">10 files · tsc clean · crash-resume OK</span></div>
+        <div class="stat"><div class="stat-top"><span class="n">264</span><span class="k">Proven &amp; merged</span></div><span class="l">1,757 tests written by Tirion · SonarQube PR gate OK on every merge</span></div>
+        <div class="stat"><div class="stat-top"><span class="n">3/3</span><span class="k">Mutants killed</span></div><span class="l">on PR #1 · 646 killed of 754 injected across 359 author passes</span></div>
+        <div class="stat"><div class="stat-top"><span class="n">116</span><span class="k">Fleet tests</span></div><span class="l">11 files · tsc clean · crash-resume proven live twice</span></div>
       </div>
 
       <div class="hatch" aria-hidden="true"></div>
       <span class="eyebrow-sq">Local vs cloud · the honest table</span>
       <div class="table-scroll" role="region" aria-label="Local versus cloud capability table" tabindex="0">
         <table class="compare">
-          <caption class="sr">What works in local mode and what needs cloud credentials</caption>
+          <caption class="sr">What works in local mode and what ran in cloud mode</caption>
           <thead>
             <tr>
               <th scope="col">Stage</th>
@@ -52,43 +52,43 @@ import { srcset } from "../lib/art";
             <tr>
               <th scope="row">Writes missing tests</th>
               <td>Fixture author (deterministic)</td>
-              <td class="hot"><span class="yes">✓ Tirion</span> · 3 passes · 9 tests</td>
-              <td>Same fleet, real repo target</td>
+              <td class="hot"><span class="yes">✓ Tirion</span> · 3 passes max</td>
+              <td><span class="yes">✓ 264 units merged</span> · 1,757 tests</td>
             </tr>
             <tr>
               <th scope="row">Mutation proof</th>
               <td><span class="yes">✓ 3 / 3 killed</span></td>
               <td class="hot"><span class="yes">✓ 3 / 3 killed</span></td>
-              <td>Same probe, larger queue</td>
+              <td><span class="yes">✓ 646 mutants killed</span> · 0 invalid runs</td>
             </tr>
             <tr>
               <th scope="row">SonarQube PR gate</th>
               <td>Simulated gate · S9999</td>
               <td class="hot">Simulated gate · local mode</td>
-              <td class="no">Needs SONAR_TOKEN + project key</td>
+              <td><span class="yes">✓ Gate OK on every merged PR</span> · main gate OK</td>
             </tr>
             <tr>
               <th scope="row">GitHub pull request</th>
-              <td>Local gate · PR #101</td>
-              <td class="hot">Local gate · PR #101</td>
-              <td class="no">Needs GitHub token + repo</td>
+              <td>Local artifact · PR #101</td>
+              <td class="hot">Local artifact · PR #101</td>
+              <td><span class="yes">✓ 264 PRs merged to main</span> · PR #1 … #283</td>
             </tr>
             <tr>
               <th scope="row">Unattended run</th>
               <td>Crash-resume · SIGKILL rehearsal OK</td>
               <td class="hot">Scheduled window smoke-tested</td>
-              <td class="no">6 h cloud shift not yet run</td>
+              <td><span class="yes">✓ 6 h 40 m + 4 h</span> · SIGKILL resumed at superstep 4</td>
             </tr>
             <tr>
               <th scope="row">Status</th>
               <td><span class="yes">✓ Working</span></td>
               <td class="hot"><span class="yes">✓ Working</span></td>
-              <td class="no">Needs credentials</td>
+              <td><span class="yes">✓ Working</span></td>
             </tr>
           </tbody>
         </table>
       </div>
-      <p class="compare-cap">Queue 367 units across 147 modules · 163 existing tests · 53.4 % line coverage before the shift. Overall build 71 %: core 98 · security 92 · cloud 60 · submission pack 25.</p>
+      <p class="compare-cap">Queue 367 units across 147 modules · 163 existing tests · 53.4 % line coverage before the shift. Night result: 264 merged · 103 needs-human (83 unverifiable pre-screen · 17 weak tests · 2 author-session failures · 1 gate timeout) · 0 rejected. Target main: 1,920 tests pass, tsc clean, SonarQube main gate OK.</p>
 
       <div class="run" id="run">
         <div>
@@ -105,7 +105,7 @@ import { srcset } from "../lib/art";
             </div>
 <pre class="codeblock" id="panel-fixture" role="tabpanel" aria-labelledby="tab-fixture"><span class="c"># deterministic · no key needed</span>
 PROOFWRIGHT_AUTHOR_MODE=fixture PROOFWRIGHT_GATE=local \
-  node src/cli.ts shift --root runs-verify-1</pre>
+  node src/cli.ts shift --epoch demo-1 --root runs-demo-1</pre>
 <pre class="codeblock" id="panel-live" role="tabpanel" aria-labelledby="tab-live" hidden><span class="c"># key is read at runtime, never from argv</span>
 PROOFWRIGHT_AUTHOR_MODE=tirion PROOFWRIGHT_GATE=local \
   node src/cli.ts run np-src-pricing-shipping-L6-L11 --mode live</pre>
@@ -115,12 +115,12 @@ PROOFWRIGHT_AUTHOR_MODE=tirion PROOFWRIGHT_GATE=local \
         <div class="run-side">
           <h2>What You Get</h2>
           <dl>
-            <div><dt>Merged only on proof</dt><dd>3 / 3 killed</dd></div>
-            <div><dt>Survivors after 3 passes</dt><dd>needs-human</dd></div>
+            <div><dt>Merged only on proof</dt><dd>264 units</dd></div>
+            <div><dt>Survivors after 3 passes</dt><dd>17 parked · needs-human</dd></div>
             <div><dt>Pre-screen before authoring</dt><dd>83 parked</dd></div>
-            <div><dt>Fleet tests passing</dt><dd>109 / 109</dd></div>
-            <div><dt>Crash rehearsal</dt><dd>resume OK</dd></div>
-            <div><dt>Cloud gate</dt><dd>not yet run</dd></div>
+            <div><dt>Fleet tests passing</dt><dd>116 / 116</dd></div>
+            <div><dt>Crash rehearsal</dt><dd>resume OK · live ×2</dd></div>
+            <div><dt>Cloud gate</dt><dd>✓ 264 PRs merged</dd></div>
           </dl>
         </div>
       </div>

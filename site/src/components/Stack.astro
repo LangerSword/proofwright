@@ -25,8 +25,8 @@
         <article class="tool tool-tirion">
           <span class="k">Tirion · by Sonar</span>
           <h3>Writes the tests</h3>
-          <p>Three passes max, nine tests for the live unit.</p>
-          <span class="big">33.6 s</span>
+          <p>Three passes max. 264 units merged; median author pass 44 s.</p>
+          <span class="big">44.3 s</span>
         </article>
         <article class="tool tool-sonar">
           <span class="k">SonarQube · the gate</span>
@@ -43,18 +43,17 @@
       </div>
 
       <div class="stack-log">
-        <div class="shiftlog" data-artifact="shift-log" role="img" aria-label="Shift log for runs-verify-3: 00:30 shift start, 367 units queued and 284 provable, Tirion author pass, baseline green with 9 tests, 3 of 3 mutants killed, SonarQube gate passed, PR 101 merged, one unit bounced once, morning report sent at 06:30.">
-          <div class="shiftlog-bar"><span><b>●</b> RUNS/SHIFT-VERIFY-3.LOG</span><span>06:30 AM IST</span></div>
-<pre><span class="sl-t">00:30</span> shift.start    window 00:30–07:00 IST · epoch verify-3
-<span class="sl-t">00:31</span> queue.scan     367 units · 284 provable · 83 zero-site
-<span class="sl-t">00:33</span> author.pass    np-src-pricing-shipping-L6-L11 · tirion
-<span class="sl-t">00:34</span> probe.baseline <span class="sl-ok">green</span> · 9 tests
-<span class="sl-t">00:36</span> probe.mutants  <span class="sl-ok">3 / 3 killed</span> · mut-5e82265397 · mut-1de4b449c6
-<span class="sl-t">00:37</span> gate.pass      sonarqube · <span class="sl-ok">OK</span> · PR #101
-<span class="sl-t">00:37</span> merge.done     squash → main
-<span class="sl-t">00:41</span> author.pass    np-src-strings-words-L8-L15 · <span class="sl-warn">bounce 1 / 3</span>
-<span class="sl-t">06:30</span> report.sent    runs-verify-3 · <span class="sl-ok">1 merged</span> · <span class="sl-warn">1 needs-human</span></pre>
-          <div class="shiftlog-foot">$ sleep 8h</div>
+        <div class="shiftlog" data-artifact="shift-log" role="img" aria-label="Shift log, real lines from night-shift-2 on 23 Dec 2026 IST: 05:31 shift start, 181 units re-tried with parallel 4, 09:25 scout np-src-validators-port-L21-L21, 09:27 Tirion author pass 80.7 s, baseline green, 3 of 3 mutants killed, SonarQube cloud gate OK on PR 283, merged, report sent at 09:31 with 161 merged and 20 needs-human.">
+          <div class="shiftlog-bar"><span><b>●</b> RUNS/NIGHT-SHIFT-2.LOG</span><span>09:31 AM IST</span></div>
+<pre><span class="sl-t">05:31</span> shift.start    night-shift-2 · --parallel 4 · 181 units re-tried
+<span class="sl-t">09:25</span> scout          np-src-validators-port-L21-L21 · src/validators/port.ts
+<span class="sl-t">09:27</span> author.pass    tirion · 80.7 s
+<span class="sl-t">09:27</span> probe.baseline <span class="sl-ok">green</span> · exit 0
+<span class="sl-t">09:27</span> probe.mutants  <span class="sl-ok">3 / 3 killed</span> · mut-fc16a05e74 · mut-34f0120beb · mut-efb4352180
+<span class="sl-t">09:28</span> gate.pass      sonarqube cloud · <span class="sl-ok">OK</span> · PR #283
+<span class="sl-t">09:28</span> merge.done     squash → main
+<span class="sl-t">09:31</span> report.sent    night-shift-2 · <span class="sl-ok">161 merged</span> · <span class="sl-warn">20 needs-human</span></pre>
+          <div class="shiftlog-foot">$ node src/cli.ts shift --epoch night-shift-2 --parallel 4</div>
         </div>
 
         <div class="stack-side">

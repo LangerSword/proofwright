@@ -14,6 +14,14 @@ const faqs = [
     a: "<p>Pre-screen parks 83 units whose uncovered lines contain no mutable site — nothing a test could kill — before an author pass is spent on them. The 284 remaining units are the provable queue.</p>",
   },
   {
+    q: "What happened to the other 103 units?",
+    a: "<p>After the two epochs, 264 of 367 units were proven and merged. Of the rest: 83 had no mutable site (pre-screened), 17 still had a surviving mutant after three passes (a weak test or an equivalent mutant), 2 author sessions failed, and 1 SonarQube gate timed out. All 103 are parked needs-human — nothing was merged on a guess.</p>",
+  },
+  {
+    q: "Did the shift really run for six hours unattended?",
+    a: "<p>Yes. <code>night-shift-1</code> ran 6 h 40 m (22:12–07:42 IST) on its own and survived two live SIGKILLs — the second one at checkpoint superstep 4, mid-workflow, resumed from the Omega checkpoint without redoing recorded mutants. A second epoch ran at --parallel 4 on 23 Dec and merged 161 more. Both logs are committed in <code>fleet/runs-shift-1/</code> and <code>fleet/runs-shift-2/</code>.</p>",
+  },
+  {
     q: "Does Proofwright need SonarQube and GitHub?",
     a: "<p>For the cloud gate, yes: a SonarQube token and project key, plus a GitHub token with repository access. In local mode the same interfaces run against a local gate and fixture pull request, so the whole pipeline runs without credentials — and the site says which mode produced each result.</p>",
   },

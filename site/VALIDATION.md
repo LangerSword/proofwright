@@ -79,10 +79,37 @@ Screenshots: `evidence/e2e-home.png`, `e2e-home-full.png`, `e2e-stack.png`, `e2e
 | Check | Result |
 |---|---|
 | `npx tsc -p tsconfig.json` | clean |
-| `npm test` | 109 passed / 10 files |
+| `npm test` | 116 passed / 11 files |
 | `node scripts/crash-test.ts` | CRASH-RESUME OK |
 
-## 5. Re-run everything
+## 5. Reality pass (23 Dec 2026, after the two shift epochs)
+
+Every local-mode/fixture claim on the site was replaced with values read from
+`fleet/docs/real-data.json` (extracted from `runs-shift-1/`, `runs-shift-2/`, the GitHub API and the
+SonarQube API):
+
+- **Home hero window** now shows the real cloud result: 264 merged · 103 needs-human · 367 queued;
+  proven card `np-src-pricing-shipping-L6-L11` (PR #1, mutants `mut-5e82265397`,
+  `mut-1de4b449c6`, `mut-94031a7ed1`, 3/3 killed, 27.5 s author pass); parked card
+  `np-src-strings-words-L8-L15` (0/1 killed, `mut-c27e842c48` line 12 `<=` → `<`, 3 passes);
+  skipped card `np-src-collections-uniqueby-L15-L22` (no mutable site).
+- **Stack band shift log** now quotes real `night-shift-2` lines (05:31 IST start at `--parallel 4`,
+  09:25 scout, 09:27 Tirion 80.7 s, baseline green, 3/3 killed, 09:28 SonarQube cloud gate OK on PR
+  #283, merge, 09:31 report 161 merged / 20 needs-human). Tirion tile: median author pass 44.3 s.
+- **Receipts**: 367 / 264 / 3/3 / 116 stat cards; comparison table shows the cloud column as
+  verified (264 PRs merged, gate OK on every merge, 6 h 40 m + 4 h unattended, resume at superstep
+  4); local artifact PR #101 kept only in the local-mode columns; queue caption updated with the
+  103-park breakdown; command + "What you get" panel updated.
+- **FAQ** gained "What happened to the other 103 units?" and "Did the shift really run for six hours
+  unattended?" → 8 disclosures (validate + e2e updated).
+- **Bench** stays on the real PR #1 mutant `mut-1de4b449c6` (confirmed in `runs-shift-1` events).
+- Docs synced from source: README (real numbers + adopt-on-repo guide + templates), VERIFICATION.md,
+  morning report sample (verbatim excerpt of `runs-shift-1/reports/night-shift-1.md`), PRD status
+  row, audit carries a historical-snapshot note.
+- Re-ran: `npm run build` (16 pages, 59 files, 1203 KB), `validate.py` **77/77**,
+  `e2e_check.py` **72/72**, `mosaic visual` on the changed routes.
+
+## 6. Re-run everything
 
 ```bash
 cd /opt/data/night-proof/fleet/site

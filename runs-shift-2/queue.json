@@ -1,0 +1,4613 @@
+[
+  {
+    "unitId": "np-src-strings-anagram-L16-L26",
+    "file": "src/strings/anagram.ts",
+    "symbol": "src/strings/anagram.ts",
+    "startLine": 16,
+    "endLine": 26,
+    "uncoveredLines": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "srcHash": "820da465fd37ef1e"
+  },
+  {
+    "unitId": "np-src-collections-groupby-L19-L28",
+    "file": "src/collections/groupBy.ts",
+    "symbol": "src/collections/groupBy.ts",
+    "startLine": 19,
+    "endLine": 28,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "srcHash": "5c5c897e386b6861"
+  },
+  {
+    "unitId": "np-src-validators-ipv4-L26-L34",
+    "file": "src/validators/ipv4.ts",
+    "symbol": "src/validators/ipv4.ts",
+    "startLine": 26,
+    "endLine": 34,
+    "uncoveredLines": [
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34
+    ],
+    "srcHash": "db6ba141e45d83ee"
+  },
+  {
+    "unitId": "np-src-collections-uniqueby-L15-L22",
+    "file": "src/collections/uniqueBy.ts",
+    "symbol": "src/collections/uniqueBy.ts",
+    "startLine": 15,
+    "endLine": 22,
+    "uncoveredLines": [
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "c06f94ac8263c545"
+  },
+  {
+    "unitId": "np-src-encoding-checksum-L8-L15",
+    "file": "src/encoding/checksum.ts",
+    "symbol": "src/encoding/checksum.ts",
+    "startLine": 8,
+    "endLine": 15,
+    "uncoveredLines": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "srcHash": "83a26858d64babd2"
+  },
+  {
+    "unitId": "np-src-strings-palindrome-L11-L18",
+    "file": "src/strings/palindrome.ts",
+    "symbol": "src/strings/palindrome.ts",
+    "startLine": 11,
+    "endLine": 18,
+    "uncoveredLines": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "srcHash": "9acf4aa469947fde"
+  },
+  {
+    "unitId": "np-src-strings-words-L8-L15",
+    "file": "src/strings/words.ts",
+    "symbol": "src/strings/words.ts",
+    "startLine": 8,
+    "endLine": 15,
+    "uncoveredLines": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "srcHash": "f6735e78ac39c0f3"
+  },
+  {
+    "unitId": "np-src-math-factorial-L17-L23",
+    "file": "src/math/factorial.ts",
+    "symbol": "src/math/factorial.ts",
+    "startLine": 17,
+    "endLine": 23,
+    "uncoveredLines": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "srcHash": "e0b4c46c2f0a640b"
+  },
+  {
+    "unitId": "np-src-math-gcdlcm-L29-L35",
+    "file": "src/math/gcdLcm.ts",
+    "symbol": "src/math/gcdLcm.ts",
+    "startLine": 29,
+    "endLine": 35,
+    "uncoveredLines": [
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35
+    ],
+    "srcHash": "3de066e4b15a1226"
+  },
+  {
+    "unitId": "np-src-strings-whitespace-L17-L23",
+    "file": "src/strings/whitespace.ts",
+    "symbol": "src/strings/whitespace.ts",
+    "startLine": 17,
+    "endLine": 23,
+    "uncoveredLines": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "srcHash": "6261e33ade5db4bd"
+  },
+  {
+    "unitId": "np-src-collections-flatten-L11-L16",
+    "file": "src/collections/flatten.ts",
+    "symbol": "src/collections/flatten.ts",
+    "startLine": 11,
+    "endLine": 16,
+    "uncoveredLines": [
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "srcHash": "d7f5434586fb64ad"
+  },
+  {
+    "unitId": "np-src-collections-zip-L9-L14",
+    "file": "src/collections/zip.ts",
+    "symbol": "src/collections/zip.ts",
+    "startLine": 9,
+    "endLine": 14,
+    "uncoveredLines": [
+      9,
+      10,
+      11,
+      12,
+      13,
+      14
+    ],
+    "srcHash": "826d20aebde8d13f"
+  },
+  {
+    "unitId": "np-src-dates-age-L23-L28",
+    "file": "src/dates/age.ts",
+    "symbol": "src/dates/age.ts",
+    "startLine": 23,
+    "endLine": 28,
+    "uncoveredLines": [
+      23,
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "srcHash": "df7418f97999dfd8"
+  },
+  {
+    "unitId": "np-src-dates-dateclamp-L8-L13",
+    "file": "src/dates/dateClamp.ts",
+    "symbol": "src/dates/dateClamp.ts",
+    "startLine": 8,
+    "endLine": 13,
+    "uncoveredLines": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "srcHash": "c01ec05673e4a502"
+  },
+  {
+    "unitId": "np-src-dates-dateclamp-L17-L22",
+    "file": "src/dates/dateClamp.ts",
+    "symbol": "src/dates/dateClamp.ts",
+    "startLine": 17,
+    "endLine": 22,
+    "uncoveredLines": [
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "c427691ff775e17e"
+  },
+  {
+    "unitId": "np-src-dates-timezoneoffset-L10-L15",
+    "file": "src/dates/timezoneOffset.ts",
+    "symbol": "src/dates/timezoneOffset.ts",
+    "startLine": 10,
+    "endLine": 15,
+    "uncoveredLines": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "srcHash": "f39c870450091aa1"
+  },
+  {
+    "unitId": "np-src-encoding-morse-L13-L18",
+    "file": "src/encoding/morse.ts",
+    "symbol": "src/encoding/morse.ts",
+    "startLine": 13,
+    "endLine": 18,
+    "uncoveredLines": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "srcHash": "dd3f1277c1e14da5"
+  },
+  {
+    "unitId": "np-src-encoding-runlength-L18-L23",
+    "file": "src/encoding/runLength.ts",
+    "symbol": "src/encoding/runLength.ts",
+    "startLine": 18,
+    "endLine": 23,
+    "uncoveredLines": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "srcHash": "892dea5f7a4b1faf"
+  },
+  {
+    "unitId": "np-src-formatters-numbergroup-L13-L18",
+    "file": "src/formatters/numberGroup.ts",
+    "symbol": "src/formatters/numberGroup.ts",
+    "startLine": 13,
+    "endLine": 18,
+    "uncoveredLines": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "srcHash": "dd5a36107b592dd8"
+  },
+  {
+    "unitId": "np-src-formatters-relativetime-L10-L15",
+    "file": "src/formatters/relativeTime.ts",
+    "symbol": "src/formatters/relativeTime.ts",
+    "startLine": 10,
+    "endLine": 15,
+    "uncoveredLines": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "srcHash": "e25e79314dae4df4"
+  },
+  {
+    "unitId": "np-src-geometry-box-L20-L25",
+    "file": "src/geometry/box.ts",
+    "symbol": "src/geometry/box.ts",
+    "startLine": 20,
+    "endLine": 25,
+    "uncoveredLines": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "srcHash": "84d3b7a7fa4f2a3c"
+  },
+  {
+    "unitId": "np-src-parsers-boolstring-L18-L23",
+    "file": "src/parsers/boolString.ts",
+    "symbol": "src/parsers/boolString.ts",
+    "startLine": 18,
+    "endLine": 23,
+    "uncoveredLines": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "srcHash": "ec3971f72efef245"
+  },
+  {
+    "unitId": "np-src-parsers-versiontag-L24-L29",
+    "file": "src/parsers/versionTag.ts",
+    "symbol": "src/parsers/versionTag.ts",
+    "startLine": 24,
+    "endLine": 29,
+    "uncoveredLines": [
+      24,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "srcHash": "0c7f9bccd143df2f"
+  },
+  {
+    "unitId": "np-src-pricing-shipping-L6-L11",
+    "file": "src/pricing/shipping.ts",
+    "symbol": "src/pricing/shipping.ts",
+    "startLine": 6,
+    "endLine": 11,
+    "uncoveredLines": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "srcHash": "e19a7a4086bb5863"
+  },
+  {
+    "unitId": "np-src-strings-words-L25-L30",
+    "file": "src/strings/words.ts",
+    "symbol": "src/strings/words.ts",
+    "startLine": 25,
+    "endLine": 30,
+    "uncoveredLines": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "srcHash": "8d345d8d40191781"
+  },
+  {
+    "unitId": "np-src-validators-hostname-L20-L25",
+    "file": "src/validators/hostname.ts",
+    "symbol": "src/validators/hostname.ts",
+    "startLine": 20,
+    "endLine": 25,
+    "uncoveredLines": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "srcHash": "a106f17960f187c6"
+  },
+  {
+    "unitId": "np-src-validators-isodatestring-L20-L25",
+    "file": "src/validators/isoDateString.ts",
+    "symbol": "src/validators/isoDateString.ts",
+    "startLine": 20,
+    "endLine": 25,
+    "uncoveredLines": [
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "srcHash": "a225f175b90e2296"
+  },
+  {
+    "unitId": "np-src-validators-password-L6-L11",
+    "file": "src/validators/password.ts",
+    "symbol": "src/validators/password.ts",
+    "startLine": 6,
+    "endLine": 11,
+    "uncoveredLines": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "srcHash": "5f4281246ac55e76"
+  },
+  {
+    "unitId": "np-src-validators-password-L25-L30",
+    "file": "src/validators/password.ts",
+    "symbol": "src/validators/password.ts",
+    "startLine": 25,
+    "endLine": 30,
+    "uncoveredLines": [
+      25,
+      26,
+      27,
+      28,
+      29,
+      30
+    ],
+    "srcHash": "bf5e149bfa9f4e8b"
+  },
+  {
+    "unitId": "np-src-validators-port-L6-L11",
+    "file": "src/validators/port.ts",
+    "symbol": "src/validators/port.ts",
+    "startLine": 6,
+    "endLine": 11,
+    "uncoveredLines": [
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ],
+    "srcHash": "f3d93e88543b7156"
+  },
+  {
+    "unitId": "np-src-collections-stats-L11-L15",
+    "file": "src/collections/stats.ts",
+    "symbol": "src/collections/stats.ts",
+    "startLine": 11,
+    "endLine": 15,
+    "uncoveredLines": [
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "srcHash": "554336a722a0f46e"
+  },
+  {
+    "unitId": "np-src-dates-monthnames-L16-L20",
+    "file": "src/dates/monthNames.ts",
+    "symbol": "src/dates/monthNames.ts",
+    "startLine": 16,
+    "endLine": 20,
+    "uncoveredLines": [
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "srcHash": "fa10b42a77848052"
+  },
+  {
+    "unitId": "np-src-dates-timezoneoffset-L23-L27",
+    "file": "src/dates/timezoneOffset.ts",
+    "symbol": "src/dates/timezoneOffset.ts",
+    "startLine": 23,
+    "endLine": 27,
+    "uncoveredLines": [
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "srcHash": "de80cf890a71ac23"
+  },
+  {
+    "unitId": "np-src-encoding-checksum-L23-L27",
+    "file": "src/encoding/checksum.ts",
+    "symbol": "src/encoding/checksum.ts",
+    "startLine": 23,
+    "endLine": 27,
+    "uncoveredLines": [
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "srcHash": "9a7f72b58dd42c14"
+  },
+  {
+    "unitId": "np-src-encoding-rot13-L23-L27",
+    "file": "src/encoding/rot13.ts",
+    "symbol": "src/encoding/rot13.ts",
+    "startLine": 23,
+    "endLine": 27,
+    "uncoveredLines": [
+      23,
+      24,
+      25,
+      26,
+      27
+    ],
+    "srcHash": "c8d2f220d83e8df5"
+  },
+  {
+    "unitId": "np-src-formatters-accountmask-L22-L26",
+    "file": "src/formatters/accountMask.ts",
+    "symbol": "src/formatters/accountMask.ts",
+    "startLine": 22,
+    "endLine": 26,
+    "uncoveredLines": [
+      22,
+      23,
+      24,
+      25,
+      26
+    ],
+    "srcHash": "28769f82f39f80a3"
+  },
+  {
+    "unitId": "np-src-formatters-bytes-L15-L19",
+    "file": "src/formatters/bytes.ts",
+    "symbol": "src/formatters/bytes.ts",
+    "startLine": 15,
+    "endLine": 19,
+    "uncoveredLines": [
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "srcHash": "f0d3d959e7872dac"
+  },
+  {
+    "unitId": "np-src-formatters-initialsname-L24-L28",
+    "file": "src/formatters/initialsName.ts",
+    "symbol": "src/formatters/initialsName.ts",
+    "startLine": 24,
+    "endLine": 28,
+    "uncoveredLines": [
+      24,
+      25,
+      26,
+      27,
+      28
+    ],
+    "srcHash": "0de21f121ecff8d6"
+  },
+  {
+    "unitId": "np-src-formatters-percent-L28-L32",
+    "file": "src/formatters/percent.ts",
+    "symbol": "src/formatters/percent.ts",
+    "startLine": 28,
+    "endLine": 32,
+    "uncoveredLines": [
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "srcHash": "ef67ad6ca8bfc48d"
+  },
+  {
+    "unitId": "np-src-formatters-phone-L8-L12",
+    "file": "src/formatters/phone.ts",
+    "symbol": "src/formatters/phone.ts",
+    "startLine": 8,
+    "endLine": 12,
+    "uncoveredLines": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "srcHash": "30d2a432d195145a"
+  },
+  {
+    "unitId": "np-src-geometry-cylinder-L12-L16",
+    "file": "src/geometry/cylinder.ts",
+    "symbol": "src/geometry/cylinder.ts",
+    "startLine": 12,
+    "endLine": 16,
+    "uncoveredLines": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "srcHash": "dfd32cc7f5261753"
+  },
+  {
+    "unitId": "np-src-geometry-triangle-L16-L20",
+    "file": "src/geometry/triangle.ts",
+    "symbol": "src/geometry/triangle.ts",
+    "startLine": 16,
+    "endLine": 20,
+    "uncoveredLines": [
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "srcHash": "12178f020dcc49e5"
+  },
+  {
+    "unitId": "np-src-parsers-intlist-L35-L39",
+    "file": "src/parsers/intList.ts",
+    "symbol": "src/parsers/intList.ts",
+    "startLine": 35,
+    "endLine": 39,
+    "uncoveredLines": [
+      35,
+      36,
+      37,
+      38,
+      39
+    ],
+    "srcHash": "a150b419da481fb5"
+  },
+  {
+    "unitId": "np-src-pricing-couponstack-L12-L16",
+    "file": "src/pricing/couponStack.ts",
+    "symbol": "src/pricing/couponStack.ts",
+    "startLine": 12,
+    "endLine": 16,
+    "uncoveredLines": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "srcHash": "a1adb9f282492f07"
+  },
+  {
+    "unitId": "np-src-strings-caseconversions-L21-L25",
+    "file": "src/strings/caseConversions.ts",
+    "symbol": "src/strings/caseConversions.ts",
+    "startLine": 21,
+    "endLine": 25,
+    "uncoveredLines": [
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "srcHash": "6e4d2a66b289e91f"
+  },
+  {
+    "unitId": "np-src-strings-charstats-L12-L16",
+    "file": "src/strings/charStats.ts",
+    "symbol": "src/strings/charStats.ts",
+    "startLine": 12,
+    "endLine": 16,
+    "uncoveredLines": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "srcHash": "f28e8a61fea8734e"
+  },
+  {
+    "unitId": "np-src-strings-levenshtein-L27-L31",
+    "file": "src/strings/levenshtein.ts",
+    "symbol": "src/strings/levenshtein.ts",
+    "startLine": 27,
+    "endLine": 31,
+    "uncoveredLines": [
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "srcHash": "45940ffb97ee51af"
+  },
+  {
+    "unitId": "np-src-strings-wrap-L28-L32",
+    "file": "src/strings/wrap.ts",
+    "symbol": "src/strings/wrap.ts",
+    "startLine": 28,
+    "endLine": 32,
+    "uncoveredLines": [
+      28,
+      29,
+      30,
+      31,
+      32
+    ],
+    "srcHash": "c4886feb362a8af2"
+  },
+  {
+    "unitId": "np-src-urls-porturl-L17-L21",
+    "file": "src/urls/portUrl.ts",
+    "symbol": "src/urls/portUrl.ts",
+    "startLine": 17,
+    "endLine": 21,
+    "uncoveredLines": [
+      17,
+      18,
+      19,
+      20,
+      21
+    ],
+    "srcHash": "d11cc7a90cf5ec2c"
+  },
+  {
+    "unitId": "np-src-validators-hexcolor-L21-L25",
+    "file": "src/validators/hexColor.ts",
+    "symbol": "src/validators/hexColor.ts",
+    "startLine": 21,
+    "endLine": 25,
+    "uncoveredLines": [
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "srcHash": "0162f97f5abe5492"
+  },
+  {
+    "unitId": "np-src-validators-isbn10-L15-L19",
+    "file": "src/validators/isbn10.ts",
+    "symbol": "src/validators/isbn10.ts",
+    "startLine": 15,
+    "endLine": 19,
+    "uncoveredLines": [
+      15,
+      16,
+      17,
+      18,
+      19
+    ],
+    "srcHash": "6c34c7aefc5047d3"
+  },
+  {
+    "unitId": "np-src-validators-timeofday-L20-L24",
+    "file": "src/validators/timeOfDay.ts",
+    "symbol": "src/validators/timeOfDay.ts",
+    "startLine": 20,
+    "endLine": 24,
+    "uncoveredLines": [
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "srcHash": "0c10c1ae62c64abd"
+  },
+  {
+    "unitId": "np-src-validators-uuid-L19-L23",
+    "file": "src/validators/uuid.ts",
+    "symbol": "src/validators/uuid.ts",
+    "startLine": 19,
+    "endLine": 23,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22,
+      23
+    ],
+    "srcHash": "355152045ba5fc95"
+  },
+  {
+    "unitId": "np-src-validators-vin-L12-L16",
+    "file": "src/validators/vin.ts",
+    "symbol": "src/validators/vin.ts",
+    "startLine": 12,
+    "endLine": 16,
+    "uncoveredLines": [
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "srcHash": "93fb9b7e9996f792"
+  },
+  {
+    "unitId": "np-src-collections-stats-L19-L22",
+    "file": "src/collections/stats.ts",
+    "symbol": "src/collections/stats.ts",
+    "startLine": 19,
+    "endLine": 22,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "e1978bc728f5e9dd"
+  },
+  {
+    "unitId": "np-src-dates-dayofyear-L7-L10",
+    "file": "src/dates/dayOfYear.ts",
+    "symbol": "src/dates/dayOfYear.ts",
+    "startLine": 7,
+    "endLine": 10,
+    "uncoveredLines": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "srcHash": "0c7d9b28aed9b08f"
+  },
+  {
+    "unitId": "np-src-dates-rangeoverlap-L8-L11",
+    "file": "src/dates/rangeOverlap.ts",
+    "symbol": "src/dates/rangeOverlap.ts",
+    "startLine": 8,
+    "endLine": 11,
+    "uncoveredLines": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "srcHash": "8db49b2968557b4f"
+  },
+  {
+    "unitId": "np-src-encoding-hexencoding-L8-L11",
+    "file": "src/encoding/hexEncoding.ts",
+    "symbol": "src/encoding/hexEncoding.ts",
+    "startLine": 8,
+    "endLine": 11,
+    "uncoveredLines": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "srcHash": "f404af242b90c078"
+  },
+  {
+    "unitId": "np-src-encoding-htmlentities-L24-L27",
+    "file": "src/encoding/htmlEntities.ts",
+    "symbol": "src/encoding/htmlEntities.ts",
+    "startLine": 24,
+    "endLine": 27,
+    "uncoveredLines": [
+      24,
+      25,
+      26,
+      27
+    ],
+    "srcHash": "715c26815202cec4"
+  },
+  {
+    "unitId": "np-src-formatters-ordinal-L15-L18",
+    "file": "src/formatters/ordinal.ts",
+    "symbol": "src/formatters/ordinal.ts",
+    "startLine": 15,
+    "endLine": 18,
+    "uncoveredLines": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "srcHash": "53ba540ed601e785"
+  },
+  {
+    "unitId": "np-src-formatters-pluralize-L19-L22",
+    "file": "src/formatters/pluralize.ts",
+    "symbol": "src/formatters/pluralize.ts",
+    "startLine": 19,
+    "endLine": 22,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "9483dd3b03712ce4"
+  },
+  {
+    "unitId": "np-src-formatters-roman-L37-L40",
+    "file": "src/formatters/roman.ts",
+    "symbol": "src/formatters/roman.ts",
+    "startLine": 37,
+    "endLine": 40,
+    "uncoveredLines": [
+      37,
+      38,
+      39,
+      40
+    ],
+    "srcHash": "921e4c42b46badfd"
+  },
+  {
+    "unitId": "np-src-geometry-point-L22-L25",
+    "file": "src/geometry/point.ts",
+    "symbol": "src/geometry/point.ts",
+    "startLine": 22,
+    "endLine": 25,
+    "uncoveredLines": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "srcHash": "598fa3d25b735205"
+  },
+  {
+    "unitId": "np-src-geometry-polygon-L26-L29",
+    "file": "src/geometry/polygon.ts",
+    "symbol": "src/geometry/polygon.ts",
+    "startLine": 26,
+    "endLine": 29,
+    "uncoveredLines": [
+      26,
+      27,
+      28,
+      29
+    ],
+    "srcHash": "a98148f7b588c87e"
+  },
+  {
+    "unitId": "np-src-geometry-polygon-L33-L36",
+    "file": "src/geometry/polygon.ts",
+    "symbol": "src/geometry/polygon.ts",
+    "startLine": 33,
+    "endLine": 36,
+    "uncoveredLines": [
+      33,
+      34,
+      35,
+      36
+    ],
+    "srcHash": "2a23b5471f818a79"
+  },
+  {
+    "unitId": "np-src-geometry-vector-L26-L29",
+    "file": "src/geometry/vector.ts",
+    "symbol": "src/geometry/vector.ts",
+    "startLine": 26,
+    "endLine": 29,
+    "uncoveredLines": [
+      26,
+      27,
+      28,
+      29
+    ],
+    "srcHash": "32b817bc12e40814"
+  },
+  {
+    "unitId": "np-src-math-averages-L23-L26",
+    "file": "src/math/averages.ts",
+    "symbol": "src/math/averages.ts",
+    "startLine": 23,
+    "endLine": 26,
+    "uncoveredLines": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "srcHash": "6b6ae3e70472c7ee"
+  },
+  {
+    "unitId": "np-src-math-averages-L30-L33",
+    "file": "src/math/averages.ts",
+    "symbol": "src/math/averages.ts",
+    "startLine": 30,
+    "endLine": 33,
+    "uncoveredLines": [
+      30,
+      31,
+      32,
+      33
+    ],
+    "srcHash": "01eda9f58403247c"
+  },
+  {
+    "unitId": "np-src-math-clampmath-L17-L20",
+    "file": "src/math/clampMath.ts",
+    "symbol": "src/math/clampMath.ts",
+    "startLine": 17,
+    "endLine": 20,
+    "uncoveredLines": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "srcHash": "9705dbd38a96b9ed"
+  },
+  {
+    "unitId": "np-src-math-gcdlcm-L22-L25",
+    "file": "src/math/gcdLcm.ts",
+    "symbol": "src/math/gcdLcm.ts",
+    "startLine": 22,
+    "endLine": 25,
+    "uncoveredLines": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "srcHash": "82d3f2de64b8f16e"
+  },
+  {
+    "unitId": "np-src-math-primes-L16-L19",
+    "file": "src/math/primes.ts",
+    "symbol": "src/math/primes.ts",
+    "startLine": 16,
+    "endLine": 19,
+    "uncoveredLines": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "srcHash": "cdce90a6a702428f"
+  },
+  {
+    "unitId": "np-src-parsers-keyvalue-L18-L21",
+    "file": "src/parsers/keyValue.ts",
+    "symbol": "src/parsers/keyValue.ts",
+    "startLine": 18,
+    "endLine": 21,
+    "uncoveredLines": [
+      18,
+      19,
+      20,
+      21
+    ],
+    "srcHash": "d8e46f26c099659c"
+  },
+  {
+    "unitId": "np-src-parsers-query-L20-L23",
+    "file": "src/parsers/query.ts",
+    "symbol": "src/parsers/query.ts",
+    "startLine": 20,
+    "endLine": 23,
+    "uncoveredLines": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "srcHash": "974e9464b49bf202"
+  },
+  {
+    "unitId": "np-src-pricing-bundleprice-L16-L19",
+    "file": "src/pricing/bundlePrice.ts",
+    "symbol": "src/pricing/bundlePrice.ts",
+    "startLine": 16,
+    "endLine": 19,
+    "uncoveredLines": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "srcHash": "633cc43cf8ed700e"
+  },
+  {
+    "unitId": "np-src-pricing-discount-L19-L22",
+    "file": "src/pricing/discount.ts",
+    "symbol": "src/pricing/discount.ts",
+    "startLine": 19,
+    "endLine": 22,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "c8af615a16b81c01"
+  },
+  {
+    "unitId": "np-src-pricing-installments-L20-L23",
+    "file": "src/pricing/installments.ts",
+    "symbol": "src/pricing/installments.ts",
+    "startLine": 20,
+    "endLine": 23,
+    "uncoveredLines": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "srcHash": "1819198aeec4929d"
+  },
+  {
+    "unitId": "np-src-pricing-invoicetotals-L14-L17",
+    "file": "src/pricing/invoiceTotals.ts",
+    "symbol": "src/pricing/invoiceTotals.ts",
+    "startLine": 14,
+    "endLine": 17,
+    "uncoveredLines": [
+      14,
+      15,
+      16,
+      17
+    ],
+    "srcHash": "0496136ea40e17d8"
+  },
+  {
+    "unitId": "np-src-pricing-latefee-L10-L13",
+    "file": "src/pricing/lateFee.ts",
+    "symbol": "src/pricing/lateFee.ts",
+    "startLine": 10,
+    "endLine": 13,
+    "uncoveredLines": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "srcHash": "eabf12e9d2cab1d2"
+  },
+  {
+    "unitId": "np-src-pricing-markup-L20-L23",
+    "file": "src/pricing/markup.ts",
+    "symbol": "src/pricing/markup.ts",
+    "startLine": 20,
+    "endLine": 23,
+    "uncoveredLines": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "srcHash": "ac671213b8ce03db"
+  },
+  {
+    "unitId": "np-src-pricing-membershiprate-L11-L14",
+    "file": "src/pricing/membershipRate.ts",
+    "symbol": "src/pricing/membershipRate.ts",
+    "startLine": 11,
+    "endLine": 14,
+    "uncoveredLines": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "srcHash": "326998920306889c"
+  },
+  {
+    "unitId": "np-src-pricing-prorate-L8-L11",
+    "file": "src/pricing/prorate.ts",
+    "symbol": "src/pricing/prorate.ts",
+    "startLine": 8,
+    "endLine": 11,
+    "uncoveredLines": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "srcHash": "63693e44f177d382"
+  },
+  {
+    "unitId": "np-src-pricing-refundpolicy-L8-L11",
+    "file": "src/pricing/refundPolicy.ts",
+    "symbol": "src/pricing/refundPolicy.ts",
+    "startLine": 8,
+    "endLine": 11,
+    "uncoveredLines": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "srcHash": "cab8e71b4ccea305"
+  },
+  {
+    "unitId": "np-src-pricing-volumetiers-L10-L13",
+    "file": "src/pricing/volumeTiers.ts",
+    "symbol": "src/pricing/volumeTiers.ts",
+    "startLine": 10,
+    "endLine": 13,
+    "uncoveredLines": [
+      10,
+      11,
+      12,
+      13
+    ],
+    "srcHash": "af7c7725931c8c11"
+  },
+  {
+    "unitId": "np-src-strings-slug-L11-L14",
+    "file": "src/strings/slug.ts",
+    "symbol": "src/strings/slug.ts",
+    "startLine": 11,
+    "endLine": 14,
+    "uncoveredLines": [
+      11,
+      12,
+      13,
+      14
+    ],
+    "srcHash": "0d330b9a3d864cd2"
+  },
+  {
+    "unitId": "np-src-units-distance-L19-L22",
+    "file": "src/units/distance.ts",
+    "symbol": "src/units/distance.ts",
+    "startLine": 19,
+    "endLine": 22,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "7440e69231a9fa25"
+  },
+  {
+    "unitId": "np-src-units-energy-L19-L22",
+    "file": "src/units/energy.ts",
+    "symbol": "src/units/energy.ts",
+    "startLine": 19,
+    "endLine": 22,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "13a280c3916266bc"
+  },
+  {
+    "unitId": "np-src-units-fuel-L21-L24",
+    "file": "src/units/fuel.ts",
+    "symbol": "src/units/fuel.ts",
+    "startLine": 21,
+    "endLine": 24,
+    "uncoveredLines": [
+      21,
+      22,
+      23,
+      24
+    ],
+    "srcHash": "ade99c2cd8f0727f"
+  },
+  {
+    "unitId": "np-src-units-length-L19-L22",
+    "file": "src/units/length.ts",
+    "symbol": "src/units/length.ts",
+    "startLine": 19,
+    "endLine": 22,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "717e5a588cbe8ed7"
+  },
+  {
+    "unitId": "np-src-units-pressure-L19-L22",
+    "file": "src/units/pressure.ts",
+    "symbol": "src/units/pressure.ts",
+    "startLine": 19,
+    "endLine": 22,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "07fbc978434200b5"
+  },
+  {
+    "unitId": "np-src-units-speed-L19-L22",
+    "file": "src/units/speed.ts",
+    "symbol": "src/units/speed.ts",
+    "startLine": 19,
+    "endLine": 22,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "eafc289e5d9b3c1b"
+  },
+  {
+    "unitId": "np-src-units-temperature-L17-L20",
+    "file": "src/units/temperature.ts",
+    "symbol": "src/units/temperature.ts",
+    "startLine": 17,
+    "endLine": 20,
+    "uncoveredLines": [
+      17,
+      18,
+      19,
+      20
+    ],
+    "srcHash": "8038c4bc90497a67"
+  },
+  {
+    "unitId": "np-src-units-weight-L19-L22",
+    "file": "src/units/weight.ts",
+    "symbol": "src/units/weight.ts",
+    "startLine": 19,
+    "endLine": 22,
+    "uncoveredLines": [
+      19,
+      20,
+      21,
+      22
+    ],
+    "srcHash": "1a3438bb464dff2f"
+  },
+  {
+    "unitId": "np-src-urls-hostfromurl-L15-L18",
+    "file": "src/urls/hostFromUrl.ts",
+    "symbol": "src/urls/hostFromUrl.ts",
+    "startLine": 15,
+    "endLine": 18,
+    "uncoveredLines": [
+      15,
+      16,
+      17,
+      18
+    ],
+    "srcHash": "c47bd73344a46ecc"
+  },
+  {
+    "unitId": "np-src-urls-protocolurl-L18-L21",
+    "file": "src/urls/protocolUrl.ts",
+    "symbol": "src/urls/protocolUrl.ts",
+    "startLine": 18,
+    "endLine": 21,
+    "uncoveredLines": [
+      18,
+      19,
+      20,
+      21
+    ],
+    "srcHash": "5e427b15733fa9ea"
+  },
+  {
+    "unitId": "np-src-urls-relativeurl-L13-L16",
+    "file": "src/urls/relativeUrl.ts",
+    "symbol": "src/urls/relativeUrl.ts",
+    "startLine": 13,
+    "endLine": 16,
+    "uncoveredLines": [
+      13,
+      14,
+      15,
+      16
+    ],
+    "srcHash": "c6dd6d86b995db5d"
+  },
+  {
+    "unitId": "np-src-validators-card-L30-L33",
+    "file": "src/validators/card.ts",
+    "symbol": "src/validators/card.ts",
+    "startLine": 30,
+    "endLine": 33,
+    "uncoveredLines": [
+      30,
+      31,
+      32,
+      33
+    ],
+    "srcHash": "25fbb1d3a68ab477"
+  },
+  {
+    "unitId": "np-src-validators-email-L8-L11",
+    "file": "src/validators/email.ts",
+    "symbol": "src/validators/email.ts",
+    "startLine": 8,
+    "endLine": 11,
+    "uncoveredLines": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "srcHash": "7f0c2677b1f86bb7"
+  },
+  {
+    "unitId": "np-src-validators-humidity-L16-L19",
+    "file": "src/validators/humidity.ts",
+    "symbol": "src/validators/humidity.ts",
+    "startLine": 16,
+    "endLine": 19,
+    "uncoveredLines": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "srcHash": "dd3f538870d0e1d5"
+  },
+  {
+    "unitId": "np-src-validators-humidity-L23-L26",
+    "file": "src/validators/humidity.ts",
+    "symbol": "src/validators/humidity.ts",
+    "startLine": 23,
+    "endLine": 26,
+    "uncoveredLines": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "srcHash": "4ee61d6525af309f"
+  },
+  {
+    "unitId": "np-src-validators-latitude-L16-L19",
+    "file": "src/validators/latitude.ts",
+    "symbol": "src/validators/latitude.ts",
+    "startLine": 16,
+    "endLine": 19,
+    "uncoveredLines": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "srcHash": "fd72abef6fe618d8"
+  },
+  {
+    "unitId": "np-src-validators-latitude-L23-L26",
+    "file": "src/validators/latitude.ts",
+    "symbol": "src/validators/latitude.ts",
+    "startLine": 23,
+    "endLine": 26,
+    "uncoveredLines": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "srcHash": "338785998625e4ec"
+  },
+  {
+    "unitId": "np-src-validators-longitude-L16-L19",
+    "file": "src/validators/longitude.ts",
+    "symbol": "src/validators/longitude.ts",
+    "startLine": 16,
+    "endLine": 19,
+    "uncoveredLines": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "srcHash": "42b4d77fd6579bb6"
+  },
+  {
+    "unitId": "np-src-validators-longitude-L23-L26",
+    "file": "src/validators/longitude.ts",
+    "symbol": "src/validators/longitude.ts",
+    "startLine": 23,
+    "endLine": 26,
+    "uncoveredLines": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "srcHash": "1cd2bf6dcb043093"
+  },
+  {
+    "unitId": "np-src-validators-macaddress-L20-L23",
+    "file": "src/validators/macAddress.ts",
+    "symbol": "src/validators/macAddress.ts",
+    "startLine": 20,
+    "endLine": 23,
+    "uncoveredLines": [
+      20,
+      21,
+      22,
+      23
+    ],
+    "srcHash": "0f80f1187d1811a5"
+  },
+  {
+    "unitId": "np-src-validators-opacity-L16-L19",
+    "file": "src/validators/opacity.ts",
+    "symbol": "src/validators/opacity.ts",
+    "startLine": 16,
+    "endLine": 19,
+    "uncoveredLines": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "srcHash": "77d88a77512f927e"
+  },
+  {
+    "unitId": "np-src-validators-opacity-L23-L26",
+    "file": "src/validators/opacity.ts",
+    "symbol": "src/validators/opacity.ts",
+    "startLine": 23,
+    "endLine": 26,
+    "uncoveredLines": [
+      23,
+      24,
+      25,
+      26
+    ],
+    "srcHash": "6aa0014dcd5f8d50"
+  },
+  {
+    "unitId": "np-src-validators-vin-L28-L31",
+    "file": "src/validators/vin.ts",
+    "symbol": "src/validators/vin.ts",
+    "startLine": 28,
+    "endLine": 31,
+    "uncoveredLines": [
+      28,
+      29,
+      30,
+      31
+    ],
+    "srcHash": "07c01a6de778f5d0"
+  },
+  {
+    "unitId": "np-src-collections-chunk-L15-L17",
+    "file": "src/collections/chunk.ts",
+    "symbol": "src/collections/chunk.ts",
+    "startLine": 15,
+    "endLine": 17,
+    "uncoveredLines": [
+      15,
+      16,
+      17
+    ],
+    "srcHash": "23b7245da3ba7998"
+  },
+  {
+    "unitId": "np-src-dates-addmonths-L9-L11",
+    "file": "src/dates/addMonths.ts",
+    "symbol": "src/dates/addMonths.ts",
+    "startLine": 9,
+    "endLine": 11,
+    "uncoveredLines": [
+      9,
+      10,
+      11
+    ],
+    "srcHash": "9accbf8e88f8a6e1"
+  },
+  {
+    "unitId": "np-src-dates-leap-L6-L8",
+    "file": "src/dates/leap.ts",
+    "symbol": "src/dates/leap.ts",
+    "startLine": 6,
+    "endLine": 8,
+    "uncoveredLines": [
+      6,
+      7,
+      8
+    ],
+    "srcHash": "077ae3a38b4abbec"
+  },
+  {
+    "unitId": "np-src-dates-weeknumber-L11-L13",
+    "file": "src/dates/weekNumber.ts",
+    "symbol": "src/dates/weekNumber.ts",
+    "startLine": 11,
+    "endLine": 13,
+    "uncoveredLines": [
+      11,
+      12,
+      13
+    ],
+    "srcHash": "dfb4eef283ea0e61"
+  },
+  {
+    "unitId": "np-src-dates-weekdayindex-L17-L19",
+    "file": "src/dates/weekdayIndex.ts",
+    "symbol": "src/dates/weekdayIndex.ts",
+    "startLine": 17,
+    "endLine": 19,
+    "uncoveredLines": [
+      17,
+      18,
+      19
+    ],
+    "srcHash": "472e03adb481c7df"
+  },
+  {
+    "unitId": "np-src-encoding-base64encoding-L15-L17",
+    "file": "src/encoding/base64Encoding.ts",
+    "symbol": "src/encoding/base64Encoding.ts",
+    "startLine": 15,
+    "endLine": 17,
+    "uncoveredLines": [
+      15,
+      16,
+      17
+    ],
+    "srcHash": "93e35978838f3f76"
+  },
+  {
+    "unitId": "np-src-encoding-leetspeak-L20-L22",
+    "file": "src/encoding/leetspeak.ts",
+    "symbol": "src/encoding/leetspeak.ts",
+    "startLine": 20,
+    "endLine": 22,
+    "uncoveredLines": [
+      20,
+      21,
+      22
+    ],
+    "srcHash": "83353c91491b6a17"
+  },
+  {
+    "unitId": "np-src-encoding-unicodeescape-L16-L18",
+    "file": "src/encoding/unicodeEscape.ts",
+    "symbol": "src/encoding/unicodeEscape.ts",
+    "startLine": 16,
+    "endLine": 18,
+    "uncoveredLines": [
+      16,
+      17,
+      18
+    ],
+    "srcHash": "f86049bc5670b8eb"
+  },
+  {
+    "unitId": "np-src-formatters-currency-L23-L25",
+    "file": "src/formatters/currency.ts",
+    "symbol": "src/formatters/currency.ts",
+    "startLine": 23,
+    "endLine": 25,
+    "uncoveredLines": [
+      23,
+      24,
+      25
+    ],
+    "srcHash": "3ca365ecf63a4c0e"
+  },
+  {
+    "unitId": "np-src-formatters-currency-L29-L31",
+    "file": "src/formatters/currency.ts",
+    "symbol": "src/formatters/currency.ts",
+    "startLine": 29,
+    "endLine": 31,
+    "uncoveredLines": [
+      29,
+      30,
+      31
+    ],
+    "srcHash": "2dc6d8be41b0a72f"
+  },
+  {
+    "unitId": "np-src-formatters-duration-L24-L26",
+    "file": "src/formatters/duration.ts",
+    "symbol": "src/formatters/duration.ts",
+    "startLine": 24,
+    "endLine": 26,
+    "uncoveredLines": [
+      24,
+      25,
+      26
+    ],
+    "srcHash": "cb076d7c04c4295b"
+  },
+  {
+    "unitId": "np-src-formatters-initialsname-L18-L20",
+    "file": "src/formatters/initialsName.ts",
+    "symbol": "src/formatters/initialsName.ts",
+    "startLine": 18,
+    "endLine": 20,
+    "uncoveredLines": [
+      18,
+      19,
+      20
+    ],
+    "srcHash": "730705182e5eee78"
+  },
+  {
+    "unitId": "np-src-formatters-listjoin-L9-L11",
+    "file": "src/formatters/listJoin.ts",
+    "symbol": "src/formatters/listJoin.ts",
+    "startLine": 9,
+    "endLine": 11,
+    "uncoveredLines": [
+      9,
+      10,
+      11
+    ],
+    "srcHash": "39cd156cdba7556e"
+  },
+  {
+    "unitId": "np-src-formatters-percent-L22-L24",
+    "file": "src/formatters/percent.ts",
+    "symbol": "src/formatters/percent.ts",
+    "startLine": 22,
+    "endLine": 24,
+    "uncoveredLines": [
+      22,
+      23,
+      24
+    ],
+    "srcHash": "239f15b3453e2ad8"
+  },
+  {
+    "unitId": "np-src-formatters-truncate-L25-L27",
+    "file": "src/formatters/truncate.ts",
+    "symbol": "src/formatters/truncate.ts",
+    "startLine": 25,
+    "endLine": 27,
+    "uncoveredLines": [
+      25,
+      26,
+      27
+    ],
+    "srcHash": "3e1150bfd6e05845"
+  },
+  {
+    "unitId": "np-src-geometry-cone-L12-L14",
+    "file": "src/geometry/cone.ts",
+    "symbol": "src/geometry/cone.ts",
+    "startLine": 12,
+    "endLine": 14,
+    "uncoveredLines": [
+      12,
+      13,
+      14
+    ],
+    "srcHash": "a2d14464cf97e668"
+  },
+  {
+    "unitId": "np-src-geometry-line-L18-L20",
+    "file": "src/geometry/line.ts",
+    "symbol": "src/geometry/line.ts",
+    "startLine": 18,
+    "endLine": 20,
+    "uncoveredLines": [
+      18,
+      19,
+      20
+    ],
+    "srcHash": "816ed0051a60f555"
+  },
+  {
+    "unitId": "np-src-geometry-line-L24-L26",
+    "file": "src/geometry/line.ts",
+    "symbol": "src/geometry/line.ts",
+    "startLine": 24,
+    "endLine": 26,
+    "uncoveredLines": [
+      24,
+      25,
+      26
+    ],
+    "srcHash": "a4551f8d5964313f"
+  },
+  {
+    "unitId": "np-src-geometry-triangle-L24-L26",
+    "file": "src/geometry/triangle.ts",
+    "symbol": "src/geometry/triangle.ts",
+    "startLine": 24,
+    "endLine": 26,
+    "uncoveredLines": [
+      24,
+      25,
+      26
+    ],
+    "srcHash": "c43df6e7b63b01d9"
+  },
+  {
+    "unitId": "np-src-geometry-vector-L16-L18",
+    "file": "src/geometry/vector.ts",
+    "symbol": "src/geometry/vector.ts",
+    "startLine": 16,
+    "endLine": 18,
+    "uncoveredLines": [
+      16,
+      17,
+      18
+    ],
+    "srcHash": "555f8df51a2bde1a"
+  },
+  {
+    "unitId": "np-src-math-interest-L14-L16",
+    "file": "src/math/interest.ts",
+    "symbol": "src/math/interest.ts",
+    "startLine": 14,
+    "endLine": 16,
+    "uncoveredLines": [
+      14,
+      15,
+      16
+    ],
+    "srcHash": "673e0e168a958a66"
+  },
+  {
+    "unitId": "np-src-math-lerp-L13-L15",
+    "file": "src/math/lerp.ts",
+    "symbol": "src/math/lerp.ts",
+    "startLine": 13,
+    "endLine": 15,
+    "uncoveredLines": [
+      13,
+      14,
+      15
+    ],
+    "srcHash": "e99ac5c2acdf84d1"
+  },
+  {
+    "unitId": "np-src-parsers-csv-L45-L47",
+    "file": "src/parsers/csv.ts",
+    "symbol": "src/parsers/csv.ts",
+    "startLine": 45,
+    "endLine": 47,
+    "uncoveredLines": [
+      45,
+      46,
+      47
+    ],
+    "srcHash": "117098e6381992f2"
+  },
+  {
+    "unitId": "np-src-parsers-envlines-L17-L19",
+    "file": "src/parsers/envLines.ts",
+    "symbol": "src/parsers/envLines.ts",
+    "startLine": 17,
+    "endLine": 19,
+    "uncoveredLines": [
+      17,
+      18,
+      19
+    ],
+    "srcHash": "896472c27c6162c7"
+  },
+  {
+    "unitId": "np-src-parsers-intlist-L29-L31",
+    "file": "src/parsers/intList.ts",
+    "symbol": "src/parsers/intList.ts",
+    "startLine": 29,
+    "endLine": 31,
+    "uncoveredLines": [
+      29,
+      30,
+      31
+    ],
+    "srcHash": "d8ee914c442f95c9"
+  },
+  {
+    "unitId": "np-src-parsers-query-L27-L29",
+    "file": "src/parsers/query.ts",
+    "symbol": "src/parsers/query.ts",
+    "startLine": 27,
+    "endLine": 29,
+    "uncoveredLines": [
+      27,
+      28,
+      29
+    ],
+    "srcHash": "de5477deaae1b002"
+  },
+  {
+    "unitId": "np-src-parsers-rangespec-L21-L23",
+    "file": "src/parsers/rangeSpec.ts",
+    "symbol": "src/parsers/rangeSpec.ts",
+    "startLine": 21,
+    "endLine": 23,
+    "uncoveredLines": [
+      21,
+      22,
+      23
+    ],
+    "srcHash": "d548f272f7905967"
+  },
+  {
+    "unitId": "np-src-parsers-semver-L28-L30",
+    "file": "src/parsers/semver.ts",
+    "symbol": "src/parsers/semver.ts",
+    "startLine": 28,
+    "endLine": 30,
+    "uncoveredLines": [
+      28,
+      29,
+      30
+    ],
+    "srcHash": "19c3e3acb0555fcb"
+  },
+  {
+    "unitId": "np-src-parsers-versiontag-L18-L20",
+    "file": "src/parsers/versionTag.ts",
+    "symbol": "src/parsers/versionTag.ts",
+    "startLine": 18,
+    "endLine": 20,
+    "uncoveredLines": [
+      18,
+      19,
+      20
+    ],
+    "srcHash": "426813ed44386c46"
+  },
+  {
+    "unitId": "np-src-pricing-prorate-L20-L22",
+    "file": "src/pricing/prorate.ts",
+    "symbol": "src/pricing/prorate.ts",
+    "startLine": 20,
+    "endLine": 22,
+    "uncoveredLines": [
+      20,
+      21,
+      22
+    ],
+    "srcHash": "e58f149f214c3718"
+  },
+  {
+    "unitId": "np-src-pricing-shippingzones-L10-L12",
+    "file": "src/pricing/shippingZones.ts",
+    "symbol": "src/pricing/shippingZones.ts",
+    "startLine": 10,
+    "endLine": 12,
+    "uncoveredLines": [
+      10,
+      11,
+      12
+    ],
+    "srcHash": "b028de45c852a6fb"
+  },
+  {
+    "unitId": "np-src-pricing-tax-L6-L8",
+    "file": "src/pricing/tax.ts",
+    "symbol": "src/pricing/tax.ts",
+    "startLine": 6,
+    "endLine": 8,
+    "uncoveredLines": [
+      6,
+      7,
+      8
+    ],
+    "srcHash": "041a689b6eca1368"
+  },
+  {
+    "unitId": "np-src-pricing-tax-L12-L14",
+    "file": "src/pricing/tax.ts",
+    "symbol": "src/pricing/tax.ts",
+    "startLine": 12,
+    "endLine": 14,
+    "uncoveredLines": [
+      12,
+      13,
+      14
+    ],
+    "srcHash": "dd40bdf81503dba3"
+  },
+  {
+    "unitId": "np-src-strings-abbreviate-L18-L20",
+    "file": "src/strings/abbreviate.ts",
+    "symbol": "src/strings/abbreviate.ts",
+    "startLine": 18,
+    "endLine": 20,
+    "uncoveredLines": [
+      18,
+      19,
+      20
+    ],
+    "srcHash": "29a265902d679d73"
+  },
+  {
+    "unitId": "np-src-strings-caseconversions-L15-L17",
+    "file": "src/strings/caseConversions.ts",
+    "symbol": "src/strings/caseConversions.ts",
+    "startLine": 15,
+    "endLine": 17,
+    "uncoveredLines": [
+      15,
+      16,
+      17
+    ],
+    "srcHash": "e11a11923d6de332"
+  },
+  {
+    "unitId": "np-src-strings-mask-L10-L12",
+    "file": "src/strings/mask.ts",
+    "symbol": "src/strings/mask.ts",
+    "startLine": 10,
+    "endLine": 12,
+    "uncoveredLines": [
+      10,
+      11,
+      12
+    ],
+    "srcHash": "221bce92ff734e1c"
+  },
+  {
+    "unitId": "np-src-strings-mask-L16-L18",
+    "file": "src/strings/mask.ts",
+    "symbol": "src/strings/mask.ts",
+    "startLine": 16,
+    "endLine": 18,
+    "uncoveredLines": [
+      16,
+      17,
+      18
+    ],
+    "srcHash": "cd1e9a7d45dea5b3"
+  },
+  {
+    "unitId": "np-src-strings-quote-L17-L19",
+    "file": "src/strings/quote.ts",
+    "symbol": "src/strings/quote.ts",
+    "startLine": 17,
+    "endLine": 19,
+    "uncoveredLines": [
+      17,
+      18,
+      19
+    ],
+    "srcHash": "29b782abe39b8499"
+  },
+  {
+    "unitId": "np-src-strings-words-L19-L21",
+    "file": "src/strings/words.ts",
+    "symbol": "src/strings/words.ts",
+    "startLine": 19,
+    "endLine": 21,
+    "uncoveredLines": [
+      19,
+      20,
+      21
+    ],
+    "srcHash": "5c0f88c8dd7b77bd"
+  },
+  {
+    "unitId": "np-src-strings-words-L34-L36",
+    "file": "src/strings/words.ts",
+    "symbol": "src/strings/words.ts",
+    "startLine": 34,
+    "endLine": 36,
+    "uncoveredLines": [
+      34,
+      35,
+      36
+    ],
+    "srcHash": "773523d6a972f314"
+  },
+  {
+    "unitId": "np-src-urls-joinurl-L19-L21",
+    "file": "src/urls/joinUrl.ts",
+    "symbol": "src/urls/joinUrl.ts",
+    "startLine": 19,
+    "endLine": 21,
+    "uncoveredLines": [
+      19,
+      20,
+      21
+    ],
+    "srcHash": "5457bf3c02954b74"
+  },
+  {
+    "unitId": "np-src-urls-protocolurl-L12-L14",
+    "file": "src/urls/protocolUrl.ts",
+    "symbol": "src/urls/protocolUrl.ts",
+    "startLine": 12,
+    "endLine": 14,
+    "uncoveredLines": [
+      12,
+      13,
+      14
+    ],
+    "srcHash": "31bdad93d81cb055"
+  },
+  {
+    "unitId": "np-src-urls-queryparams-L14-L16",
+    "file": "src/urls/queryParams.ts",
+    "symbol": "src/urls/queryParams.ts",
+    "startLine": 14,
+    "endLine": 16,
+    "uncoveredLines": [
+      14,
+      15,
+      16
+    ],
+    "srcHash": "5941d3d2db1ec2c6"
+  },
+  {
+    "unitId": "np-src-urls-urlextension-L14-L16",
+    "file": "src/urls/urlExtension.ts",
+    "symbol": "src/urls/urlExtension.ts",
+    "startLine": 14,
+    "endLine": 16,
+    "uncoveredLines": [
+      14,
+      15,
+      16
+    ],
+    "srcHash": "fed43e2ed5bd9346"
+  },
+  {
+    "unitId": "np-src-urls-urlpath-L20-L22",
+    "file": "src/urls/urlPath.ts",
+    "symbol": "src/urls/urlPath.ts",
+    "startLine": 20,
+    "endLine": 22,
+    "uncoveredLines": [
+      20,
+      21,
+      22
+    ],
+    "srcHash": "4eadf9f79e4bbcc0"
+  },
+  {
+    "unitId": "np-src-validators-email-L15-L17",
+    "file": "src/validators/email.ts",
+    "symbol": "src/validators/email.ts",
+    "startLine": 15,
+    "endLine": 17,
+    "uncoveredLines": [
+      15,
+      16,
+      17
+    ],
+    "srcHash": "d7c90680df7ad3ef"
+  },
+  {
+    "unitId": "np-src-validators-email-L21-L23",
+    "file": "src/validators/email.ts",
+    "symbol": "src/validators/email.ts",
+    "startLine": 21,
+    "endLine": 23,
+    "uncoveredLines": [
+      21,
+      22,
+      23
+    ],
+    "srcHash": "c2c7bdffd48a6e1f"
+  },
+  {
+    "unitId": "np-src-validators-email-L27-L29",
+    "file": "src/validators/email.ts",
+    "symbol": "src/validators/email.ts",
+    "startLine": 27,
+    "endLine": 29,
+    "uncoveredLines": [
+      27,
+      28,
+      29
+    ],
+    "srcHash": "66730f4503038839"
+  },
+  {
+    "unitId": "np-src-validators-macaddress-L27-L29",
+    "file": "src/validators/macAddress.ts",
+    "symbol": "src/validators/macAddress.ts",
+    "startLine": 27,
+    "endLine": 29,
+    "uncoveredLines": [
+      27,
+      28,
+      29
+    ],
+    "srcHash": "95ee477b9dc5e050"
+  },
+  {
+    "unitId": "np-src-validators-password-L19-L21",
+    "file": "src/validators/password.ts",
+    "symbol": "src/validators/password.ts",
+    "startLine": 19,
+    "endLine": 21,
+    "uncoveredLines": [
+      19,
+      20,
+      21
+    ],
+    "srcHash": "3633d6031f34775d"
+  },
+  {
+    "unitId": "np-src-validators-port-L15-L17",
+    "file": "src/validators/port.ts",
+    "symbol": "src/validators/port.ts",
+    "startLine": 15,
+    "endLine": 17,
+    "uncoveredLines": [
+      15,
+      16,
+      17
+    ],
+    "srcHash": "532c3ac7bc907abe"
+  },
+  {
+    "unitId": "np-src-validators-timeofday-L28-L30",
+    "file": "src/validators/timeOfDay.ts",
+    "symbol": "src/validators/timeOfDay.ts",
+    "startLine": 28,
+    "endLine": 30,
+    "uncoveredLines": [
+      28,
+      29,
+      30
+    ],
+    "srcHash": "aad9cd39e0ee6882"
+  },
+  {
+    "unitId": "np-src-collections-flatten-L20-L21",
+    "file": "src/collections/flatten.ts",
+    "symbol": "src/collections/flatten.ts",
+    "startLine": 20,
+    "endLine": 21,
+    "uncoveredLines": [
+      20,
+      21
+    ],
+    "srcHash": "bd32a17549c84492"
+  },
+  {
+    "unitId": "np-src-collections-partition-L17-L18",
+    "file": "src/collections/partition.ts",
+    "symbol": "src/collections/partition.ts",
+    "startLine": 17,
+    "endLine": 18,
+    "uncoveredLines": [
+      17,
+      18
+    ],
+    "srcHash": "9dc38cc7adf27a34"
+  },
+  {
+    "unitId": "np-src-collections-partition-L22-L23",
+    "file": "src/collections/partition.ts",
+    "symbol": "src/collections/partition.ts",
+    "startLine": 22,
+    "endLine": 23,
+    "uncoveredLines": [
+      22,
+      23
+    ],
+    "srcHash": "d7f58394b0120cbe"
+  },
+  {
+    "unitId": "np-src-collections-setops-L16-L17",
+    "file": "src/collections/setOps.ts",
+    "symbol": "src/collections/setOps.ts",
+    "startLine": 16,
+    "endLine": 17,
+    "uncoveredLines": [
+      16,
+      17
+    ],
+    "srcHash": "16d1a3ae406090bd"
+  },
+  {
+    "unitId": "np-src-collections-topn-L7-L8",
+    "file": "src/collections/topN.ts",
+    "symbol": "src/collections/topN.ts",
+    "startLine": 7,
+    "endLine": 8,
+    "uncoveredLines": [
+      7,
+      8
+    ],
+    "srcHash": "930f492161843d2b"
+  },
+  {
+    "unitId": "np-src-collections-topn-L17-L18",
+    "file": "src/collections/topN.ts",
+    "symbol": "src/collections/topN.ts",
+    "startLine": 17,
+    "endLine": 18,
+    "uncoveredLines": [
+      17,
+      18
+    ],
+    "srcHash": "8ea55f74cb231de0"
+  },
+  {
+    "unitId": "np-src-dates-leap-L16-L17",
+    "file": "src/dates/leap.ts",
+    "symbol": "src/dates/leap.ts",
+    "startLine": 16,
+    "endLine": 17,
+    "uncoveredLines": [
+      16,
+      17
+    ],
+    "srcHash": "bb9600a8c5c9d6e0"
+  },
+  {
+    "unitId": "np-src-dates-quarter-L18-L19",
+    "file": "src/dates/quarter.ts",
+    "symbol": "src/dates/quarter.ts",
+    "startLine": 18,
+    "endLine": 19,
+    "uncoveredLines": [
+      18,
+      19
+    ],
+    "srcHash": "573eea56669f5b68"
+  },
+  {
+    "unitId": "np-src-dates-weekday-L20-L21",
+    "file": "src/dates/weekday.ts",
+    "symbol": "src/dates/weekday.ts",
+    "startLine": 20,
+    "endLine": 21,
+    "uncoveredLines": [
+      20,
+      21
+    ],
+    "srcHash": "01ced9a254fe8abe"
+  },
+  {
+    "unitId": "np-src-dates-weekdayindex-L12-L13",
+    "file": "src/dates/weekdayIndex.ts",
+    "symbol": "src/dates/weekdayIndex.ts",
+    "startLine": 12,
+    "endLine": 13,
+    "uncoveredLines": [
+      12,
+      13
+    ],
+    "srcHash": "997716fe2c431204"
+  },
+  {
+    "unitId": "np-src-encoding-base64encoding-L21-L22",
+    "file": "src/encoding/base64Encoding.ts",
+    "symbol": "src/encoding/base64Encoding.ts",
+    "startLine": 21,
+    "endLine": 22,
+    "uncoveredLines": [
+      21,
+      22
+    ],
+    "srcHash": "786b7ecae342cf4e"
+  },
+  {
+    "unitId": "np-src-encoding-binarystring-L31-L32",
+    "file": "src/encoding/binaryString.ts",
+    "symbol": "src/encoding/binaryString.ts",
+    "startLine": 31,
+    "endLine": 32,
+    "uncoveredLines": [
+      31,
+      32
+    ],
+    "srcHash": "2e3f62f6ea167ab5"
+  },
+  {
+    "unitId": "np-src-formatters-bytes-L32-L33",
+    "file": "src/formatters/bytes.ts",
+    "symbol": "src/formatters/bytes.ts",
+    "startLine": 32,
+    "endLine": 33,
+    "uncoveredLines": [
+      32,
+      33
+    ],
+    "srcHash": "668a11819a5d6a51"
+  },
+  {
+    "unitId": "np-src-formatters-currency-L18-L19",
+    "file": "src/formatters/currency.ts",
+    "symbol": "src/formatters/currency.ts",
+    "startLine": 18,
+    "endLine": 19,
+    "uncoveredLines": [
+      18,
+      19
+    ],
+    "srcHash": "6149a958625911b4"
+  },
+  {
+    "unitId": "np-src-formatters-filepathlabel-L22-L23",
+    "file": "src/formatters/filePathLabel.ts",
+    "symbol": "src/formatters/filePathLabel.ts",
+    "startLine": 22,
+    "endLine": 23,
+    "uncoveredLines": [
+      22,
+      23
+    ],
+    "srcHash": "b5bf1ef95d70ac05"
+  },
+  {
+    "unitId": "np-src-formatters-pluralize-L14-L15",
+    "file": "src/formatters/pluralize.ts",
+    "symbol": "src/formatters/pluralize.ts",
+    "startLine": 14,
+    "endLine": 15,
+    "uncoveredLines": [
+      14,
+      15
+    ],
+    "srcHash": "94cfe837a94c95be"
+  },
+  {
+    "unitId": "np-src-geometry-cone-L22-L23",
+    "file": "src/geometry/cone.ts",
+    "symbol": "src/geometry/cone.ts",
+    "startLine": 22,
+    "endLine": 23,
+    "uncoveredLines": [
+      22,
+      23
+    ],
+    "srcHash": "b0dbcf79cc0daabb"
+  },
+  {
+    "unitId": "np-src-geometry-sphere-L16-L17",
+    "file": "src/geometry/sphere.ts",
+    "symbol": "src/geometry/sphere.ts",
+    "startLine": 16,
+    "endLine": 17,
+    "uncoveredLines": [
+      16,
+      17
+    ],
+    "srcHash": "d73049717581aac6"
+  },
+  {
+    "unitId": "np-src-geometry-sphere-L21-L22",
+    "file": "src/geometry/sphere.ts",
+    "symbol": "src/geometry/sphere.ts",
+    "startLine": 21,
+    "endLine": 22,
+    "uncoveredLines": [
+      21,
+      22
+    ],
+    "srcHash": "5c6cee7626d125aa"
+  },
+  {
+    "unitId": "np-src-math-circlemath-L16-L17",
+    "file": "src/math/circleMath.ts",
+    "symbol": "src/math/circleMath.ts",
+    "startLine": 16,
+    "endLine": 17,
+    "uncoveredLines": [
+      16,
+      17
+    ],
+    "srcHash": "0910e08e96a6a927"
+  },
+  {
+    "unitId": "np-src-math-interest-L20-L21",
+    "file": "src/math/interest.ts",
+    "symbol": "src/math/interest.ts",
+    "startLine": 20,
+    "endLine": 21,
+    "uncoveredLines": [
+      20,
+      21
+    ],
+    "srcHash": "38adfb940212bc9f"
+  },
+  {
+    "unitId": "np-src-math-roundingmath-L12-L13",
+    "file": "src/math/roundingMath.ts",
+    "symbol": "src/math/roundingMath.ts",
+    "startLine": 12,
+    "endLine": 13,
+    "uncoveredLines": [
+      12,
+      13
+    ],
+    "srcHash": "7314c1bcc83ae8b9"
+  },
+  {
+    "unitId": "np-src-math-roundingmath-L17-L18",
+    "file": "src/math/roundingMath.ts",
+    "symbol": "src/math/roundingMath.ts",
+    "startLine": 17,
+    "endLine": 18,
+    "uncoveredLines": [
+      17,
+      18
+    ],
+    "srcHash": "b1bc214d7f590fdb"
+  },
+  {
+    "unitId": "np-src-parsers-boolstring-L13-L14",
+    "file": "src/parsers/boolString.ts",
+    "symbol": "src/parsers/boolString.ts",
+    "startLine": 13,
+    "endLine": 14,
+    "uncoveredLines": [
+      13,
+      14
+    ],
+    "srcHash": "25d826b6b551d6c3"
+  },
+  {
+    "unitId": "np-src-parsers-colorcode-L20-L21",
+    "file": "src/parsers/colorCode.ts",
+    "symbol": "src/parsers/colorCode.ts",
+    "startLine": 20,
+    "endLine": 21,
+    "uncoveredLines": [
+      20,
+      21
+    ],
+    "srcHash": "5478f460f62e26dd"
+  },
+  {
+    "unitId": "np-src-parsers-inisections-L34-L35",
+    "file": "src/parsers/iniSections.ts",
+    "symbol": "src/parsers/iniSections.ts",
+    "startLine": 34,
+    "endLine": 35,
+    "uncoveredLines": [
+      34,
+      35
+    ],
+    "srcHash": "28e9113243f571dd"
+  },
+  {
+    "unitId": "np-src-pricing-prorate-L15-L16",
+    "file": "src/pricing/prorate.ts",
+    "symbol": "src/pricing/prorate.ts",
+    "startLine": 15,
+    "endLine": 16,
+    "uncoveredLines": [
+      15,
+      16
+    ],
+    "srcHash": "326226ac6447bc32"
+  },
+  {
+    "unitId": "np-src-pricing-round-L18-L19",
+    "file": "src/pricing/round.ts",
+    "symbol": "src/pricing/round.ts",
+    "startLine": 18,
+    "endLine": 19,
+    "uncoveredLines": [
+      18,
+      19
+    ],
+    "srcHash": "2f894f69848f7196"
+  },
+  {
+    "unitId": "np-src-pricing-round-L23-L24",
+    "file": "src/pricing/round.ts",
+    "symbol": "src/pricing/round.ts",
+    "startLine": 23,
+    "endLine": 24,
+    "uncoveredLines": [
+      23,
+      24
+    ],
+    "srcHash": "7314c1bcc83ae8b9"
+  },
+  {
+    "unitId": "np-src-pricing-tax-L22-L23",
+    "file": "src/pricing/tax.ts",
+    "symbol": "src/pricing/tax.ts",
+    "startLine": 22,
+    "endLine": 23,
+    "uncoveredLines": [
+      22,
+      23
+    ],
+    "srcHash": "b4df301dcab4b9e8"
+  },
+  {
+    "unitId": "np-src-strings-charstats-L20-L21",
+    "file": "src/strings/charStats.ts",
+    "symbol": "src/strings/charStats.ts",
+    "startLine": 20,
+    "endLine": 21,
+    "uncoveredLines": [
+      20,
+      21
+    ],
+    "srcHash": "f1173c5615d949bc"
+  },
+  {
+    "unitId": "np-src-strings-mask-L22-L23",
+    "file": "src/strings/mask.ts",
+    "symbol": "src/strings/mask.ts",
+    "startLine": 22,
+    "endLine": 23,
+    "uncoveredLines": [
+      22,
+      23
+    ],
+    "srcHash": "23582821782934a1"
+  },
+  {
+    "unitId": "np-src-strings-mask-L27-L28",
+    "file": "src/strings/mask.ts",
+    "symbol": "src/strings/mask.ts",
+    "startLine": 27,
+    "endLine": 28,
+    "uncoveredLines": [
+      27,
+      28
+    ],
+    "srcHash": "1b659628397153ff"
+  },
+  {
+    "unitId": "np-src-strings-whitespace-L27-L28",
+    "file": "src/strings/whitespace.ts",
+    "symbol": "src/strings/whitespace.ts",
+    "startLine": 27,
+    "endLine": 28,
+    "uncoveredLines": [
+      27,
+      28
+    ],
+    "srcHash": "88a64241ad0dd825"
+  },
+  {
+    "unitId": "np-src-units-angle-L19-L20",
+    "file": "src/units/angle.ts",
+    "symbol": "src/units/angle.ts",
+    "startLine": 19,
+    "endLine": 20,
+    "uncoveredLines": [
+      19,
+      20
+    ],
+    "srcHash": "0a5fb363aa6aa674"
+  },
+  {
+    "unitId": "np-src-units-datarate-L21-L22",
+    "file": "src/units/dataRate.ts",
+    "symbol": "src/units/dataRate.ts",
+    "startLine": 21,
+    "endLine": 22,
+    "uncoveredLines": [
+      21,
+      22
+    ],
+    "srcHash": "7bc8c5641d864b83"
+  },
+  {
+    "unitId": "np-src-urls-normalizeurl-L15-L16",
+    "file": "src/urls/normalizeUrl.ts",
+    "symbol": "src/urls/normalizeUrl.ts",
+    "startLine": 15,
+    "endLine": 16,
+    "uncoveredLines": [
+      15,
+      16
+    ],
+    "srcHash": "c44c34d63b05ce0c"
+  },
+  {
+    "unitId": "np-src-validators-card-L25-L26",
+    "file": "src/validators/card.ts",
+    "symbol": "src/validators/card.ts",
+    "startLine": 25,
+    "endLine": 26,
+    "uncoveredLines": [
+      25,
+      26
+    ],
+    "srcHash": "3bb56685aca69bab"
+  },
+  {
+    "unitId": "np-src-validators-hexcolor-L29-L30",
+    "file": "src/validators/hexColor.ts",
+    "symbol": "src/validators/hexColor.ts",
+    "startLine": 29,
+    "endLine": 30,
+    "uncoveredLines": [
+      29,
+      30
+    ],
+    "srcHash": "09eeea88d829cc00"
+  },
+  {
+    "unitId": "np-src-validators-hostname-L29-L30",
+    "file": "src/validators/hostname.ts",
+    "symbol": "src/validators/hostname.ts",
+    "startLine": 29,
+    "endLine": 30,
+    "uncoveredLines": [
+      29,
+      30
+    ],
+    "srcHash": "65b72502954f2f66"
+  },
+  {
+    "unitId": "np-src-validators-isbn10-L31-L32",
+    "file": "src/validators/isbn10.ts",
+    "symbol": "src/validators/isbn10.ts",
+    "startLine": 31,
+    "endLine": 32,
+    "uncoveredLines": [
+      31,
+      32
+    ],
+    "srcHash": "1b062813c700a3b7"
+  },
+  {
+    "unitId": "np-src-validators-uuid-L27-L28",
+    "file": "src/validators/uuid.ts",
+    "symbol": "src/validators/uuid.ts",
+    "startLine": 27,
+    "endLine": 28,
+    "uncoveredLines": [
+      27,
+      28
+    ],
+    "srcHash": "56e3d3327a94ec87"
+  },
+  {
+    "unitId": "np-src-collections-chunk-L21-L21",
+    "file": "src/collections/chunk.ts",
+    "symbol": "src/collections/chunk.ts",
+    "startLine": 21,
+    "endLine": 21,
+    "uncoveredLines": [
+      21
+    ],
+    "srcHash": "3ad5ccb25fc371c6"
+  },
+  {
+    "unitId": "np-src-collections-groupby-L32-L32",
+    "file": "src/collections/groupBy.ts",
+    "symbol": "src/collections/groupBy.ts",
+    "startLine": 32,
+    "endLine": 32,
+    "uncoveredLines": [
+      32
+    ],
+    "srcHash": "cf72d93e1638f75a"
+  },
+  {
+    "unitId": "np-src-collections-range-L16-L16",
+    "file": "src/collections/range.ts",
+    "symbol": "src/collections/range.ts",
+    "startLine": 16,
+    "endLine": 16,
+    "uncoveredLines": [
+      16
+    ],
+    "srcHash": "9fc6c0502d76268a"
+  },
+  {
+    "unitId": "np-src-collections-range-L20-L20",
+    "file": "src/collections/range.ts",
+    "symbol": "src/collections/range.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "6d8be8fdbebcffcc"
+  },
+  {
+    "unitId": "np-src-collections-setops-L12-L12",
+    "file": "src/collections/setOps.ts",
+    "symbol": "src/collections/setOps.ts",
+    "startLine": 12,
+    "endLine": 12,
+    "uncoveredLines": [
+      12
+    ],
+    "srcHash": "8fcf4e7bb43f6fde"
+  },
+  {
+    "unitId": "np-src-collections-uniqueby-L30-L30",
+    "file": "src/collections/uniqueBy.ts",
+    "symbol": "src/collections/uniqueBy.ts",
+    "startLine": 30,
+    "endLine": 30,
+    "uncoveredLines": [
+      30
+    ],
+    "srcHash": "d30a2994d1a00f1b"
+  },
+  {
+    "unitId": "np-src-collections-zip-L28-L28",
+    "file": "src/collections/zip.ts",
+    "symbol": "src/collections/zip.ts",
+    "startLine": 28,
+    "endLine": 28,
+    "uncoveredLines": [
+      28
+    ],
+    "srcHash": "beee1569af24e9a5"
+  },
+  {
+    "unitId": "np-src-dates-adddays-L6-L6",
+    "file": "src/dates/addDays.ts",
+    "symbol": "src/dates/addDays.ts",
+    "startLine": 6,
+    "endLine": 6,
+    "uncoveredLines": [
+      6
+    ],
+    "srcHash": "5431dd6013d9e319"
+  },
+  {
+    "unitId": "np-src-dates-adddays-L22-L22",
+    "file": "src/dates/addDays.ts",
+    "symbol": "src/dates/addDays.ts",
+    "startLine": 22,
+    "endLine": 22,
+    "uncoveredLines": [
+      22
+    ],
+    "srcHash": "df911d340d3223f4"
+  },
+  {
+    "unitId": "np-src-dates-addmonths-L15-L15",
+    "file": "src/dates/addMonths.ts",
+    "symbol": "src/dates/addMonths.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "6f5a1322d1158870"
+  },
+  {
+    "unitId": "np-src-dates-age-L19-L19",
+    "file": "src/dates/age.ts",
+    "symbol": "src/dates/age.ts",
+    "startLine": 19,
+    "endLine": 19,
+    "uncoveredLines": [
+      19
+    ],
+    "srcHash": "1ccaff6d9128cf5a"
+  },
+  {
+    "unitId": "np-src-dates-dayofyear-L14-L14",
+    "file": "src/dates/dayOfYear.ts",
+    "symbol": "src/dates/dayOfYear.ts",
+    "startLine": 14,
+    "endLine": 14,
+    "uncoveredLines": [
+      14
+    ],
+    "srcHash": "71b717b1622dc66d"
+  },
+  {
+    "unitId": "np-src-dates-leap-L12-L12",
+    "file": "src/dates/leap.ts",
+    "symbol": "src/dates/leap.ts",
+    "startLine": 12,
+    "endLine": 12,
+    "uncoveredLines": [
+      12
+    ],
+    "srcHash": "18e44b06d694381d"
+  },
+  {
+    "unitId": "np-src-dates-leap-L21-L21",
+    "file": "src/dates/leap.ts",
+    "symbol": "src/dates/leap.ts",
+    "startLine": 21,
+    "endLine": 21,
+    "uncoveredLines": [
+      21
+    ],
+    "srcHash": "9ce3cf4eb0bfbdeb"
+  },
+  {
+    "unitId": "np-src-dates-monthbounds-L15-L15",
+    "file": "src/dates/monthBounds.ts",
+    "symbol": "src/dates/monthBounds.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "1318ec0aa353c007"
+  },
+  {
+    "unitId": "np-src-dates-monthbounds-L19-L19",
+    "file": "src/dates/monthBounds.ts",
+    "symbol": "src/dates/monthBounds.ts",
+    "startLine": 19,
+    "endLine": 19,
+    "uncoveredLines": [
+      19
+    ],
+    "srcHash": "3527698baeb79029"
+  },
+  {
+    "unitId": "np-src-dates-monthnames-L11-L11",
+    "file": "src/dates/monthNames.ts",
+    "symbol": "src/dates/monthNames.ts",
+    "startLine": 11,
+    "endLine": 11,
+    "uncoveredLines": [
+      11
+    ],
+    "srcHash": "17529a687722fdca"
+  },
+  {
+    "unitId": "np-src-dates-monthnames-L24-L24",
+    "file": "src/dates/monthNames.ts",
+    "symbol": "src/dates/monthNames.ts",
+    "startLine": 24,
+    "endLine": 24,
+    "uncoveredLines": [
+      24
+    ],
+    "srcHash": "176253b173f40090"
+  },
+  {
+    "unitId": "np-src-dates-quarter-L14-L14",
+    "file": "src/dates/quarter.ts",
+    "symbol": "src/dates/quarter.ts",
+    "startLine": 14,
+    "endLine": 14,
+    "uncoveredLines": [
+      14
+    ],
+    "srcHash": "24d199fd358782e2"
+  },
+  {
+    "unitId": "np-src-dates-rangeoverlap-L15-L15",
+    "file": "src/dates/rangeOverlap.ts",
+    "symbol": "src/dates/rangeOverlap.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "397c9e5cbc908db4"
+  },
+  {
+    "unitId": "np-src-dates-timezoneoffset-L19-L19",
+    "file": "src/dates/timezoneOffset.ts",
+    "symbol": "src/dates/timezoneOffset.ts",
+    "startLine": 19,
+    "endLine": 19,
+    "uncoveredLines": [
+      19
+    ],
+    "srcHash": "6109be83506e88f2"
+  },
+  {
+    "unitId": "np-src-dates-weeknumber-L21-L21",
+    "file": "src/dates/weekNumber.ts",
+    "symbol": "src/dates/weekNumber.ts",
+    "startLine": 21,
+    "endLine": 21,
+    "uncoveredLines": [
+      21
+    ],
+    "srcHash": "a0b89d240303d5ed"
+  },
+  {
+    "unitId": "np-src-encoding-binarystring-L27-L27",
+    "file": "src/encoding/binaryString.ts",
+    "symbol": "src/encoding/binaryString.ts",
+    "startLine": 27,
+    "endLine": 27,
+    "uncoveredLines": [
+      27
+    ],
+    "srcHash": "f3c4fd38231e2a16"
+  },
+  {
+    "unitId": "np-src-encoding-hexencoding-L19-L19",
+    "file": "src/encoding/hexEncoding.ts",
+    "symbol": "src/encoding/hexEncoding.ts",
+    "startLine": 19,
+    "endLine": 19,
+    "uncoveredLines": [
+      19
+    ],
+    "srcHash": "5f2a6e66527adca1"
+  },
+  {
+    "unitId": "np-src-encoding-htmlentities-L20-L20",
+    "file": "src/encoding/htmlEntities.ts",
+    "symbol": "src/encoding/htmlEntities.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "e35072bdc28af2f4"
+  },
+  {
+    "unitId": "np-src-encoding-leetspeak-L26-L26",
+    "file": "src/encoding/leetspeak.ts",
+    "symbol": "src/encoding/leetspeak.ts",
+    "startLine": 26,
+    "endLine": 26,
+    "uncoveredLines": [
+      26
+    ],
+    "srcHash": "fdfd1226fc66c4b0"
+  },
+  {
+    "unitId": "np-src-encoding-morse-L26-L26",
+    "file": "src/encoding/morse.ts",
+    "symbol": "src/encoding/morse.ts",
+    "startLine": 26,
+    "endLine": 26,
+    "uncoveredLines": [
+      26
+    ],
+    "srcHash": "5c49b5fc925e31f5"
+  },
+  {
+    "unitId": "np-src-encoding-rot13-L19-L19",
+    "file": "src/encoding/rot13.ts",
+    "symbol": "src/encoding/rot13.ts",
+    "startLine": 19,
+    "endLine": 19,
+    "uncoveredLines": [
+      19
+    ],
+    "srcHash": "93eb10eadf432888"
+  },
+  {
+    "unitId": "np-src-encoding-runlength-L32-L32",
+    "file": "src/encoding/runLength.ts",
+    "symbol": "src/encoding/runLength.ts",
+    "startLine": 32,
+    "endLine": 32,
+    "uncoveredLines": [
+      32
+    ],
+    "srcHash": "ca27078a9d92c016"
+  },
+  {
+    "unitId": "np-src-encoding-unicodeescape-L22-L22",
+    "file": "src/encoding/unicodeEscape.ts",
+    "symbol": "src/encoding/unicodeEscape.ts",
+    "startLine": 22,
+    "endLine": 22,
+    "uncoveredLines": [
+      22
+    ],
+    "srcHash": "590e16e8095ba80f"
+  },
+  {
+    "unitId": "np-src-formatters-accountmask-L3-L3",
+    "file": "src/formatters/accountMask.ts",
+    "symbol": "src/formatters/accountMask.ts",
+    "startLine": 3,
+    "endLine": 3,
+    "uncoveredLines": [
+      3
+    ],
+    "srcHash": "c7f3620e85a7d487"
+  },
+  {
+    "unitId": "np-src-formatters-accountmask-L9-L9",
+    "file": "src/formatters/accountMask.ts",
+    "symbol": "src/formatters/accountMask.ts",
+    "startLine": 9,
+    "endLine": 9,
+    "uncoveredLines": [
+      9
+    ],
+    "srcHash": "88b4d2392e2b5503"
+  },
+  {
+    "unitId": "np-src-formatters-accountmask-L18-L18",
+    "file": "src/formatters/accountMask.ts",
+    "symbol": "src/formatters/accountMask.ts",
+    "startLine": 18,
+    "endLine": 18,
+    "uncoveredLines": [
+      18
+    ],
+    "srcHash": "6ef74b3c4dcdf025"
+  },
+  {
+    "unitId": "np-src-formatters-bytes-L37-L37",
+    "file": "src/formatters/bytes.ts",
+    "symbol": "src/formatters/bytes.ts",
+    "startLine": 37,
+    "endLine": 37,
+    "uncoveredLines": [
+      37
+    ],
+    "srcHash": "22488709cd3281c0"
+  },
+  {
+    "unitId": "np-src-formatters-filepathlabel-L27-L27",
+    "file": "src/formatters/filePathLabel.ts",
+    "symbol": "src/formatters/filePathLabel.ts",
+    "startLine": 27,
+    "endLine": 27,
+    "uncoveredLines": [
+      27
+    ],
+    "srcHash": "4d05853c244a964e"
+  },
+  {
+    "unitId": "np-src-formatters-initialsname-L9-L9",
+    "file": "src/formatters/initialsName.ts",
+    "symbol": "src/formatters/initialsName.ts",
+    "startLine": 9,
+    "endLine": 9,
+    "uncoveredLines": [
+      9
+    ],
+    "srcHash": "45554659c9e23649"
+  },
+  {
+    "unitId": "np-src-formatters-listjoin-L2-L2",
+    "file": "src/formatters/listJoin.ts",
+    "symbol": "src/formatters/listJoin.ts",
+    "startLine": 2,
+    "endLine": 2,
+    "uncoveredLines": [
+      2
+    ],
+    "srcHash": "8e564121999d4664"
+  },
+  {
+    "unitId": "np-src-formatters-listjoin-L16-L16",
+    "file": "src/formatters/listJoin.ts",
+    "symbol": "src/formatters/listJoin.ts",
+    "startLine": 16,
+    "endLine": 16,
+    "uncoveredLines": [
+      16
+    ],
+    "srcHash": "45554659c9e23649"
+  },
+  {
+    "unitId": "np-src-formatters-listjoin-L19-L19",
+    "file": "src/formatters/listJoin.ts",
+    "symbol": "src/formatters/listJoin.ts",
+    "startLine": 19,
+    "endLine": 19,
+    "uncoveredLines": [
+      19
+    ],
+    "srcHash": "b58a452387fbbcd8"
+  },
+  {
+    "unitId": "np-src-formatters-numbergroup-L23-L23",
+    "file": "src/formatters/numberGroup.ts",
+    "symbol": "src/formatters/numberGroup.ts",
+    "startLine": 23,
+    "endLine": 23,
+    "uncoveredLines": [
+      23
+    ],
+    "srcHash": "36c1cd1be1d4451c"
+  },
+  {
+    "unitId": "np-src-formatters-numbergroup-L32-L32",
+    "file": "src/formatters/numberGroup.ts",
+    "symbol": "src/formatters/numberGroup.ts",
+    "startLine": 32,
+    "endLine": 32,
+    "uncoveredLines": [
+      32
+    ],
+    "srcHash": "c2f2be571b8f0f06"
+  },
+  {
+    "unitId": "np-src-formatters-ordinal-L7-L7",
+    "file": "src/formatters/ordinal.ts",
+    "symbol": "src/formatters/ordinal.ts",
+    "startLine": 7,
+    "endLine": 7,
+    "uncoveredLines": [
+      7
+    ],
+    "srcHash": "1fb5faa5995e9883"
+  },
+  {
+    "unitId": "np-src-formatters-ordinal-L24-L24",
+    "file": "src/formatters/ordinal.ts",
+    "symbol": "src/formatters/ordinal.ts",
+    "startLine": 24,
+    "endLine": 24,
+    "uncoveredLines": [
+      24
+    ],
+    "srcHash": "36c1cd1be1d4451c"
+  },
+  {
+    "unitId": "np-src-formatters-ordinal-L30-L30",
+    "file": "src/formatters/ordinal.ts",
+    "symbol": "src/formatters/ordinal.ts",
+    "startLine": 30,
+    "endLine": 30,
+    "uncoveredLines": [
+      30
+    ],
+    "srcHash": "5c14242a5efa9520"
+  },
+  {
+    "unitId": "np-src-formatters-percent-L15-L15",
+    "file": "src/formatters/percent.ts",
+    "symbol": "src/formatters/percent.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "36c1cd1be1d4451c"
+  },
+  {
+    "unitId": "np-src-formatters-phone-L16-L16",
+    "file": "src/formatters/phone.ts",
+    "symbol": "src/formatters/phone.ts",
+    "startLine": 16,
+    "endLine": 16,
+    "uncoveredLines": [
+      16
+    ],
+    "srcHash": "9fc5ac90d62638cd"
+  },
+  {
+    "unitId": "np-src-formatters-pluralize-L3-L3",
+    "file": "src/formatters/pluralize.ts",
+    "symbol": "src/formatters/pluralize.ts",
+    "startLine": 3,
+    "endLine": 3,
+    "uncoveredLines": [
+      3
+    ],
+    "srcHash": "0487ec2d27b8935d"
+  },
+  {
+    "unitId": "np-src-formatters-pluralize-L26-L26",
+    "file": "src/formatters/pluralize.ts",
+    "symbol": "src/formatters/pluralize.ts",
+    "startLine": 26,
+    "endLine": 26,
+    "uncoveredLines": [
+      26
+    ],
+    "srcHash": "25d1e3d3082922e7"
+  },
+  {
+    "unitId": "np-src-formatters-relativetime-L4-L4",
+    "file": "src/formatters/relativeTime.ts",
+    "symbol": "src/formatters/relativeTime.ts",
+    "startLine": 4,
+    "endLine": 4,
+    "uncoveredLines": [
+      4
+    ],
+    "srcHash": "2f260bb8cebee825"
+  },
+  {
+    "unitId": "np-src-formatters-relativetime-L20-L20",
+    "file": "src/formatters/relativeTime.ts",
+    "symbol": "src/formatters/relativeTime.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "065324e11c01fe89"
+  },
+  {
+    "unitId": "np-src-formatters-relativetime-L27-L27",
+    "file": "src/formatters/relativeTime.ts",
+    "symbol": "src/formatters/relativeTime.ts",
+    "startLine": 27,
+    "endLine": 27,
+    "uncoveredLines": [
+      27
+    ],
+    "srcHash": "fc73db956e185d4a"
+  },
+  {
+    "unitId": "np-src-formatters-roman-L11-L11",
+    "file": "src/formatters/roman.ts",
+    "symbol": "src/formatters/roman.ts",
+    "startLine": 11,
+    "endLine": 11,
+    "uncoveredLines": [
+      11
+    ],
+    "srcHash": "39c2557b72579386"
+  },
+  {
+    "unitId": "np-src-formatters-roman-L44-L44",
+    "file": "src/formatters/roman.ts",
+    "symbol": "src/formatters/roman.ts",
+    "startLine": 44,
+    "endLine": 44,
+    "uncoveredLines": [
+      44
+    ],
+    "srcHash": "8895c8991c1f7741"
+  },
+  {
+    "unitId": "np-src-geometry-box-L7-L7",
+    "file": "src/geometry/box.ts",
+    "symbol": "src/geometry/box.ts",
+    "startLine": 7,
+    "endLine": 7,
+    "uncoveredLines": [
+      7
+    ],
+    "srcHash": "966587e6ff727835"
+  },
+  {
+    "unitId": "np-src-geometry-box-L16-L16",
+    "file": "src/geometry/box.ts",
+    "symbol": "src/geometry/box.ts",
+    "startLine": 16,
+    "endLine": 16,
+    "uncoveredLines": [
+      16
+    ],
+    "srcHash": "f38f806f00c335da"
+  },
+  {
+    "unitId": "np-src-geometry-box-L29-L29",
+    "file": "src/geometry/box.ts",
+    "symbol": "src/geometry/box.ts",
+    "startLine": 29,
+    "endLine": 29,
+    "uncoveredLines": [
+      29
+    ],
+    "srcHash": "a4ce5dc292fe3432"
+  },
+  {
+    "unitId": "np-src-geometry-cone-L18-L18",
+    "file": "src/geometry/cone.ts",
+    "symbol": "src/geometry/cone.ts",
+    "startLine": 18,
+    "endLine": 18,
+    "uncoveredLines": [
+      18
+    ],
+    "srcHash": "29180cb2cdddd69a"
+  },
+  {
+    "unitId": "np-src-geometry-cylinder-L20-L20",
+    "file": "src/geometry/cylinder.ts",
+    "symbol": "src/geometry/cylinder.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "92b2b911258d514f"
+  },
+  {
+    "unitId": "np-src-geometry-grid-L21-L21",
+    "file": "src/geometry/grid.ts",
+    "symbol": "src/geometry/grid.ts",
+    "startLine": 21,
+    "endLine": 21,
+    "uncoveredLines": [
+      21
+    ],
+    "srcHash": "c5ccd8392963b687"
+  },
+  {
+    "unitId": "np-src-geometry-grid-L25-L25",
+    "file": "src/geometry/grid.ts",
+    "symbol": "src/geometry/grid.ts",
+    "startLine": 25,
+    "endLine": 25,
+    "uncoveredLines": [
+      25
+    ],
+    "srcHash": "feaea954d30fcae5"
+  },
+  {
+    "unitId": "np-src-geometry-grid-L29-L29",
+    "file": "src/geometry/grid.ts",
+    "symbol": "src/geometry/grid.ts",
+    "startLine": 29,
+    "endLine": 29,
+    "uncoveredLines": [
+      29
+    ],
+    "srcHash": "f749217cb155e826"
+  },
+  {
+    "unitId": "np-src-geometry-point-L18-L18",
+    "file": "src/geometry/point.ts",
+    "symbol": "src/geometry/point.ts",
+    "startLine": 18,
+    "endLine": 18,
+    "uncoveredLines": [
+      18
+    ],
+    "srcHash": "115dabfc1ab04ee0"
+  },
+  {
+    "unitId": "np-src-geometry-point-L29-L29",
+    "file": "src/geometry/point.ts",
+    "symbol": "src/geometry/point.ts",
+    "startLine": 29,
+    "endLine": 29,
+    "uncoveredLines": [
+      29
+    ],
+    "srcHash": "740adab6448dd27c"
+  },
+  {
+    "unitId": "np-src-geometry-sphere-L12-L12",
+    "file": "src/geometry/sphere.ts",
+    "symbol": "src/geometry/sphere.ts",
+    "startLine": 12,
+    "endLine": 12,
+    "uncoveredLines": [
+      12
+    ],
+    "srcHash": "ff0e3e34df935720"
+  },
+  {
+    "unitId": "np-src-geometry-triangle-L12-L12",
+    "file": "src/geometry/triangle.ts",
+    "symbol": "src/geometry/triangle.ts",
+    "startLine": 12,
+    "endLine": 12,
+    "uncoveredLines": [
+      12
+    ],
+    "srcHash": "5b3e92e8bce52365"
+  },
+  {
+    "unitId": "np-src-geometry-vector-L22-L22",
+    "file": "src/geometry/vector.ts",
+    "symbol": "src/geometry/vector.ts",
+    "startLine": 22,
+    "endLine": 22,
+    "uncoveredLines": [
+      22
+    ],
+    "srcHash": "7765ba8a04af8945"
+  },
+  {
+    "unitId": "np-src-math-averages-L8-L8",
+    "file": "src/math/averages.ts",
+    "symbol": "src/math/averages.ts",
+    "startLine": 8,
+    "endLine": 8,
+    "uncoveredLines": [
+      8
+    ],
+    "srcHash": "36c1cd1be1d4451c"
+  },
+  {
+    "unitId": "np-src-math-averages-L17-L17",
+    "file": "src/math/averages.ts",
+    "symbol": "src/math/averages.ts",
+    "startLine": 17,
+    "endLine": 17,
+    "uncoveredLines": [
+      17
+    ],
+    "srcHash": "36c1cd1be1d4451c"
+  },
+  {
+    "unitId": "np-src-math-circlemath-L12-L12",
+    "file": "src/math/circleMath.ts",
+    "symbol": "src/math/circleMath.ts",
+    "startLine": 12,
+    "endLine": 12,
+    "uncoveredLines": [
+      12
+    ],
+    "srcHash": "e6b5fc17bbd9c50a"
+  },
+  {
+    "unitId": "np-src-math-clampmath-L13-L13",
+    "file": "src/math/clampMath.ts",
+    "symbol": "src/math/clampMath.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "93e5b43d0f0eff7b"
+  },
+  {
+    "unitId": "np-src-math-factorial-L11-L11",
+    "file": "src/math/factorial.ts",
+    "symbol": "src/math/factorial.ts",
+    "startLine": 11,
+    "endLine": 11,
+    "uncoveredLines": [
+      11
+    ],
+    "srcHash": "36c1cd1be1d4451c"
+  },
+  {
+    "unitId": "np-src-math-factorial-L27-L27",
+    "file": "src/math/factorial.ts",
+    "symbol": "src/math/factorial.ts",
+    "startLine": 27,
+    "endLine": 27,
+    "uncoveredLines": [
+      27
+    ],
+    "srcHash": "ebd5be7ba4baf744"
+  },
+  {
+    "unitId": "np-src-math-gcdlcm-L18-L18",
+    "file": "src/math/gcdLcm.ts",
+    "symbol": "src/math/gcdLcm.ts",
+    "startLine": 18,
+    "endLine": 18,
+    "uncoveredLines": [
+      18
+    ],
+    "srcHash": "21dec6f6ef91047c"
+  },
+  {
+    "unitId": "np-src-math-lerp-L19-L19",
+    "file": "src/math/lerp.ts",
+    "symbol": "src/math/lerp.ts",
+    "startLine": 19,
+    "endLine": 19,
+    "uncoveredLines": [
+      19
+    ],
+    "srcHash": "63c2c4bfe4d7fc8b"
+  },
+  {
+    "unitId": "np-src-math-primes-L23-L23",
+    "file": "src/math/primes.ts",
+    "symbol": "src/math/primes.ts",
+    "startLine": 23,
+    "endLine": 23,
+    "uncoveredLines": [
+      23
+    ],
+    "srcHash": "894c69b3eee3bba2"
+  },
+  {
+    "unitId": "np-src-math-rectmath-L12-L12",
+    "file": "src/math/rectMath.ts",
+    "symbol": "src/math/rectMath.ts",
+    "startLine": 12,
+    "endLine": 12,
+    "uncoveredLines": [
+      12
+    ],
+    "srcHash": "289020e5c07d7a66"
+  },
+  {
+    "unitId": "np-src-math-rectmath-L16-L16",
+    "file": "src/math/rectMath.ts",
+    "symbol": "src/math/rectMath.ts",
+    "startLine": 16,
+    "endLine": 16,
+    "uncoveredLines": [
+      16
+    ],
+    "srcHash": "e890f879abd8ad00"
+  },
+  {
+    "unitId": "np-src-math-roundingmath-L22-L22",
+    "file": "src/math/roundingMath.ts",
+    "symbol": "src/math/roundingMath.ts",
+    "startLine": 22,
+    "endLine": 22,
+    "uncoveredLines": [
+      22
+    ],
+    "srcHash": "c3ed3ab23f720b06"
+  },
+  {
+    "unitId": "np-src-parsers-colorcode-L14-L14",
+    "file": "src/parsers/colorCode.ts",
+    "symbol": "src/parsers/colorCode.ts",
+    "startLine": 14,
+    "endLine": 14,
+    "uncoveredLines": [
+      14
+    ],
+    "srcHash": "59121fbf2161c60a"
+  },
+  {
+    "unitId": "np-src-parsers-dimension-L14-L14",
+    "file": "src/parsers/dimension.ts",
+    "symbol": "src/parsers/dimension.ts",
+    "startLine": 14,
+    "endLine": 14,
+    "uncoveredLines": [
+      14
+    ],
+    "srcHash": "7fb2862d26d1ea92"
+  },
+  {
+    "unitId": "np-src-parsers-dimension-L20-L20",
+    "file": "src/parsers/dimension.ts",
+    "symbol": "src/parsers/dimension.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "f291dcfc5bd16430"
+  },
+  {
+    "unitId": "np-src-parsers-envlines-L32-L32",
+    "file": "src/parsers/envLines.ts",
+    "symbol": "src/parsers/envLines.ts",
+    "startLine": 32,
+    "endLine": 32,
+    "uncoveredLines": [
+      32
+    ],
+    "srcHash": "769985facfd0446b"
+  },
+  {
+    "unitId": "np-src-parsers-inisections-L13-L13",
+    "file": "src/parsers/iniSections.ts",
+    "symbol": "src/parsers/iniSections.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "1e803935c358d49f"
+  },
+  {
+    "unitId": "np-src-parsers-inisections-L28-L28",
+    "file": "src/parsers/iniSections.ts",
+    "symbol": "src/parsers/iniSections.ts",
+    "startLine": 28,
+    "endLine": 28,
+    "uncoveredLines": [
+      28
+    ],
+    "srcHash": "36c1cd1be1d4451c"
+  },
+  {
+    "unitId": "np-src-parsers-intlist-L18-L18",
+    "file": "src/parsers/intList.ts",
+    "symbol": "src/parsers/intList.ts",
+    "startLine": 18,
+    "endLine": 18,
+    "uncoveredLines": [
+      18
+    ],
+    "srcHash": "97b1ec34a413a317"
+  },
+  {
+    "unitId": "np-src-parsers-keyvalue-L26-L26",
+    "file": "src/parsers/keyValue.ts",
+    "symbol": "src/parsers/keyValue.ts",
+    "startLine": 26,
+    "endLine": 26,
+    "uncoveredLines": [
+      26
+    ],
+    "srcHash": "1777f0a4734454ed"
+  },
+  {
+    "unitId": "np-src-parsers-keyvalue-L31-L31",
+    "file": "src/parsers/keyValue.ts",
+    "symbol": "src/parsers/keyValue.ts",
+    "startLine": 31,
+    "endLine": 31,
+    "uncoveredLines": [
+      31
+    ],
+    "srcHash": "6422bcc55601211a"
+  },
+  {
+    "unitId": "np-src-parsers-pathparts-L14-L14",
+    "file": "src/parsers/pathParts.ts",
+    "symbol": "src/parsers/pathParts.ts",
+    "startLine": 14,
+    "endLine": 14,
+    "uncoveredLines": [
+      14
+    ],
+    "srcHash": "d44070c39e009016"
+  },
+  {
+    "unitId": "np-src-parsers-pathparts-L18-L18",
+    "file": "src/parsers/pathParts.ts",
+    "symbol": "src/parsers/pathParts.ts",
+    "startLine": 18,
+    "endLine": 18,
+    "uncoveredLines": [
+      18
+    ],
+    "srcHash": "de959e34df73d8b8"
+  },
+  {
+    "unitId": "np-src-parsers-rangespec-L15-L15",
+    "file": "src/parsers/rangeSpec.ts",
+    "symbol": "src/parsers/rangeSpec.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "54ac500c1eb63336"
+  },
+  {
+    "unitId": "np-src-parsers-semver-L24-L24",
+    "file": "src/parsers/semver.ts",
+    "symbol": "src/parsers/semver.ts",
+    "startLine": 24,
+    "endLine": 24,
+    "uncoveredLines": [
+      24
+    ],
+    "srcHash": "d64e492e8e3df984"
+  },
+  {
+    "unitId": "np-src-parsers-versiontag-L12-L12",
+    "file": "src/parsers/versionTag.ts",
+    "symbol": "src/parsers/versionTag.ts",
+    "startLine": 12,
+    "endLine": 12,
+    "uncoveredLines": [
+      12
+    ],
+    "srcHash": "54ac500c1eb63336"
+  },
+  {
+    "unitId": "np-src-pricing-bundleprice-L23-L23",
+    "file": "src/pricing/bundlePrice.ts",
+    "symbol": "src/pricing/bundlePrice.ts",
+    "startLine": 23,
+    "endLine": 23,
+    "uncoveredLines": [
+      23
+    ],
+    "srcHash": "9e956e1c2894baa0"
+  },
+  {
+    "unitId": "np-src-pricing-couponstack-L20-L20",
+    "file": "src/pricing/couponStack.ts",
+    "symbol": "src/pricing/couponStack.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "9eacff5ad30e96f2"
+  },
+  {
+    "unitId": "np-src-pricing-couponstack-L25-L25",
+    "file": "src/pricing/couponStack.ts",
+    "symbol": "src/pricing/couponStack.ts",
+    "startLine": 25,
+    "endLine": 25,
+    "uncoveredLines": [
+      25
+    ],
+    "srcHash": "d9a41bee6a4a1af7"
+  },
+  {
+    "unitId": "np-src-pricing-discount-L15-L15",
+    "file": "src/pricing/discount.ts",
+    "symbol": "src/pricing/discount.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "99cb40daf917dc1f"
+  },
+  {
+    "unitId": "np-src-pricing-installments-L27-L27",
+    "file": "src/pricing/installments.ts",
+    "symbol": "src/pricing/installments.ts",
+    "startLine": 27,
+    "endLine": 27,
+    "uncoveredLines": [
+      27
+    ],
+    "srcHash": "49f55320d03fe16a"
+  },
+  {
+    "unitId": "np-src-pricing-invoicetotals-L21-L21",
+    "file": "src/pricing/invoiceTotals.ts",
+    "symbol": "src/pricing/invoiceTotals.ts",
+    "startLine": 21,
+    "endLine": 21,
+    "uncoveredLines": [
+      21
+    ],
+    "srcHash": "243ebdb95cd8fd41"
+  },
+  {
+    "unitId": "np-src-pricing-invoicetotals-L26-L26",
+    "file": "src/pricing/invoiceTotals.ts",
+    "symbol": "src/pricing/invoiceTotals.ts",
+    "startLine": 26,
+    "endLine": 26,
+    "uncoveredLines": [
+      26
+    ],
+    "srcHash": "f291dcfc5bd16430"
+  },
+  {
+    "unitId": "np-src-pricing-latefee-L3-L3",
+    "file": "src/pricing/lateFee.ts",
+    "symbol": "src/pricing/lateFee.ts",
+    "startLine": 3,
+    "endLine": 3,
+    "uncoveredLines": [
+      3
+    ],
+    "srcHash": "f888b33cfc5326b9"
+  },
+  {
+    "unitId": "np-src-pricing-latefee-L17-L17",
+    "file": "src/pricing/lateFee.ts",
+    "symbol": "src/pricing/lateFee.ts",
+    "startLine": 17,
+    "endLine": 17,
+    "uncoveredLines": [
+      17
+    ],
+    "srcHash": "c4f698dd4ae18ad4"
+  },
+  {
+    "unitId": "np-src-pricing-latefee-L22-L22",
+    "file": "src/pricing/lateFee.ts",
+    "symbol": "src/pricing/lateFee.ts",
+    "startLine": 22,
+    "endLine": 22,
+    "uncoveredLines": [
+      22
+    ],
+    "srcHash": "f291dcfc5bd16430"
+  },
+  {
+    "unitId": "np-src-pricing-latefee-L24-L24",
+    "file": "src/pricing/lateFee.ts",
+    "symbol": "src/pricing/lateFee.ts",
+    "startLine": 24,
+    "endLine": 24,
+    "uncoveredLines": [
+      24
+    ],
+    "srcHash": "460299ea002f65d6"
+  },
+  {
+    "unitId": "np-src-pricing-markup-L14-L14",
+    "file": "src/pricing/markup.ts",
+    "symbol": "src/pricing/markup.ts",
+    "startLine": 14,
+    "endLine": 14,
+    "uncoveredLines": [
+      14
+    ],
+    "srcHash": "f291dcfc5bd16430"
+  },
+  {
+    "unitId": "np-src-pricing-markup-L27-L27",
+    "file": "src/pricing/markup.ts",
+    "symbol": "src/pricing/markup.ts",
+    "startLine": 27,
+    "endLine": 27,
+    "uncoveredLines": [
+      27
+    ],
+    "srcHash": "7251e9c77e607212"
+  },
+  {
+    "unitId": "np-src-pricing-membershiprate-L18-L18",
+    "file": "src/pricing/membershipRate.ts",
+    "symbol": "src/pricing/membershipRate.ts",
+    "startLine": 18,
+    "endLine": 18,
+    "uncoveredLines": [
+      18
+    ],
+    "srcHash": "15d1688ada28d3f9"
+  },
+  {
+    "unitId": "np-src-pricing-membershiprate-L23-L23",
+    "file": "src/pricing/membershipRate.ts",
+    "symbol": "src/pricing/membershipRate.ts",
+    "startLine": 23,
+    "endLine": 23,
+    "uncoveredLines": [
+      23
+    ],
+    "srcHash": "f291dcfc5bd16430"
+  },
+  {
+    "unitId": "np-src-pricing-prorate-L26-L26",
+    "file": "src/pricing/prorate.ts",
+    "symbol": "src/pricing/prorate.ts",
+    "startLine": 26,
+    "endLine": 26,
+    "uncoveredLines": [
+      26
+    ],
+    "srcHash": "11013f47538fa4a5"
+  },
+  {
+    "unitId": "np-src-pricing-refundpolicy-L15-L15",
+    "file": "src/pricing/refundPolicy.ts",
+    "symbol": "src/pricing/refundPolicy.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "5bf15e98ca382c6d"
+  },
+  {
+    "unitId": "np-src-pricing-refundpolicy-L20-L20",
+    "file": "src/pricing/refundPolicy.ts",
+    "symbol": "src/pricing/refundPolicy.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "f291dcfc5bd16430"
+  },
+  {
+    "unitId": "np-src-pricing-shippingzones-L16-L16",
+    "file": "src/pricing/shippingZones.ts",
+    "symbol": "src/pricing/shippingZones.ts",
+    "startLine": 16,
+    "endLine": 16,
+    "uncoveredLines": [
+      16
+    ],
+    "srcHash": "1465db9985d032c9"
+  },
+  {
+    "unitId": "np-src-pricing-shippingzones-L21-L21",
+    "file": "src/pricing/shippingZones.ts",
+    "symbol": "src/pricing/shippingZones.ts",
+    "startLine": 21,
+    "endLine": 21,
+    "uncoveredLines": [
+      21
+    ],
+    "srcHash": "59121fbf2161c60a"
+  },
+  {
+    "unitId": "np-src-pricing-tax-L18-L18",
+    "file": "src/pricing/tax.ts",
+    "symbol": "src/pricing/tax.ts",
+    "startLine": 18,
+    "endLine": 18,
+    "uncoveredLines": [
+      18
+    ],
+    "srcHash": "d307953590530f80"
+  },
+  {
+    "unitId": "np-src-pricing-volumetiers-L6-L6",
+    "file": "src/pricing/volumeTiers.ts",
+    "symbol": "src/pricing/volumeTiers.ts",
+    "startLine": 6,
+    "endLine": 6,
+    "uncoveredLines": [
+      6
+    ],
+    "srcHash": "01e5204848d57b3d"
+  },
+  {
+    "unitId": "np-src-pricing-volumetiers-L17-L17",
+    "file": "src/pricing/volumeTiers.ts",
+    "symbol": "src/pricing/volumeTiers.ts",
+    "startLine": 17,
+    "endLine": 17,
+    "uncoveredLines": [
+      17
+    ],
+    "srcHash": "b62a2db7b35dcb23"
+  },
+  {
+    "unitId": "np-src-pricing-volumetiers-L22-L22",
+    "file": "src/pricing/volumeTiers.ts",
+    "symbol": "src/pricing/volumeTiers.ts",
+    "startLine": 22,
+    "endLine": 22,
+    "uncoveredLines": [
+      22
+    ],
+    "srcHash": "f291dcfc5bd16430"
+  },
+  {
+    "unitId": "np-src-pricing-volumetiers-L24-L24",
+    "file": "src/pricing/volumeTiers.ts",
+    "symbol": "src/pricing/volumeTiers.ts",
+    "startLine": 24,
+    "endLine": 24,
+    "uncoveredLines": [
+      24
+    ],
+    "srcHash": "3d8eb3a7add97bd9"
+  },
+  {
+    "unitId": "np-src-strings-abbreviate-L24-L24",
+    "file": "src/strings/abbreviate.ts",
+    "symbol": "src/strings/abbreviate.ts",
+    "startLine": 24,
+    "endLine": 24,
+    "uncoveredLines": [
+      24
+    ],
+    "srcHash": "228ba262d3ba46bc"
+  },
+  {
+    "unitId": "np-src-strings-anagram-L30-L30",
+    "file": "src/strings/anagram.ts",
+    "symbol": "src/strings/anagram.ts",
+    "startLine": 30,
+    "endLine": 30,
+    "uncoveredLines": [
+      30
+    ],
+    "srcHash": "858d166721c78684"
+  },
+  {
+    "unitId": "np-src-strings-levenshtein-L23-L23",
+    "file": "src/strings/levenshtein.ts",
+    "symbol": "src/strings/levenshtein.ts",
+    "startLine": 23,
+    "endLine": 23,
+    "uncoveredLines": [
+      23
+    ],
+    "srcHash": "a5355014c915e20e"
+  },
+  {
+    "unitId": "np-src-strings-palindrome-L22-L22",
+    "file": "src/strings/palindrome.ts",
+    "symbol": "src/strings/palindrome.ts",
+    "startLine": 22,
+    "endLine": 22,
+    "uncoveredLines": [
+      22
+    ],
+    "srcHash": "ca859a62581d72ce"
+  },
+  {
+    "unitId": "np-src-strings-quote-L23-L23",
+    "file": "src/strings/quote.ts",
+    "symbol": "src/strings/quote.ts",
+    "startLine": 23,
+    "endLine": 23,
+    "uncoveredLines": [
+      23
+    ],
+    "srcHash": "610d471f727e8d9c"
+  },
+  {
+    "unitId": "np-src-strings-reverse-L10-L10",
+    "file": "src/strings/reverse.ts",
+    "symbol": "src/strings/reverse.ts",
+    "startLine": 10,
+    "endLine": 10,
+    "uncoveredLines": [
+      10
+    ],
+    "srcHash": "4df48491d0d01e29"
+  },
+  {
+    "unitId": "np-src-strings-reverse-L14-L14",
+    "file": "src/strings/reverse.ts",
+    "symbol": "src/strings/reverse.ts",
+    "startLine": 14,
+    "endLine": 14,
+    "uncoveredLines": [
+      14
+    ],
+    "srcHash": "244c9c3996660baa"
+  },
+  {
+    "unitId": "np-src-strings-slug-L18-L18",
+    "file": "src/strings/slug.ts",
+    "symbol": "src/strings/slug.ts",
+    "startLine": 18,
+    "endLine": 18,
+    "uncoveredLines": [
+      18
+    ],
+    "srcHash": "924f3ca28d9e3671"
+  },
+  {
+    "unitId": "np-src-strings-slug-L22-L22",
+    "file": "src/strings/slug.ts",
+    "symbol": "src/strings/slug.ts",
+    "startLine": 22,
+    "endLine": 22,
+    "uncoveredLines": [
+      22
+    ],
+    "srcHash": "75afb2d6a685026f"
+  },
+  {
+    "unitId": "np-src-strings-slug-L26-L26",
+    "file": "src/strings/slug.ts",
+    "symbol": "src/strings/slug.ts",
+    "startLine": 26,
+    "endLine": 26,
+    "uncoveredLines": [
+      26
+    ],
+    "srcHash": "a3ac7e7b0b610db2"
+  },
+  {
+    "unitId": "np-src-strings-wrap-L36-L36",
+    "file": "src/strings/wrap.ts",
+    "symbol": "src/strings/wrap.ts",
+    "startLine": 36,
+    "endLine": 36,
+    "uncoveredLines": [
+      36
+    ],
+    "srcHash": "c2d19abbe19920d0"
+  },
+  {
+    "unitId": "np-src-units-angle-L13-L13",
+    "file": "src/units/angle.ts",
+    "symbol": "src/units/angle.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "f146d1d60fdab7a6"
+  },
+  {
+    "unitId": "np-src-units-datarate-L13-L13",
+    "file": "src/units/dataRate.ts",
+    "symbol": "src/units/dataRate.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "f146d1d60fdab7a6"
+  },
+  {
+    "unitId": "np-src-units-datarate-L19-L19",
+    "file": "src/units/dataRate.ts",
+    "symbol": "src/units/dataRate.ts",
+    "startLine": 19,
+    "endLine": 19,
+    "uncoveredLines": [
+      19
+    ],
+    "srcHash": "bac6053201d9cea3"
+  },
+  {
+    "unitId": "np-src-units-distance-L13-L13",
+    "file": "src/units/distance.ts",
+    "symbol": "src/units/distance.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "f146d1d60fdab7a6"
+  },
+  {
+    "unitId": "np-src-units-energy-L13-L13",
+    "file": "src/units/energy.ts",
+    "symbol": "src/units/energy.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "f146d1d60fdab7a6"
+  },
+  {
+    "unitId": "np-src-units-fuel-L15-L15",
+    "file": "src/units/fuel.ts",
+    "symbol": "src/units/fuel.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "f146d1d60fdab7a6"
+  },
+  {
+    "unitId": "np-src-units-length-L13-L13",
+    "file": "src/units/length.ts",
+    "symbol": "src/units/length.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "f146d1d60fdab7a6"
+  },
+  {
+    "unitId": "np-src-units-pressure-L13-L13",
+    "file": "src/units/pressure.ts",
+    "symbol": "src/units/pressure.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "f146d1d60fdab7a6"
+  },
+  {
+    "unitId": "np-src-units-speed-L13-L13",
+    "file": "src/units/speed.ts",
+    "symbol": "src/units/speed.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "f146d1d60fdab7a6"
+  },
+  {
+    "unitId": "np-src-units-temperature-L11-L11",
+    "file": "src/units/temperature.ts",
+    "symbol": "src/units/temperature.ts",
+    "startLine": 11,
+    "endLine": 11,
+    "uncoveredLines": [
+      11
+    ],
+    "srcHash": "f146d1d60fdab7a6"
+  },
+  {
+    "unitId": "np-src-units-weight-L13-L13",
+    "file": "src/units/weight.ts",
+    "symbol": "src/units/weight.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "f146d1d60fdab7a6"
+  },
+  {
+    "unitId": "np-src-urls-hostfromurl-L22-L22",
+    "file": "src/urls/hostFromUrl.ts",
+    "symbol": "src/urls/hostFromUrl.ts",
+    "startLine": 22,
+    "endLine": 22,
+    "uncoveredLines": [
+      22
+    ],
+    "srcHash": "7203ad9d1df2580f"
+  },
+  {
+    "unitId": "np-src-urls-joinurl-L15-L15",
+    "file": "src/urls/joinUrl.ts",
+    "symbol": "src/urls/joinUrl.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "a1234b0d61b663a7"
+  },
+  {
+    "unitId": "np-src-urls-normalizeurl-L20-L20",
+    "file": "src/urls/normalizeUrl.ts",
+    "symbol": "src/urls/normalizeUrl.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "85033caf6222097f"
+  },
+  {
+    "unitId": "np-src-urls-porturl-L25-L25",
+    "file": "src/urls/portUrl.ts",
+    "symbol": "src/urls/portUrl.ts",
+    "startLine": 25,
+    "endLine": 25,
+    "uncoveredLines": [
+      25
+    ],
+    "srcHash": "6b6a3358bce2a398"
+  },
+  {
+    "unitId": "np-src-urls-queryparams-L20-L20",
+    "file": "src/urls/queryParams.ts",
+    "symbol": "src/urls/queryParams.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "34e186203d83bd1f"
+  },
+  {
+    "unitId": "np-src-urls-relativeurl-L20-L20",
+    "file": "src/urls/relativeUrl.ts",
+    "symbol": "src/urls/relativeUrl.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "222384b5a0c8e731"
+  },
+  {
+    "unitId": "np-src-urls-sanitizeurl-L19-L19",
+    "file": "src/urls/sanitizeUrl.ts",
+    "symbol": "src/urls/sanitizeUrl.ts",
+    "startLine": 19,
+    "endLine": 19,
+    "uncoveredLines": [
+      19
+    ],
+    "srcHash": "02d70fbeecdf94b3"
+  },
+  {
+    "unitId": "np-src-urls-urlextension-L20-L20",
+    "file": "src/urls/urlExtension.ts",
+    "symbol": "src/urls/urlExtension.ts",
+    "startLine": 20,
+    "endLine": 20,
+    "uncoveredLines": [
+      20
+    ],
+    "srcHash": "60bb2d6d1f0a1f61"
+  },
+  {
+    "unitId": "np-src-urls-urlpath-L16-L16",
+    "file": "src/urls/urlPath.ts",
+    "symbol": "src/urls/urlPath.ts",
+    "startLine": 16,
+    "endLine": 16,
+    "uncoveredLines": [
+      16
+    ],
+    "srcHash": "88be931abb41e210"
+  },
+  {
+    "unitId": "np-src-validators-card-L16-L16",
+    "file": "src/validators/card.ts",
+    "symbol": "src/validators/card.ts",
+    "startLine": 16,
+    "endLine": 16,
+    "uncoveredLines": [
+      16
+    ],
+    "srcHash": "a80f6fa92f30f9ce"
+  },
+  {
+    "unitId": "np-src-validators-hexcolor-L15-L15",
+    "file": "src/validators/hexColor.ts",
+    "symbol": "src/validators/hexColor.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "0c737ba58813c7b7"
+  },
+  {
+    "unitId": "np-src-validators-hostname-L14-L14",
+    "file": "src/validators/hostname.ts",
+    "symbol": "src/validators/hostname.ts",
+    "startLine": 14,
+    "endLine": 14,
+    "uncoveredLines": [
+      14
+    ],
+    "srcHash": "0c737ba58813c7b7"
+  },
+  {
+    "unitId": "np-src-validators-humidity-L30-L30",
+    "file": "src/validators/humidity.ts",
+    "symbol": "src/validators/humidity.ts",
+    "startLine": 30,
+    "endLine": 30,
+    "uncoveredLines": [
+      30
+    ],
+    "srcHash": "59d425816a49b129"
+  },
+  {
+    "unitId": "np-src-validators-isbn10-L3-L3",
+    "file": "src/validators/isbn10.ts",
+    "symbol": "src/validators/isbn10.ts",
+    "startLine": 3,
+    "endLine": 3,
+    "uncoveredLines": [
+      3
+    ],
+    "srcHash": "80cf7a031abda1b2"
+  },
+  {
+    "unitId": "np-src-validators-isbn10-L8-L8",
+    "file": "src/validators/isbn10.ts",
+    "symbol": "src/validators/isbn10.ts",
+    "startLine": 8,
+    "endLine": 8,
+    "uncoveredLines": [
+      8
+    ],
+    "srcHash": "418dd4e62c60df88"
+  },
+  {
+    "unitId": "np-src-validators-isbn10-L24-L24",
+    "file": "src/validators/isbn10.ts",
+    "symbol": "src/validators/isbn10.ts",
+    "startLine": 24,
+    "endLine": 24,
+    "uncoveredLines": [
+      24
+    ],
+    "srcHash": "1ffe8c1502e1870f"
+  },
+  {
+    "unitId": "np-src-validators-isodatestring-L13-L13",
+    "file": "src/validators/isoDateString.ts",
+    "symbol": "src/validators/isoDateString.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "0c737ba58813c7b7"
+  },
+  {
+    "unitId": "np-src-validators-isodatestring-L29-L29",
+    "file": "src/validators/isoDateString.ts",
+    "symbol": "src/validators/isoDateString.ts",
+    "startLine": 29,
+    "endLine": 29,
+    "uncoveredLines": [
+      29
+    ],
+    "srcHash": "7f7a5ab27514f882"
+  },
+  {
+    "unitId": "np-src-validators-latitude-L30-L30",
+    "file": "src/validators/latitude.ts",
+    "symbol": "src/validators/latitude.ts",
+    "startLine": 30,
+    "endLine": 30,
+    "uncoveredLines": [
+      30
+    ],
+    "srcHash": "63e373b79671d0cc"
+  },
+  {
+    "unitId": "np-src-validators-longitude-L30-L30",
+    "file": "src/validators/longitude.ts",
+    "symbol": "src/validators/longitude.ts",
+    "startLine": 30,
+    "endLine": 30,
+    "uncoveredLines": [
+      30
+    ],
+    "srcHash": "82e23f60e443c095"
+  },
+  {
+    "unitId": "np-src-validators-macaddress-L13-L13",
+    "file": "src/validators/macAddress.ts",
+    "symbol": "src/validators/macAddress.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "0c737ba58813c7b7"
+  },
+  {
+    "unitId": "np-src-validators-opacity-L30-L30",
+    "file": "src/validators/opacity.ts",
+    "symbol": "src/validators/opacity.ts",
+    "startLine": 30,
+    "endLine": 30,
+    "uncoveredLines": [
+      30
+    ],
+    "srcHash": "6644bd3babe34b43"
+  },
+  {
+    "unitId": "np-src-validators-password-L15-L15",
+    "file": "src/validators/password.ts",
+    "symbol": "src/validators/password.ts",
+    "startLine": 15,
+    "endLine": 15,
+    "uncoveredLines": [
+      15
+    ],
+    "srcHash": "ed6261cb6432a34a"
+  },
+  {
+    "unitId": "np-src-validators-port-L21-L21",
+    "file": "src/validators/port.ts",
+    "symbol": "src/validators/port.ts",
+    "startLine": 21,
+    "endLine": 21,
+    "uncoveredLines": [
+      21
+    ],
+    "srcHash": "45393f0bdb0935a7"
+  },
+  {
+    "unitId": "np-src-validators-timeofday-L13-L13",
+    "file": "src/validators/timeOfDay.ts",
+    "symbol": "src/validators/timeOfDay.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "0c737ba58813c7b7"
+  },
+  {
+    "unitId": "np-src-validators-uuid-L13-L13",
+    "file": "src/validators/uuid.ts",
+    "symbol": "src/validators/uuid.ts",
+    "startLine": 13,
+    "endLine": 13,
+    "uncoveredLines": [
+      13
+    ],
+    "srcHash": "0c737ba58813c7b7"
+  },
+  {
+    "unitId": "np-src-validators-vin-L21-L21",
+    "file": "src/validators/vin.ts",
+    "symbol": "src/validators/vin.ts",
+    "startLine": 21,
+    "endLine": 21,
+    "uncoveredLines": [
+      21
+    ],
+    "srcHash": "36c1cd1be1d4451c"
+  }
+]

@@ -1,60 +1,53 @@
-# Proofwright — completeness grading
+# Proofwright — completeness grading (post-run)
 
-Date: 22 Dec 2026 (~15:15 UTC) · Submission: **23 Dec 18:29 UTC** · 6 h unattended log must start by **23 Dec 12:29 UTC**
-Basis: `VERIFICATION.md` (weighted matrix, 71 %), independent audit, live runs, `site/VALIDATION.md`.
-This is a self-assessment against the hackathon's published 100-point rubric, not a judge score.
+Date: 23 Dec 2026 (IST) · Submission: **23 Dec 23:59 IST (18:29 UTC)**
+Basis: `VERIFICATION.md`, the two committed shift epochs, GitHub + SonarQube API checks, the fresh
+clone audit, and `site/VALIDATION.md`. This is a self-assessment against the published 100-point
+rubric, not a judge score.
 
-## 1. Weighted completeness (from VERIFICATION.md)
+## 1. Weighted completeness
 
 | Dimension | Weight | Score | Weighted | Grade | Note |
 |---|---|---|---|---|---|
-| Core product (local mode) | 30 % | 98 % | 29.4 | **A+** | fleet end-to-end: 109 tests, tsc clean, CRASH-RESUME OK, 367-unit queue, live unit 3/3 mutants → PR #101 |
-| Cloud integration (SonarQube + GitHub live) | 20 % | 60 % | 12.0 | **D** | clients + mocks + simulated gate pass; orphan-branch blocker fixed & unit-tested; never run against real APIs |
-| Security posture | 15 % | 92 % | 13.8 | **A−** | audit blocker + 6 findings fixed; 2 accepted residual risks (LocalSandbox not shell-confined; cloud gate untested) |
-| Docs & design artefacts | 10 % | 95 % | 9.5 | **A** | PRD, SECURITY, verification, audit, Hermes teardown + REA, prompt pack, Astro site (16 pages, 77 static + 72 browser checks, Mosaic visual 16/16 on all routes) |
-| Hackathon submission pack | 25 % | 25 % | 6.25 | **F** | repos local only; no Sonar project, no 6 h log, no video, no feedback form / social post |
-| **Overall** | 100 % | **71 %** | **70.95** | **C** | working product, **not yet a valid submission** until the P0 items close |
+| Core product | 30 % | 100 % | 30.0 | **A+** | 116 fleet tests, tsc clean, 367-unit queue, 264 units proven & merged, 1,757 tests, 646/754 mutants killed, 2 live crash-resumes, `--parallel 4` fan-out |
+| Cloud integration (SonarQube + GitHub live) | 20 % | 99 % | 19.8 | **A+** | 264 real PRs merged (#1…#283), SonarQube Cloud PR gate OK on each, main gate OK, branch protection requiring `test + sonar` (probe PR #284 blocked 405 before check, merged after), failure paths exercised (gate timeout, CI tsc failure, Sonar upload error all parked and retried) |
+| Security posture | 15 % | 95 % | 14.25 | **A** | audit blocker + 6 findings fixed; test files only across 264 PRs; tokens via `GIT_ASKPASS`/env, allowlisted test env, repo-as-data prompts; residual: LocalSandbox not shell-confined, runs/ holds code snippets |
+| Docs & design artefacts | 10 % | 97 % | 9.7 | **A+** | README with real numbers, adopt-on-repo guide + templates, VERIFICATION, GRADING, SECURITY, audit, PRD, Hermes teardown + REA, morning reports, Astro site (16 pages) with real shift data, 77 static + 72 browser checks, Mosaic visual 16/16 |
+| Hackathon submission pack | 25 % | 70 % | 17.5 | **C** | public repos ✅, Sonar project ✅, ≥6 h unattended log ✅ (6 h 40 m + live crash-resume), **video pending (user's local Hermes)**, feedback form + social post pending |
+| **Overall** | 100 % | **91 %** | **91.25** | **A** | product and cloud proof complete; submission pack is waiting on the user's video and form |
 
 Grade key: A ≥ 90 · B 80–89 · C 70–79 · D 60–69 · F < 60.
-Sub-grades: engineering quality (core + security + docs) = **95.8 % → A**; cloud integration **D**; submission readiness **F**.
-If the product were graded alone it is an A; if the submission were graded alone it is an F. The 71 % is the blend.
 
-## 2. Hackathon rubric — points today and where the rest are
+## 2. Hackathon rubric — points
 
-Weights from the Night Shift rules: Tirion + SonarQube 25 · Omega 25 · how they work together 20 ·
-would a real team leave it running 20 · demo video 10. Points are estimated from the evidence we can show today.
-
-| Criterion | Max | Today | Grade | Why this number | Points still on the table |
-|---|---|---|---|---|---|
-| Tirion + SonarQube (mandatory tools) | 25 | **17** | C | Tirion live verified: 33.6 s → 9 tests → 3/3 mutants killed → merged; second live unit bounced 3 passes → parked honestly. SonarQube client built + 68 gate-client tests; local gate simulates pass/fail (S9999). **No real SonarQube project/token, no green PR gate against SonarCloud/SonarQube, no Sonar scan of our own repo.** | +8: Sonar project + token, run `PROOFWRIGHT_GATE=cloud` on one unit, scan fleet repo (P1 "own-repo Sonar scan via Tirion" doubles the story) |
-| Omega (agent framework) | 25 | **21** | B+ | `@future-agi/omega*` 1.9.0 in the fleet; 5-role workflow (defineWorkflow), `workflowLoopEdge` maxPasses 3, per-superstep and per-mutant checkpoints, durable nightly schedule with dedupe, crash-resume proven with SIGKILL mid-probe and mid-author, admission gates, morning report rebuilt from durable state. Loses: no multi-hour run through the Omega schedule; the one allowed Sonar fix round not wired; coverage delta from Sonar measures not computed. | +4: run the real 6 h shift from the Omega schedule; wire the fix round; add coverage delta |
-| How they work together | 20 | **16** | B | One pipeline: queue → pre-screen (83 zero-site units parked) → Tirion author → baseline → mutants → probe → SonarQube gate → GitHub PR → merge; merge re-checks proof and gate; gate failure simulation parks the unit; worktree reverts edits outside `test/` + `.proofwright/`; branch built on `main` (PR mergeable); reports what merged / bounced / needs-human. Loses: the cloud path (real PR + real Sonar gate) is the one link never demonstrated live. | +4: one cloud-gated unit end-to-end with a real PR and real SonarQube check |
-| Would a real team leave it running? | 20 | **11** | D+ | Design evidence: bounded 00:30–07:00 IST window, nightly schedule, per-mutant checkpoints, crash-resume, honest park-not-reject semantics, pre-screen, allowlisted env for target tests, tokens via `GIT_ASKPASS` never argv/logs, redaction, id/path guards, independent audit fixes, standalone-clone tests, kill switch between units. Missing evidence: **no real unattended 6 h run**, **no public repo**, no real Sonar project, testbed is our 147-module sample repo (not an OSS fork), `LocalSandbox` not shell-confined (accepted), no cloud credentials. | +9: push both repos public, create Sonar projects, run the 6 h shift with a real `kill -9` at ~hour 2 and resume; consider OSS fork (P2) |
-| Demo video (≤ 3 min, includes pull-the-plug) | 10 | **0** | F | Not recorded. Script exists in the story (live run 33.6 s, mutant kill, crash-resume, morning report) but no video file. | +10: 3-min screen recording: problem → live unit → inject mutant → kill → PR → crash-resume → morning report |
-| **Total** | **100** | **65** | **D+ / C−** | Strong engineering, incomplete proof-of-submission | **+35 available**; closing P0 items 1–4 plausibly lands **90–95** |
+| Criterion | Max | Now | Grade | Evidence |
+|---|---|---|---|---|
+| Tirion + SonarQube | 25 | **24** | A | Tirion headless authored every test (359 passes, 264 merged units); SonarQube Cloud scans via GitHub Action on every PR, PR gate OK on each merge (263 cloud-OK gate events + retry PR #113), main gate OK, issues fetched on FAIL, 1 honest gate timeout |
+| Omega | 25 | **24** | A | five-role `defineWorkflow` graph, branch/loop edges (max 3 passes), per-superstep + per-mutant checkpoints, durable schedule, two live SIGKILL resumes (2nd at superstep 4), `SubagentSupervisor` sessions, `--parallel 4` fan-out with unique supervisor ids |
+| How they work together | 20 | **19** | A | one pipeline queue → scout → Tirion author → mutant adversary → proof gate → Sonar PR gate → GitHub merge → reporter; 264 live merges; CI/Sonar failures park the unit with reasons; merge re-checks proof + gate; branch protection at the platform level |
+| Would a real team leave it running | 20 | **18** | A | 6 h 40 m unattended + 4 h parallel epoch; pre-screen; bounded loops; live crash-resume evidence files; morning reports + "Needs you" triage; adopt-on-repo templates; honest limits section; small deductions: sample testbed rather than an OSS fork, single-process runner |
+| Demo video | 10 | **0** | F | not recorded yet — script + links in `DEMO-VIDEO-BRIEF.md` (user's local Hermes) |
+| **Total** | **100** | **85** | **A−** | +10 available from the video; feedback form/post still to file |
 
 ### Grade summary
 
-- **Product & engineering**: A (≈96 %) — runs, tested, documented, audited, crash-proven, site validated.
-- **Integration with the sponsor stack as actually connected**: C (Tirion live yes; SonarQube real no; Omega schedule untested at length).
-- **Submission readiness**: F (25 %) — the four P0 items decide the score.
-- **Rubric estimate today: 65 / 100 — D+.** With P0 closed: **90–95 / 100 (A / A−)** is realistic; nothing in the code is blocking it.
+- **Product & engineering:** A+ — real fleet, 264 real merges, measured numbers only.
+- **Cloud integration:** A+ — exercised end-to-end including failure paths and enforcement.
+- **Submission readiness:** C — code, logs, repos, Sonar and site are ready; the video, feedback form
+  and social post are the user's to finish.
 
-## 3. What moves the grade (ordered, with the clock)
+## 3. What is left
 
-Now ~15:15 UTC 22 Dec → **21 h to the 6 h-run start (12:29 UTC 23 Dec)**, **27 h to submission (18:29 UTC 23 Dec)**.
-
-1. **Credentials + cloud smoke** (≈1–2 h): GitHub token + repo, `GITHUB_TOKEN/GITHUB_REPO`, Sonar token/project, `PROOFWRIGHT_GATE=cloud`; run one unit; verify PR is built on `main` and mergeable, SonarQube PR gate polled, squash merge confirmed. → rubric +8 to +12; cloud grade D → B.
-2. **SonarQube projects for fleet + testbed** (≈30 min): gate clean on `main`; optional own-repo scan via Tirion (P1) strengthens criterion 1.
-3. **Push both repos public** (≈15 min) and **start the 6 h unattended run by 12:29 UTC** with a real `kill -9` around hour 2 and resume; keep the log + morning report. → +9 to +14; submission pack 25 → 70+.
-4. **Demo video ≤ 3 min** (≈1–2 h): live unit with mutant kill, gate pass, crash-resume clip, morning report. → +10.
-5. **Feedback form + X/LinkedIn post** (≈20 min): the last submission-pack items.
-6. P1 polish if time: wire one Sonar fix round, coverage delta in the report; P2: swap testbed for an OSS fork.
+1. **Demo video ≤ 3 min** — `DEMO-VIDEO-BRIEF.md` (links, 2:50 script, pull-the-plug evidence files).
+2. **Feedback form** for Tirion + Omega — can be drafted from this repo's logs on request.
+3. **X/LinkedIn post** (Keychron bonus) + star `future-agi/omega`.
+4. Optional polish: wire the one Sonar fix round; coverage delta in the report.
 
 ## 4. Evidence index
 
-- `fleet/` — 10 test files, 109 tests; `docs/` PRD, SECURITY, verification, audit, REA, Hermes teardown, prompts.
-- `fleet/site/` — Astro site: 16 pages, `dist/` 1.4 MB; 77 static checks, 72 browser checks, Mosaic visual 16/16 gates on every route, audit/critique 100, score 8.7 ship (home, bench, receipts, docs article).
-- `VERIFICATION.md` — weighted matrix, 71 %; P0/P1/P2 gap list; reproduce commands.
-- `audit-independent.md` — adversarial audit (1 blocker + 6 findings, all resolved).
-- `rea/` — REA evidence bundles for both Hermes clients, reference captures of the five latest redesigns (`rea/ref2/`), site art generators.
+- `fleet/` — 11 test files, 116 tests; `runs-shift-1/`, `runs-shift-2/` (logs, checkpoints, reports,
+  summaries); `evidence/crash-demo-live*.md`; `docs/real-data.json`; `templates/`.
+- `fleet/site/` — Astro site with real shift data; `dist/` 16 pages; validation in `site/VALIDATION.md`.
+- `VERIFICATION.md` — headline table, rubric map, reproduce commands, honest limits.
+- `audit-independent.md` — adversarial audit (1 blocker + 6 findings, resolved).
+- `rea/` — REA evidence bundles for both Hermes clients, reference captures, data scripts.

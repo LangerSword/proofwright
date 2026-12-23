@@ -1,21 +1,26 @@
 ---
 // The product window that peeks at the fold of the home hero.
-// A hand-built HTML/CSS app mock with the real numbers from runs-verify-3.
+// Real numbers, read back from the committed event logs:
+//   proven card  — fleet/runs-cloud-3 + runs-shift-1 events for np-src-pricing-shipping-L6-L11
+//                  (PR #1, 3/3 mutants killed, gate cloud OK, author pass 27.5 s)
+//   parked card  — fleet/runs-shift-2 events for np-src-strings-words-L8-L15 (pass 3: 1/1 survived)
+//   skipped card — fleet/runs-shift-1 reports/night-shift-1.md ("Needs you", no mutable site)
+// Totals: docs/real-data.json (264 merged, 103 needs-human, 367 units).
 ---
-<div class="window hero-window" data-artifact="morning-report-window" role="img" aria-label="The Proofwright app window showing the morning report: one unit proven with three of three mutants killed and merged as PR #101, one unit parked as needs-human, one skipped for having no mutable site.">
+<div class="window hero-window" data-artifact="morning-report-window" role="img" aria-label="The Proofwright app window showing the morning report: 264 of 367 units proven with injected mutants killed and merged after the SonarQube PR gate, 103 parked as needs-human. One proven card is np-src-pricing-shipping-L6-L11, merged as PR #1 with 3 of 3 mutants killed; one parked card is np-src-strings-words-L8-L15, whose single valid mutant survived three passes; one skipped card had no mutable site.">
   <div class="win-chrome">
     <div class="win-dots"><i></i><i></i><i></i></div>
     <div class="win-tab"><span class="tabico"></span>Proofwright — shift report<span class="tabx">×</span></div>
     <div class="win-plus">+</div>
   </div>
-  <div class="win-urlbar"><span class="navico">← → ↻</span><span class="win-urlpill">proofwright.local/runs-verify-3</span><span class="navico">⋯</span></div>
+  <div class="win-urlbar"><span class="navico">← → ↻</span><span class="win-urlpill">proofwright.local/runs-shift-1</span><span class="navico">⋯</span></div>
   <div class="win-app">
     <div class="win-side">
       <div class="appname">Proofwright</div>
       <div class="win-search">⌕ Search units</div>
-      <div class="win-navlabel">Shift · 00:30–07:00 IST</div>
-      <div class="win-row active"><span class="dot"></span>Proven <span class="tag">3/3</span></div>
-      <div class="win-row"><span class="dot park"></span>Needs-human <span class="tag">1</span></div>
+      <div class="win-navlabel">Shift · 22–23 Dec IST</div>
+      <div class="win-row active"><span class="dot"></span>Proven <span class="tag">264</span></div>
+      <div class="win-row"><span class="dot park"></span>Needs-human <span class="tag">103</span></div>
       <div class="win-row"><span class="dot wait"></span>Queued <span class="tag">367</span></div>
       <div class="win-navlabel">Crew</div>
       <div class="win-row"><span class="dot wait"></span>Planner</div>
@@ -24,26 +29,26 @@
       <div class="win-row"><span class="dot wait"></span>Bouncer</div>
       <div class="win-row"><span class="dot wait"></span>Scribe</div>
       <div class="win-navlabel">Gates</div>
-      <div class="win-row"><span class="dot wait"></span>SonarQube <span class="tag">local</span></div>
-      <div class="win-row"><span class="dot wait"></span>GitHub PR <span class="tag">#101</span></div>
+      <div class="win-row"><span class="dot wait"></span>SonarQube <span class="tag">cloud</span></div>
+      <div class="win-row"><span class="dot wait"></span>GitHub PR <span class="tag">#1</span></div>
     </div>
     <div class="win-main">
-      <div class="win-kicker">Morning report · runs-verify-3 · Mon 22 Dec 2026</div>
-      <div class="apphead">3 merged · 1 needs you</div>
-      <p class="win-sub">Three units proven by mutation. One parked honestly — no mutable site in its covered lines.</p>
+      <div class="win-kicker">Morning report · runs-shift-1 · 22–23 Dec 2026</div>
+      <div class="apphead">264 merged · 103 need you</div>
+      <p class="win-sub">367 units attempted across two epochs: 264 proven by mutation and merged after the SonarQube PR gate. 103 parked honestly — 83 with no mutable site, 17 with a surviving mutant after three passes, 2 failed author sessions, 1 gate timeout.</p>
       <div class="win-cards">
         <div class="win-card">
           <div class="win-card-top"><code>np-src-pricing-shipping-L6-L11</code><span class="chip">Proven</span><span class="chip-row"><span class="mut">mut-5e82265397</span><span class="mut">mut-1de4b449c6</span><span class="mut">mut-94031a7ed1</span></span></div>
-          <p>Boundary test killed all three mutants. SonarQube gate passed. Merged as PR #101.</p>
-          <div class="win-meta"><span>kill rate <b>3 / 3</b></span><span>author <b>Tirion · 3 passes</b></span><span>time <b>33.6 s</b></span></div>
+          <p>Boundary test killed all three mutants. SonarQube PR gate passed. Merged as PR #1.</p>
+          <div class="win-meta"><span>kill rate <b>3 / 3</b></span><span>author <b>Tirion · 1 pass</b></span><span>time <b>27.5 s</b></span></div>
         </div>
         <div class="win-card">
           <div class="win-card-top"><code>np-src-strings-words-L8-L15</code><span class="chip park">Needs-human</span><span class="chip-row"><span class="mut">mut-c27e842c48</span></span></div>
-          <p>One mutant survived three passes (== → &lt;= on line 12). Parked; nothing merged.</p>
-          <div class="win-meta"><span>kill rate <b>2 / 3</b></span><span>author <b>Tirion · 3 passes</b></span><span>verdict <b>bounce ×3</b></span></div>
+          <p>One valid mutant survived three passes (&lt;= → &lt; on line 12). Parked; nothing merged.</p>
+          <div class="win-meta"><span>kill rate <b>0 / 1</b></span><span>author <b>Tirion · 3 passes</b></span><span>verdict <b>bounce ×3</b></span></div>
         </div>
         <div class="win-card">
-          <div class="win-card-top"><code>np-src-collections-groupby-L32-L32</code><span class="chip idle">Skipped</span></div>
+          <div class="win-card-top"><code>np-src-collections-uniqueby-L15-L22</code><span class="chip idle">Skipped</span></div>
           <p>No mutable sites in the covered lines — parked before any author pass.</p>
         </div>
       </div>

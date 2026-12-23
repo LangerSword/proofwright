@@ -1,0 +1,455 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><title>Product requirements — Proofwright docs</title><meta name="description" content="The problem, the landscape, fourteen functional requirements, architecture, data model and the scoring map."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0000f2"><meta name="color-scheme" content="light"><link rel="canonical" href="/docs/prd/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta property="og:site_name" content="Proofwright"><meta property="og:title" content="Product requirements — Proofwright docs"><meta property="og:description" content="The problem, the landscape, fourteen functional requirements, architecture, data model and the scoring map."><meta property="og:type" content="website"><meta property="og:image" content="/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Proofwright — Tests That Earn Their Merge."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Product requirements — Proofwright docs"><meta name="twitter:description" content="The problem, the landscape, fourteen functional requirements, architecture, data model and the scoring map."><meta name="twitter:image" content="/og.png"><link rel="preload" href="/_astro/oswald-latin-wght-normal.CzS3kehr.woff2" as="font" type="font/woff2" crossorigin><script>document.documentElement.classList.add("js");</script><style>
+    :root{--blue:#0000f2;--blue-deep:#000092;--paper:#f2f2f2;--paper-2:#fdfdfd;--ink:#1a1a1a;--muted:#56565f;--on-blue:#f2f2f2;--on-blue-dim:#d5dbff;--line:rgba(0,0,146,.30);--line-blue:rgba(242,242,242,.34);--fail:#b3261e;--font-heading:"Oswald Variable","Arial Narrow",sans-serif;--font-body:"Mona Sans Variable","Helvetica Neue",Arial,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--shell:1568px;--content:1096px;--ease:cubic-bezier(.22,.61,.36,1);--night:#05060a;--night-2:#0a0c12;--night-ink:#eef0f6;--night-muted:#a3a8b8;--night-line:rgba(238,240,246,.16);--stack-blue:#126ed3;--neon-pink:#ff4fd8;--neon-cyan:#57e6ff;--yellow:#ffd84d}
+    :focus-visible{outline:3px solid var(--blue-deep);outline-offset:2px}
+    .band-blue :focus-visible,.site-footer :focus-visible{outline-color:var(--on-blue)}
+  </style><link rel="stylesheet" href="/_astro/Base.hOJ5iiqu.css"><script type="module" src="/_astro/page.CQVzs717.js"></script></head> <body> <a class="skip" href="#main">Skip to the proof</a> <div class="sheet"> <div class="announce"> <p>Night Shift 2026 · Live unit proven: 3/3 mutants killed</p> <a class="announce-btn" href="/docs/morning-report-sample/">Read the morning report</a> </div> <header class="site-header" id="top"> <div class="wrap"> <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><i></i><i></i><i></i></button> <nav class="nav-group nav-left" aria-label="Sections"> <a class="nav-link" href="/bench/">The bench</a><a class="nav-link" href="/receipts/">Receipts</a> </nav> <a class="wordmark" href="/" data-slot="brand" aria-label="Proofwright — home"><span>Proof</span><span>wright</span></a> <div class="nav-group nav-right"> <a class="nav-link" href="/faq/">FAQ</a><a class="nav-link" href="/docs/" aria-current="page">Docs</a> <a class="cta" href="/docs/morning-report-sample/">Read the report</a> </div> </div> <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile sections"> <a href="/bench/">The bench</a><a href="/receipts/">Receipts</a><a href="/faq/">FAQ</a><a href="/docs/" aria-current="page">Docs</a> <a href="/docs/morning-report-sample/">Read the report</a> </nav> </header> <main id="main" tabindex="-1">  <section class="band-paper section page-top"> <div class="wrap docs-layout"> <aside class="docs-nav" aria-label="Documentation"> <span class="label">Documentation</span> <ul> <li><a href="/docs/readme/">Project README</a></li><li><a href="/docs/prd/" aria-current="page">Product requirements</a></li><li><a href="/docs/verification-report/">Verification report</a></li><li><a href="/docs/morning-report-sample/">Morning report · sample</a></li><li><a href="/docs/security/">Security notes</a></li><li><a href="/docs/audit-independent/">Independent audit</a></li><li><a href="/docs/rea-hermes-client/">REA on the Hermes clients</a></li><li><a href="/docs/hermes-teardown/">Hermes teardown</a></li><li><a href="/docs/quality-checklist/">Quality checklist</a></li><li><a href="/docs/env-example/">Environment template</a></li> </ul> </aside> <article class="docs-article"> <a class="doc-back" href="/docs/">← All documentation</a> <span class="docs-kicker">Product</span> <h1 class="docs-title">Product requirements</h1> <p class="docs-desc">The problem, the landscape, fourteen functional requirements, architecture, data model and the scoring map.</p> <div class="prose"><h2 id="proofwright--product-requirements-document">Proofwright — Product Requirements Document</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Product</strong></td>
+<td>Proofwright — a mutation-verified test crew that works the night shift</td>
+</tr>
+<tr>
+<td><strong>Event</strong></td>
+<td>WeMakeDevs Night Shift (Sonar × Future AGI), Dec 17–23 2026 [1]</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>1.0 — 21 Dec 2026 (requirements as written before the runs; post-run results: <code>VERIFICATION.md</code>, <code>GRADING.md</code>, <code>docs/real-data.json</code>)</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Shipped and run: 264 units proven &amp; merged through the real SonarQube PR gate; 103 parked needs-human; see <code>VERIFICATION.md</code></td>
+</tr>
+<tr>
+<td><strong>Owners</strong></td>
+<td>Proofwright team</td>
+</tr>
+<tr>
+<td><strong>Companion docs</strong></td>
+<td><code>DESIGN.md</code> (design + storyboard), <code>docs/SECURITY.md</code>, <code>docs/verification-report.md</code>, <code>docs/hermes-deep-teardown.md</code>, <code>docs/rea-hermes-client.md</code></td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="1-summary">1. Summary</h2>
+<p>Proofwright is a five-agent fleet that runs overnight, writes tests for genuinely uncovered code,
+and <strong>proves each test bites</strong> by injecting a real bug (a mutant) into the lines it covers. A test
+that still passes while the code is broken is rejected. Nothing merges without the proof and a
+green SonarQube PR gate. In the morning a human reads one honest report: what merged, what was
+parked, and why.</p>
+<p>One line: <strong>“We don’t count coverage. We prove it.”</strong></p>
+<h2 id="2-problem">2. Problem</h2>
+<p>Coverage is an easy metric to game, and AI test generation makes that worse: a generated test passes
+on the current code by construction. It can assert <code>typeof x === 'number'</code>, touch every line, and
+still fail to notice if a boundary flips. SonarQube’s own test-smell rules catch the crudest form of
+this — <code>S2699</code> (“Tests should include assertions”) and <code>S2187</code> (“Test files should contain at least
+one test”) [18] — but a test with an assertion can still be vacuous.</p>
+<p>Mutation testing is the established answer to “do the tests actually detect faults?” [16]. Tools such
+as Stryker run a developer-initiated mutation campaign and report a mutation score after the fact;
+Stryker supports JS/TS, C# and Scala with more than 30 mutators [14][15]. What none of them do is
+<strong>close the loop unattended</strong>: find the gaps, write the tests, prove each one against mutants, bounce
+the weak ones, and merge only what is proven and gate-green — by morning, without a human in the
+middle. That is the gap Proofwright fills, and it is what Night Shift asks for: “pick a boring chore
+developers hate … a small team of AI agents that does it overnight … the hard part is trusting what
+they did while nobody was watching” [1].</p>
+<p>The equivalent-mutant problem is real and unavoidable: a mutant can be syntactically different yet
+behaviourally identical, and detecting equivalence is undecidable in general [17]. Proofwright does
+not pretend otherwise — it parks a unit whose mutants still survive after the last pass as
+<code>needs-human</code>, labelled <em>weak test or equivalent mutant</em>.</p>
+<h2 id="3-research-and-landscape">3. Research and landscape</h2>
+<table>
+<thead>
+<tr>
+<th>Area</th>
+<th>What exists</th>
+<th>What is missing → what we do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hackathon brief</td>
+<td>Night Shift: build with Tirion, run agents on Omega, SonarQube gate on main, ≥6 h unattended log, ≤3 min demo with pull-the-plug test [1][2]</td>
+<td>Scoring explicitly rewards “agents hand every code change to Tirion and nothing merges until SonarQube passes it” [1] — we make that the product rule</td>
+</tr>
+<tr>
+<td>Mutation testing tools</td>
+<td>Stryker: 30+ mutators, JS/TS, C#, Scala; full-repo campaigns, mutation score report [14][15]</td>
+<td>They measure your tests; they do not write them or triage them into PRs. Proofwright writes, proves, bounces and gates</td>
+</tr>
+<tr>
+<td>SonarQube test smells</td>
+<td><code>S2699</code> tests should include assertions; <code>S2187</code> test files should contain a test [18]</td>
+<td>Static smell ≠ behaviour. Proofwright’s Adversary is the behavioural complement: assertions must <strong>kill</strong> a mutant</td>
+</tr>
+<tr>
+<td>Research</td>
+<td>Mutation testing surveyed for three decades [16]; equivalent mutants undecidable [17]</td>
+<td>Tooling accepts the equivalent-mutant limitation; our fleet handles it with an explicit parked state rather than blaming the test</td>
+</tr>
+<tr>
+<td>Agent runtime</td>
+<td>Omega: durable workflows, checkpoints, CLI-worker supervision, schedules [9][10][7][8]; Tirion headless automation [6]</td>
+<td>Nothing off-the-shelf is a proof-gated test crew; we assemble one from these primitives</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-users-and-jobs-to-be-done">4. Users and jobs to be done</h2>
+<table>
+<thead>
+<tr>
+<th>User</th>
+<th>Job</th>
+<th>Success looks like</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Maintainer / tech lead</strong> of a small TS team with a coverage gate</td>
+<td>“Get real tests on the uncovered code without babysitting an agent”</td>
+<td>By morning: merged PRs whose tests all kill their mutants; a short list of units that need a human</td>
+</tr>
+<tr>
+<td><strong>Reviewer</strong></td>
+<td>“Trust what happened overnight without re-running it myself”</td>
+<td>Every merged PR carries the proof: baseline green, N killed mutants, SonarQube gate OK</td>
+</tr>
+<tr>
+<td><strong>Judge / evaluator</strong></td>
+<td>“See that the agents are genuinely autonomous and safe to leave running”</td>
+<td>6+ h log, crash-resume on camera, readable morning report, honest rejections</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-goals-and-non-goals">5. Goals and non-goals</h2>
+<p><strong>Goals</strong></p>
+<ul>
+<li>G1 — A test is merged only if it is <strong>proven</strong>: green baseline, ≥1 valid mutant injected, all valid
+mutants killed.</li>
+<li>G2 — The shift runs <strong>unattended</strong>: 367-unit queue, per-unit budgets, crash-safe checkpoints,
+no repeated work after a restart.</li>
+<li>G3 — <strong>Every code change goes through Tirion</strong>, and <strong>nothing merges until SonarQube passes</strong>.</li>
+<li>G4 — The morning report is <strong>honest</strong>: merged, parked, rewritten, and what went wrong.</li>
+<li>G5 — Score well on the Night Shift rubric [1] and be demoable in three minutes.</li>
+</ul>
+<p><strong>Non-goals (v1)</strong></p>
+<ul>
+<li>Fixing bugs in production code (the Author writes tests only; src changes fail the pass).</li>
+<li>Replacing Stryker-style whole-repo mutation campaigns or a CI dashboard.</li>
+<li>A hosted multi-tenant service or web UI (CLI + repo artifacts + morning report only).</li>
+<li>Multi-language support beyond the target repo’s runner (Vitest today).</li>
+</ul>
+<h2 id="6-user-stories-and-acceptance-criteria">6. User stories and acceptance criteria</h2>
+<ol>
+<li><strong>Queue from coverage.</strong> <em>As a maintainer</em>, I point Proofwright at my repo and its coverage file,
+and it produces a ranked list of uncovered units.
+<strong>Given</strong> a <code>coverage-final.json</code>, <strong>when</strong> Scout runs, <strong>then</strong> the queue has one entry per
+contiguous uncovered range, each with a stable id and a source hash.</li>
+<li><strong>Proven tests only.</strong> <em>As a reviewer</em>, I want a test that fails when the code is wrong.
+<strong>Given</strong> an authored test, <strong>when</strong> the Adversary injects a mutant in the newly covered lines,
+<strong>then</strong> the unit is <code>proven</code> only if the test fails (mutant killed) for every valid mutant; a
+surviving mutant bounces the unit back to the Author, up to 3 passes, then parks it as
+<code>needs-human</code> — never merges.</li>
+<li><strong>Tirion writes every test.</strong> <em>As the hackathon judge</em>, I want to see Tirion doing the code work.
+<strong>Given</strong> an Author pass, <strong>when</strong> the CLI runs, <strong>then</strong> the test file is written by Tirion
+headless (<code>--prompt @file --format result-json</code>) under the supervisor, and any change outside
+<code>test/</code> is reverted and fails the pass.</li>
+<li><strong>SonarQube gates the merge.</strong> <em>As a reviewer</em>, I want the merge to wait for quality.
+<strong>Given</strong> a proven unit in cloud mode, <strong>when</strong> the Gatekeeper runs, <strong>then</strong> it polls the
+SonarQube PR gate until <code>OK</code>; a failure parks the unit with the failing conditions/issues; only
+<code>OK</code> reaches merge.</li>
+<li><strong>Pull the plug.</strong> <em>As a judge</em>, I want to kill it mid-job and see it resume.
+<strong>Given</strong> a SIGKILL before mutant 2 of 3, <strong>when</strong> the process restarts, <strong>then</strong> the completed
+units are skipped and the in-flight unit resumes at mutant 2 with no mutation re-run.</li>
+<li><strong>Morning report.</strong> <em>As a maintainer</em>, I want the truth in 10 seconds.
+<strong>Then</strong> the report states shift duration, units attempted/merged/needs-human/rejected, tests
+written/proven/rewritten/parked, mutants injected/killed/survived, merged PRs, needs-you list
+with reasons, and what went wrong.</li>
+<li><strong>Keyless demo.</strong> <em>As a judge without credentials</em>, I can run a fixture-mode shift and the crash
+rehearsal locally in under a minute.</li>
+<li><strong>Nightly schedule.</strong> <em>As a maintainer</em>, I want one shift per night, deduped if cron fires twice.</li>
+</ol>
+<h2 id="7-functional-requirements">7. Functional requirements</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Acceptance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-1</td>
+<td>Build a unit queue from Istanbul/v8 <code>coverage-final.json</code> (LCov fallback), ignoring tests/config</td>
+<td>367 units from the testbed; unit ids validated (<code>src/safety.ts</code>)</td>
+</tr>
+<tr>
+<td>FR-2</td>
+<td>Run a five-role Omega workflow per unit (Scout → Author → Adversary → Gatekeeper → Reporter) with branch/loop/fallback edges</td>
+<td>graph in <code>src/workflow.ts</code>; loop edge caps at 3 passes</td>
+</tr>
+<tr>
+<td>FR-3</td>
+<td>Author: Tirion headless in a per-unit worktree via <code>SubagentSupervisor</code>; attempt-scoped test files; succeeded-session reuse</td>
+<td>live run wrote 9 tests in 33.6 s; succeeded-session reuse is covered by the spike’s admission tests (not yet re-exercised in a live shift)</td>
+</tr>
+<tr>
+<td>FR-4</td>
+<td>Adversary: ts-morph mutator (ROR/LCR/BOL) restricted to unit lines, ≤3 sites; mutant applied to a copy; Vitest run per mutant; invalid runs excluded</td>
+<td>demo: 6 injected / 3 killed / 3 survived; live: 3/3 killed</td>
+</tr>
+<tr>
+<td>FR-5</td>
+<td>Proof gate: baseline green; ≥1 valid mutant; all valid killed; no mutable sites → <code>unverifiable</code></td>
+<td>enforced in <code>run_mutants</code> + <code>gate_check</code></td>
+</tr>
+<tr>
+<td>FR-6</td>
+<td>Bounce: surviving mutant → new pass with feedback; after 3 passes → <code>needs-human</code> (“weak test or equivalent mutant”)</td>
+<td>live <code>titleCase</code> run: 3 passes → parked</td>
+</tr>
+<tr>
+<td>FR-7</td>
+<td>Gate: local stand-in or cloud SonarQube PR gate poll + PR issue fetch; failure → <code>needs-human</code></td>
+<td>local simulated-fail test passes; cloud client mocked tests now live in <code>tests/gates/</code> (68 tests)</td>
+</tr>
+<tr>
+<td>FR-8</td>
+<td>Merge: idempotent; cloud GitHub squash merge + re-read; local artifact</td>
+<td>live local merge #101; merge idempotency covered by code path + gates tests</td>
+</tr>
+<tr>
+<td>FR-9</td>
+<td>Durable state: <code>runs/state.json</code> atomic, per-superstep checkpoints, per-mutant results, append-only JSONL</td>
+<td>crash rehearsal <code>CRASH-RESUME OK</code></td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>Shift runner: window loop, terminal-unit skip, kill switch, optional hold, morning report</td>
+<td>4-unit live shift; schedule tick in fixture mode</td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>Nightly schedule via Omega durable-task (daily, dedupe, worker drain)</td>
+<td>schedule test: plan #1 queued=1, plan #2 alreadyQueued=1</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>Cloud branch/PR: per-unit branch, lease-protected push, one PR per unit</td>
+<td>push path verified against a local bare repo; GitHub live unverified</td>
+</tr>
+<tr>
+<td>FR-13</td>
+<td>CLI: <code>run</code>, <code>resume</code>, <code>shift</code>, <code>schedule</code>, <code>inspect</code>, crash-test script</td>
+<td>README quickstart runs keyless</td>
+</tr>
+<tr>
+<td>FR-14</td>
+<td>Fixture author mode for keyless rehearsal and crash tests</td>
+<td><code>PROOFWRIGHT_AUTHOR_MODE=fixture</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="8-non-functional-requirements">8. Non-functional requirements</h2>
+<ul>
+<li><strong>Security</strong> — env-only secrets; key never in argv or settings files; token URLs redacted from
+logs; unit ids and paths confined (<code>safeJoin</code>, charset check); lease-protected pushes; merge is the
+only irreversible step and requires proof + gate; kill switch; MIT dependencies; <code>npm audit</code> clean.
+Full threat model: <code>docs/SECURITY.md</code>.</li>
+<li><strong>Reliability</strong> — every tool step re-entrant; interrupted steps are safe to re-run; checkpoints are
+written before the next superstep; state writes atomic; a queue snapshot lets a transiently
+missing coverage file not kill a unit (learned from a live run).</li>
+<li><strong>Performance</strong> — target ≥350 units; observed 33–80 s per unit live (plus bounces), which makes a
+6.5 h window real work, not a heartbeat.</li>
+<li><strong>Cost</strong> — observed Tirion usage ≈ $0.005 per unit plus small Omega model calls; per-unit timeouts
+and pass caps bound spend.</li>
+<li><strong>Portability</strong> — Node ≥22.18 runs the TS directly; everything is env-configured; default target is
+the bundled testbed; Linux/macOS (git + node only).</li>
+<li><strong>Observability</strong> — JSONL event log per day, per-unit checkpoints log, state file, morning report.</li>
+<li><strong>Accessibility / i18n</strong> — N/A for v1 (CLI + Markdown).</li>
+</ul>
+<h2 id="9-architecture">9. Architecture</h2>
+<pre><code>                    ┌─────────────────────── Omega durable nightly schedule ───────────────────────┐
+                    │  one shift per night (dedupe by epoch) → Reporter-shift → open_shift_window   │
+                    └──────────────────────────────────────────────────────────────────────────────┘
+   coverage-final.json ──▶ SCOUT (queue.json snapshot) ──▶ per-unit Omega workflow (defineWorkflow)
+                                                               │
+   ┌── AUTHOR (agent) ──▶ author_tests (tool) ──▶ SubagentSupervisor ──▶ Tirion headless ──▶ worktree test file
+   │        ▲                                                        │  (--prompt @file --format result-json)
+   │        │ feedback = probe output                                 ├─ commit (test/ only) ─▶ push (lease) ─▶ PR (cloud)
+   │        │                                                         ▼
+   ├── ADVERSARY (agent) ──▶ plan_mutants / run_mutants (tools) ──▶ ts-morph mutator + Vitest runner ──▶ kill/survive
+   │        ▲  loop edge until proven|unverifiable, max 3 passes
+   └── GATEKEEPER (agent) ──▶ gate_check (proof + SonarQube PR gate) ──▶ merge_pr (GitHub API) | reject_unit
+                                                                          │
+                                              REPORTER (agent) ──▶ chronicle ──▶ runs/reports/&amp;lt;epoch&amp;gt;.md + JSONL
+</code></pre>
+<p>Components: <code>src/core</code> (coverage, mutator, runner, prove), <code>src/gates</code> (sonar, github, git),
+<code>src/workers</code> (Tirion wrapper + entry), <code>src/{workflow,tools,roles,shift,schedule,store,config,safety}.ts</code>.
+Runtime: TypeScript on Node 26; Omega 1.9.0; Tirion 0.5.x; ts-morph 28; Vitest 4; SonarQube Cloud REST;
+GitHub REST. Design lineage: Hermes teardown (<code>docs/hermes-deep-teardown.md</code>) and REA analysis of the
+shipped Hermes clients (<code>docs/rea-hermes-client.md</code>).</p>
+<h2 id="10-data-model">10. Data model</h2>
+<ul>
+<li><strong>Unit</strong> — <code>{unitId, file, startLine, endLine, uncoveredLines[], srcHash}</code> (from coverage).</li>
+<li><strong>Per-unit record</strong> — <code>{phase, author{passes, testFile, sessionId, instruction, cli}, probe{pass, baseline, sites[], results[], verdict, killRate, reason}, gate{status, issues, projectKey, mode, sonarStatus}, pr{number, branch, merged}, history[]}</code>.</li>
+<li><strong>Phases</strong> — <code>queued → authoring → mutating → gating → merged | rejected | needs-human</code>.</li>
+<li><strong>Events</strong> — append-only JSONL: <code>queue.refreshed, phase, author.done, author.skipped, baseline, mutant, probe.done, gate, merge, merge.skipped, report.line, pr.opened, shift.start, shift.heartbeat, shift.unit_failed, shift.complete</code>.</li>
+<li><strong>Morning report</strong> — one Markdown file per epoch in <code>runs/reports/</code>.</li>
+</ul>
+<h2 id="11-success-metrics--night-shift-scorecard-mapping">11. Success metrics — Night Shift scorecard mapping</h2>
+<table>
+<thead>
+<tr>
+<th>Criterion</th>
+<th>Pts</th>
+<th>How Proofwright earns it</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tirion + SonarQube</td>
+<td>25</td>
+<td>Every test and the fleet itself written through Tirion; Sonar issues surfaced and routed; own repo gate clean</td>
+<td>live run: Tirion 33.6 s → 9 tests; <code>npm test</code> 38 pass; mock-tested Sonar client</td>
+</tr>
+<tr>
+<td>Omega</td>
+<td>25</td>
+<td>5 agent roles in an Omega workflow; checkpoints per superstep + per mutant; no repeated work; long-run readable log</td>
+<td>crash rehearsal; 4-unit live shift (316 s); schedule tick</td>
+</tr>
+<tr>
+<td>Both tools together</td>
+<td>20</td>
+<td><strong>Best tier</strong>: every change via Tirion, nothing merges until SonarQube <code>OK</code>; proof gate enforced before gate_check</td>
+<td>workflow + tools; <code>PROOFWRIGHT_GATE=cloud</code> path</td>
+</tr>
+<tr>
+<td>Would a real team leave it running</td>
+<td>20</td>
+<td>Universal chore; proof attached; honest parks; nightly schedule</td>
+<td>morning report sample; <code>titleCase</code> equivalent-mutant park</td>
+</tr>
+<tr>
+<td>Demo video</td>
+<td>10</td>
+<td>mutant red/green, kill -9 / resume, report</td>
+<td>storyboard in <code>DESIGN.md</code> §5</td>
+</tr>
+<tr>
+<td>Bonus</td>
+<td>—</td>
+<td>Best Morning Report; social post; star Omega</td>
+<td>report generator; checklist</td>
+</tr>
+</tbody>
+</table>
+<h2 id="12-release-plan">12. Release plan</h2>
+<ol>
+<li><strong>Now (local mode, done)</strong> — fleet integrated, 38 tests, live single-unit + 4-unit shift, crash
+rehearsal, 367-unit testbed, security hardening.</li>
+<li><strong>Credentials (pending)</strong> — GitHub PAT + target repo, SonarQube token + project key, LLM key;
+flip <code>PROOFWRIGHT_GATE=cloud</code>; smoke a single unit; verify PR creation, SonarQube PR gate poll,
+squash merge.</li>
+<li><strong>The 6-hour run</strong> — start by Dec 23 12:29 UTC at the latest; window 00:30–07:00 IST; planned
+real <code>kill -9</code> at ~hour 2 with resume; capture <code>runs/</code> log and morning report.</li>
+<li><strong>Demo + submission</strong> — 3-minute video, README, repo links, feedback form, social posts.</li>
+<li><strong>After the hackathon</strong> — CI smoke for cloud gate; optional page the Sonar issues into a fix
+round; lessons-patch PR to the playbook.</li>
+</ol>
+<h2 id="13-risks">13. Risks</h2>
+<table>
+<thead>
+<tr>
+<th>Risk</th>
+<th>Impact</th>
+<th>Mitigation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cloud path untested live</td>
+<td>PR/gate call could fail on first real run</td>
+<td>Clients unit-tested on mocked fetch; smoke one unit before the night; gate timeout parks unit, never merges blind</td>
+</tr>
+<tr>
+<td>Equivalent mutants</td>
+<td>Good tests look vacuous</td>
+<td>Park after 3 passes with explicit reason; never merge, never accuse</td>
+</tr>
+<tr>
+<td>Tirion permission asks / timeouts</td>
+<td>Pass fails mid-shift</td>
+<td><code>allow-and-record</code>; timeouts; session reuse; unit → needs-human after failure</td>
+</tr>
+<tr>
+<td>Worker not shell-confined</td>
+<td>Host risk</td>
+<td>Worktree + diff check; scoped tokens; run in disposable container for hostile repos</td>
+</tr>
+<tr>
+<td>6 h log too short</td>
+<td>Disqualification</td>
+<td>367 units × ~60–80 s; window 6.5 h; <code>--hold</code> heartbeat after queue drains</td>
+</tr>
+<tr>
+<td>Crash mid-run</td>
+<td>Lost work / repeat</td>
+<td>Per-superstep + per-mutant checkpoints; re-entrant steps; crash rehearsal</td>
+</tr>
+<tr>
+<td>Prompt injection via repo</td>
+<td>Agent hijack</td>
+<td>Treat repo as data in role + Tirion prompts; diff check; no shell egress needed</td>
+</tr>
+</tbody>
+</table>
+<h2 id="14-open-questions">14. Open questions</h2>
+<ul>
+<li>Which real OSS fork (if any) replaces the sample testbed for the submission run? (The testbed is
+allowed by the FAQ [1]; a fork adds credibility.)</li>
+<li>Should the Sonar fix round (1 allowed by design) be wired into the workflow loop, or left as a
+<code>needs-human</code> park for v1?</li>
+<li>Coverage delta in the morning report only makes sense in cloud mode (local merges do not change
+the target); do we compute it from <code>api/measures</code> in cloud mode?</li>
+</ul>
+<h2 id="15-appendix--hermes-design-lineage-reverse-engineered">15. Appendix — Hermes design lineage (reverse-engineered)</h2>
+<p>The fleet’s operating rules come from Hermes, analysed two ways: source-level teardown of
+<code>/opt/hermes/agent/*</code> (<code>docs/hermes-deep-teardown.md</code>) and <strong>REA</strong> static analysis of the shipped
+Hermes clients — the web dashboard <code>/opt/hermes/hermes_cli/web_dist</code> and the desktop web bundle
+<code>/opt/hermes/apps/desktop/dist-webapp</code> (<code>docs/rea-hermes-client.md</code>). Across both REA targets:
+39 + 454 JS files, 481,810 + 2,611,057 AST nodes, 1,009 + 5,662 findings. The dashboard graph shows a
+WebSocket route <code>/api/ws</code>, candidate RPC calls (<code>session.create</code>, <code>resume</code>, <code>file</code> get, <code>config.set</code>,
+<code>model.options</code>) and <code>localStorage</code> persistence; the desktop bundle is a large renderer app whose only
+observed persistence is <code>indexedDB</code> (Electron main/preload is outside this artifact). No <code>eval</code>,
+<code>innerHTML</code> or <code>document.cookie</code> sinks were observed in the dashboard bundle. Together they support the
+server-side design rule we ported: <em>treat every agent output as a proposal and verify at a boundary</em>.</p>
+<p>Ported rules: tiered prompts (frozen core + playbook + state digest); verification ledger with
+fresh, attributed evidence; verify-on-stop; bounded loops and budgets; isolated resumable workers;
+checkpointed handoffs; narrow memory + indexed skills; self-improvement via skill patches; read back
+after external writes; honest blockers over invented results.</p>
+<h2 id="sources">Sources</h2>
+<p>[1] <a href="https://www.wemakedevs.org/hackathons/nightshift" rel="noopener noreferrer">https://www.wemakedevs.org/hackathons/nightshift</a>
+[2] <a href="https://www.wemakedevs.org/hackathons/nightshift/rules" rel="noopener noreferrer">https://www.wemakedevs.org/hackathons/nightshift/rules</a>
+[6] <a href="https://www.tirioncode.com/docs/automation" rel="noopener noreferrer">https://www.tirioncode.com/docs/automation</a>
+[7] <a href="https://github.com/future-agi/omega/blob/main/examples/cookbook/52-supervise-cli-subagents" rel="noopener noreferrer">https://github.com/future-agi/omega/blob/main/examples/cookbook/52-supervise-cli-subagents</a>
+[8] <a href="https://github.com/future-agi/omega/blob/main/examples/cookbook/53-delegated-worker-admission/README.md" rel="noopener noreferrer">https://github.com/future-agi/omega/blob/main/examples/cookbook/53-delegated-worker-admission/README.md</a>
+[9] <a href="https://github.com/future-agi/omega/blob/main/examples/cookbook/39-crash-safe-workflow/README.md" rel="noopener noreferrer">https://github.com/future-agi/omega/blob/main/examples/cookbook/39-crash-safe-workflow/README.md</a>
+[10] <a href="https://github.com/future-agi/omega/blob/main/examples/cookbook/41-nightly-scheduled-agent/README.md" rel="noopener noreferrer">https://github.com/future-agi/omega/blob/main/examples/cookbook/41-nightly-scheduled-agent/README.md</a>
+[14] <a href="https://stryker-mutator.io" rel="noopener noreferrer">https://stryker-mutator.io</a>
+[15] <a href="https://stryker-mutator.io/docs/mutation-testing-elements/supported-mutators" rel="noopener noreferrer">https://stryker-mutator.io/docs/mutation-testing-elements/supported-mutators</a>
+[16] <a href="https://ieeexplore.ieee.org/document/5487526" rel="noopener noreferrer">https://ieeexplore.ieee.org/document/5487526</a>
+[17] <a href="https://mutationtesting.uni.lu/theory.php" rel="noopener noreferrer">https://mutationtesting.uni.lu/theory.php</a>
+[18] <a href="https://community.sonarsource.com/t/s2699-and-s2187-ava-tests-are-not-recognized-false-positives-on-every-ava-test/192134" rel="noopener noreferrer">https://community.sonarsource.com/t/s2699-and-s2187-ava-tests-are-not-recognized-false-positives-on-every-ava-test/192134</a></p>
+</div> <nav class="docs-pager" aria-label="Documentation pages"> <a href="/docs/readme/">← Project README</a> <a href="/docs/verification-report/">Verification report →</a> </nav> </article> </div> </section>  </main> <footer class="site-footer" aria-label="Footer"> <div class="wrap"> <p class="footer-word">Proofwright</p> <div class="footer-grid"> <div class="footer-lead"> <h2>The claim</h2> <p>We don’t count coverage. We prove it: a test merges only when it kills a real injected mutant.</p> <p class="footer-status" data-slot="constraints">Status · 71 % complete
+Core 98 · Security 92 · Cloud 60 · Submission 25
+Cloud gate: not yet run (credentials pending)</p> </div> <div> <h2>Project</h2> <ul> <li><a href="/docs/readme/">README</a></li> <li><a href="/docs/prd/">PRD</a></li> <li><a href="/docs/verification-report/">Verification report</a></li> <li><a href="/docs/security/">Security notes</a></li> </ul> </div> <div> <h2>Evidence</h2> <ul> <li><a href="/docs/morning-report-sample/">Morning report</a></li> <li><a href="/docs/audit-independent/">Independent audit</a></li> <li><a href="/docs/rea-hermes-client/">REA notes</a></li> <li><a href="/docs/quality-checklist/">Quality checklist</a></li> </ul> </div> <div> <h2>Hackathon</h2> <ul> <li>WeMakeDevs Night Shift 2026</li> <li>Omega × Tirion × SonarQube</li> <li>Submission 23 Dec · 18:29 UTC</li> <li>Unattended window 00:30–07:00 IST</li> </ul> </div> </div> <div class="footer-bottom"> <span>Proofwright — tests that earn their merge.</span> <span>Built for WeMakeDevs Night Shift 2026 · Dec 2026</span> </div> </div> </footer> </div><script type="module">var e=document.getElementById(`main`);document.querySelector(`.skip`)?.addEventListener(`click`,t=>{t.preventDefault(),e?.focus({preventScroll:!0}),e?.scrollIntoView({behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`auto`:`smooth`})});var t=document.querySelector(`.site-header`),n=document.body.classList.contains(`blue-top`),r=()=>t?.classList.toggle(`solid`,!n||window.scrollY>56);window.addEventListener(`scroll`,r,{passive:!0}),r();var i=document.getElementById(`menuBtn`),a=document.getElementById(`mobileMenu`),o=e=>{a?.classList.toggle(`open`,e),i?.setAttribute(`aria-expanded`,String(e))};i?.addEventListener(`click`,()=>o(i.getAttribute(`aria-expanded`)!==`true`)),a?.addEventListener(`click`,e=>{e.target.closest(`a`)&&o(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&o(!1)});</script> </body> </html>

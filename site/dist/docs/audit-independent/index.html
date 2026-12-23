@@ -1,0 +1,601 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><title>Independent audit — Proofwright docs</title><meta name="description" content="An adversarial audit of the fleet and testbed: one blocker plus six findings, each mapped to its resolution."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0000f2"><meta name="color-scheme" content="light"><link rel="canonical" href="/docs/audit-independent/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta property="og:site_name" content="Proofwright"><meta property="og:title" content="Independent audit — Proofwright docs"><meta property="og:description" content="An adversarial audit of the fleet and testbed: one blocker plus six findings, each mapped to its resolution."><meta property="og:type" content="website"><meta property="og:image" content="/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Proofwright — Tests That Earn Their Merge."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Independent audit — Proofwright docs"><meta name="twitter:description" content="An adversarial audit of the fleet and testbed: one blocker plus six findings, each mapped to its resolution."><meta name="twitter:image" content="/og.png"><link rel="preload" href="/_astro/oswald-latin-wght-normal.CzS3kehr.woff2" as="font" type="font/woff2" crossorigin><script>document.documentElement.classList.add("js");</script><style>
+    :root{--blue:#0000f2;--blue-deep:#000092;--paper:#f2f2f2;--paper-2:#fdfdfd;--ink:#1a1a1a;--muted:#56565f;--on-blue:#f2f2f2;--on-blue-dim:#d5dbff;--line:rgba(0,0,146,.30);--line-blue:rgba(242,242,242,.34);--fail:#b3261e;--font-heading:"Oswald Variable","Arial Narrow",sans-serif;--font-body:"Mona Sans Variable","Helvetica Neue",Arial,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--shell:1568px;--content:1096px;--ease:cubic-bezier(.22,.61,.36,1);--night:#05060a;--night-2:#0a0c12;--night-ink:#eef0f6;--night-muted:#a3a8b8;--night-line:rgba(238,240,246,.16);--stack-blue:#126ed3;--neon-pink:#ff4fd8;--neon-cyan:#57e6ff;--yellow:#ffd84d}
+    :focus-visible{outline:3px solid var(--blue-deep);outline-offset:2px}
+    .band-blue :focus-visible,.site-footer :focus-visible{outline-color:var(--on-blue)}
+  </style><link rel="stylesheet" href="/_astro/Base.hOJ5iiqu.css"><script type="module" src="/_astro/page.CQVzs717.js"></script></head> <body> <a class="skip" href="#main">Skip to the proof</a> <div class="sheet"> <div class="announce"> <p>Night Shift 2026 · Live unit proven: 3/3 mutants killed</p> <a class="announce-btn" href="/docs/morning-report-sample/">Read the morning report</a> </div> <header class="site-header" id="top"> <div class="wrap"> <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><i></i><i></i><i></i></button> <nav class="nav-group nav-left" aria-label="Sections"> <a class="nav-link" href="/bench/">The bench</a><a class="nav-link" href="/receipts/">Receipts</a> </nav> <a class="wordmark" href="/" data-slot="brand" aria-label="Proofwright — home"><span>Proof</span><span>wright</span></a> <div class="nav-group nav-right"> <a class="nav-link" href="/faq/">FAQ</a><a class="nav-link" href="/docs/" aria-current="page">Docs</a> <a class="cta" href="/docs/morning-report-sample/">Read the report</a> </div> </div> <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile sections"> <a href="/bench/">The bench</a><a href="/receipts/">Receipts</a><a href="/faq/">FAQ</a><a href="/docs/" aria-current="page">Docs</a> <a href="/docs/morning-report-sample/">Read the report</a> </nav> </header> <main id="main" tabindex="-1">  <section class="band-paper section page-top"> <div class="wrap docs-layout"> <aside class="docs-nav" aria-label="Documentation"> <span class="label">Documentation</span> <ul> <li><a href="/docs/readme/">Project README</a></li><li><a href="/docs/prd/">Product requirements</a></li><li><a href="/docs/verification-report/">Verification report</a></li><li><a href="/docs/morning-report-sample/">Morning report · sample</a></li><li><a href="/docs/security/">Security notes</a></li><li><a href="/docs/audit-independent/" aria-current="page">Independent audit</a></li><li><a href="/docs/rea-hermes-client/">REA on the Hermes clients</a></li><li><a href="/docs/hermes-teardown/">Hermes teardown</a></li><li><a href="/docs/quality-checklist/">Quality checklist</a></li><li><a href="/docs/env-example/">Environment template</a></li> </ul> </aside> <article class="docs-article"> <a class="doc-back" href="/docs/">← All documentation</a> <span class="docs-kicker">Review</span> <h1 class="docs-title">Independent audit</h1> <p class="docs-desc">An adversarial audit of the fleet and testbed: one blocker plus six findings, each mapped to its resolution.</p> <div class="prose"><h2 id="proofwright--independent-security--completeness-audit">Proofwright — Independent Security &amp; Completeness Audit</h2>
+<blockquote>
+<p><strong>Historical snapshot (21 Dec 2026, before cloud credentials, the two shift epochs and the final
+fix pass).</strong> The findings below were real for the code as audited and were resolved; the final
+state, measured after the runs, is in <code>verification-report.md</code> and <code>docs/real-data.json</code>.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Auditor</strong></td>
+<td>Independent reviewer (adversarial pass, read-only on the repos)</td>
+</tr>
+<tr>
+<td><strong>Date</strong></td>
+<td>21 Dec 2026, 13:05 UTC</td>
+</tr>
+<tr>
+<td><strong>Fleet repo</strong></td>
+<td><code>/opt/data/night-proof/fleet</code> — audited <code>HEAD 39317a7</code> (source tree identical to <code>2d34a1c</code>; <code>39317a7</code> is docs-only)</td>
+</tr>
+<tr>
+<td><strong>Target</strong></td>
+<td><code>/opt/data/night-proof/target-testbed</code> — <code>c0dfaf8</code> (clean, 163 tests pass)</td>
+</tr>
+<tr>
+<td><strong>Docs</strong></td>
+<td><code>PRD.md</code>, <code>DESIGN.md</code>, <code>fleet/docs/SECURITY.md</code>, <code>fleet/docs/design.md</code>, <code>fleet/docs/verification-report.md</code></td>
+</tr>
+<tr>
+<td><strong>Method</strong></td>
+<td>Full read of <code>src/**</code>, <code>scripts/**</code>, tests, docs; executed the reproduction suite in fixture/local mode; adversarial edge-case runs (restart, empty queue, missing coverage, bad config, path traversal, orphan-history simulation, zero-mutable-site census). No live Tirion/Omega-model/Sonar/GitHub calls.</td>
+</tr>
+<tr>
+<td><strong>Repo churn note</strong></td>
+<td>The repo was being edited during the audit: <code>2d34a1c</code> landed at 12:47 UTC and <code>39317a7</code> at 12:51 UTC. Findings were re-checked against <code>39317a7</code>; only docs changed between the two. Earlier “uncommitted hardening” (security.ts, SECURITY.md, safety tests) is now committed.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="verdict">Verdict</h2>
+<p><strong>Local mode is real and it works. Cloud mode — the mode the hackathon requires — has a blocking defect that no test covers, and the submission pack is not yet valid.</strong></p>
+<ul>
+<li>Local product: typecheck clean, 38/38 tests, crash rehearsal <code>CRASH-RESUME OK</code>, 367-unit queue, fixture shift merges and parks correctly, morning report is written. The proof gate (baseline green + ≥1 valid mutant + all valid killed) is enforced in code, not just in prose. This is a credible core.</li>
+<li><strong>Blocker (technical):</strong> the Author’s per-unit worktree is a fresh <code>git init</code> (<code>.git</code> excluded from the copy), so the pushed <code>proofwright/&amp;lt;unitId&amp;gt;</code> branch is an <strong>orphan history with no common ancestor with <code>main</code></strong>. Verified locally: <code>git merge-base main proofwright/&amp;lt;unit&amp;gt;</code> fails and the branch root is the synthetic <code>proofwright: worktree base</code> commit. GitHub cannot build a one-test PR from unrelated histories (422 / “no commits between”); if it did, the PR would propose replacing <code>main</code> with the snapshot. Every cloud-mode unit would fail at PR creation. This was never exercised because the push test uses a fresh local bare repo, which accepts orphan branches.</li>
+<li><strong>Submission blockers (known, still open):</strong> no ≥6 h run (longest recorded shift 5.3 min), no SonarQube project/gate on <code>main</code>, no public remote (no <code>git remote</code>), no demo video, no feedback form.</li>
+<li>Security posture is better than typical hackathon code (no secrets in tracked files, key not in Tirion argv, PAT redacted from git output, unit ids charset-checked, lease-protected push, atomic state, bounded loops). The gaps are specific and fixable: untracked files are not reverted by the “diff guard”, <code>.env</code> is neither ignored nor loaded, the PAT is still in <code>git</code> argv, <code>--epoch</code> is a path-traversal vector, and vitest runs with the fleet’s full environment (tokens included) while executing LLM-written code.</li>
+<li>Several docs overclaim: README promises a Sonar “fix round” that does not exist; SECURITY.md says every role prompt treats repo content as data (only the Tirion prompt does); the sample morning report and README disagree; PRD’s “session skip path tested by crash rehearsal” is not true (the rehearsal runs in fixture mode and never touches the supervisor).</li>
+</ul>
+<p><strong>Recommended go/no-go:</strong> do not flip <code>PROOFWRIGHT_GATE=cloud</code> until <code>S0-1</code> is fixed and a one-unit cloud smoke test passes (PR created, Sonar gate polled, squash merge confirmed). The 6-hour run must start by <strong>23 Dec 12:29 UTC</strong>.</p>
+<hr>
+<h2 id="1-findings">1. Findings</h2>
+<h3 id="s0--blockers">S0 — Blockers</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Evidence</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S0-1</strong></td>
+<td><strong>Cloud-mode PR branch has no history with <code>main</code>.</strong> <code>ensureWorktree</code> copies the target without <code>.git</code> (<code>WORKTREE_SKIP</code>), then <code>ensureGitWorktree</code> does <code>git init</code> + <code>git add -A</code> + root commit “proofwright: worktree base”; <code>pushBranch</code> pushes that orphan branch. GitHub cannot compute a PR diff (no common ancestor). Every cloud unit fails at <code>createPR</code>; if a PR were forced, it would replace <code>main</code> with the snapshot.</td>
+<td><code>src/tools.ts:60,157-168</code>; <code>src/gates/git.ts:42-53,84-95</code>. Repro: <code>merge-base main proofwright/np-src-pricing-shipping-L6-L11</code> → exit non-zero; branch root <code>6d1f8f0</code> has no parent, <code>main</code> root is <code>e546b48</code>.</td>
+<td>Build the worktree from the target’s real history: <code>git clone</code>/<code>git fetch</code> <code>origin</code> then <code>checkout -B proofwright/&amp;lt;unit&amp;gt;</code> at <code>origin/&amp;lt;base&amp;gt;</code>, or copy <code>.git</code> and reset. Ensure base commit equals <code>main</code> so the PR diff is only <code>test/</code>. Add a test asserting <code>merge-base</code> is non-empty and that <code>git diff main...HEAD --name-only</code> is test-only.</td>
+</tr>
+<tr>
+<td><strong>S0-2</strong></td>
+<td><strong>No ≥6 h unattended run log</strong> (mandatory rule). Longest recorded shift: 5.3 min (4 units, <code>runs-live-2/shifts/live-shift-1.json</code>). The sample report says <code>0 h 00 m unattended</code>.</td>
+<td><code>docs/verification-report.md:65</code>; <code>runs-live-2</code>.</td>
+<td>Start the real run by 23 Dec 12:29 UTC with <code>shift --hold --mode live</code>, planned <code>kill -9</code> at ~h2 and resume; keep <code>runs/</code> as evidence.</td>
+</tr>
+<tr>
+<td><strong>S0-3</strong></td>
+<td><strong>SonarQube gate on <code>main</code> does not exist.</strong> No Sonar project/key configured; fleet repo never scanned; <code>PROOFWRIGHT_GATE=cloud</code> never executed live. Auto-detection silently falls back to <code>local</code> when the 4 env vars are absent — a run can look successful while the Sonar gate is a stand-in.</td>
+<td><code>src/config.ts:47-52</code>; <code>docs/verification-report.md:63</code>; <code>src/tools.ts:646-651</code> labels local as “simulated OK”.</td>
+<td>Create SonarQube Cloud projects for fleet and target, scan both, set gate on <code>main</code>, export <code>SONAR_TOKEN</code>/<code>SONAR_PROJECT_KEY</code>/<code>SONAR_HOST_URL</code> + <code>GITHUB_TOKEN</code>/<code>GITHUB_REPO</code>, smoke one unit in cloud mode, and assert <code>gate.mode === "cloud"</code> in the report/artifact.</td>
+</tr>
+<tr>
+<td><strong>S0-4</strong></td>
+<td><strong>Repos are not public.</strong> <code>git remote -v</code> is empty for fleet and target; the public-repo rule (license + README + public) is unmet. LICENSE (MIT) and README exist.</td>
+<td><code>git remote -v</code> → none; <code>LICENSE:1</code>; <code>README.md:1</code>.</td>
+<td>Push both repos (public); pin the target commit SHA in the fleet README (see S2-11).</td>
+</tr>
+<tr>
+<td><strong>S0-5</strong></td>
+<td><strong>No demo video (≤3 min incl. pull-the-plug) and no feedback form.</strong> Crash rehearsal exists and runs in ~30 s in fixture mode, so the beat is filmable.</td>
+<td><code>docs/verification-report.md:66-67</code>; <code>scripts/crash-test.ts</code>.</td>
+<td>Record the storyboard in <code>DESIGN.md §5</code>; submit the feedback form.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s1--high">S1 — High</h3>
+<p>None beyond S0-1. The security issues below are S2 because the project’s own testbed is trusted; the env-exposure chain (S2-1) becomes <strong>S1 for any third-party target</strong>.</p>
+<h3 id="s2--medium">S2 — Medium</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Evidence</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>S2-1</strong></td>
+<td><strong>Vitest runs LLM-written tests with the fleet’s full environment</strong> (<code>GITHUB_TOKEN</code>, <code>SONAR_TOKEN</code>, <code>PROOFWRIGHT_LLM_KEY</code>, …). Tirion is given <code>allow-and-record</code>. A repo-borne prompt injection can become a test that reads <code>process.env</code> and fetches it out during the baseline run — before any gate. SECURITY.md acknowledges env inheritance but not the injection chain.</td>
+<td><code>src/core/runner.ts:198-203</code> (<code>env: { ...process.env, ... }</code>); <code>src/workers/tirion-entry.ts:172</code>; <code>docs/SECURITY.md:40-41,64-66</code>.</td>
+<td>Scrub the test-runner env to an allowlist (PATH, HOME, TMPDIR, CI, NO_COLOR, NODE_OPTIONS) and delete token vars explicitly; do not keep cloud tokens in the process that executes target code (read them from a file per API client, or run tests under a separate user).</td>
+</tr>
+<tr>
+<td><strong>S2-2</strong></td>
+<td><strong>Diff guard does not revert untracked files outside <code>test/</code>.</strong> <code>git checkout -- &amp;lt;path&amp;gt;</code> fails with “pathspec did not match” for new files; the pass throws (unit → needs-human) but the file stays in the worktree and is copied into every mutant run. “Anything else is reverted” is false for new files.</td>
+<td><code>src/tools.ts:365-369</code>; demo: <code>git checkout -- evil.ts</code> → <code>error: pathspec 'evil.ts' did not match…</code>, file survives. <code>docs/SECURITY.md:30-31</code>, <code>playbook/PROOFWRIGHT.md:13</code>.</td>
+<td>For each illegal path: <code>git checkout -- &lt;p&gt;</code> for tracked, <code>git clean -fd -- &lt;p&gt;</code> (or remove path directly after <code>safeJoin</code>) for untracked; then re-run <code>changedPaths</code> and fail if anything remains.</td>
+</tr>
+<tr>
+<td><strong>S2-3</strong></td>
+<td><strong>GitHub PAT is in <code>git</code> argv</strong> for <code>ls-remote</code> and <code>push</code> (<code>https://x-access-token:&amp;lt;token&amp;gt;@github.com/…</code>), visible in <code>ps</code>/<code>/proc/&amp;lt;pid&amp;gt;/cmdline</code>. SECURITY only claims the LLM key is not in argv and that token URLs are not remotes.</td>
+<td><code>src/gates/git.ts:85-94</code>; <code>src/tools.ts:398</code>.</td>
+<td>Use <code>GIT_ASKPASS</code> (temp script reading env) or a credential helper fed via env; keep the URL token-free.</td>
+</tr>
+<tr>
+<td><strong>S2-4</strong></td>
+<td><strong><code>--epoch</code> is not validated → path traversal.</strong> <code>shiftFile</code>/report use <code>${epochId}</code> directly; <code>--epoch ../../np-epoch-escape</code> wrote the morning report outside <code>--root</code>.</td>
+<td><code>src/shift.ts:50-52,151</code>; <code>src/cli.ts:91</code>. Repro below.</td>
+<td>Validate epoch with the same conservative charset as unit ids (<code>src/safety.ts</code>) and <code>safeJoin</code> under <code>runsRoot()</code>; reject otherwise.</td>
+</tr>
+<tr>
+<td><strong>S2-5</strong></td>
+<td><strong><code>.env</code> is neither gitignored nor loaded.</strong> <code>.env.example</code> says “Copy to .env and fill in; never commit real values”, but <code>.gitignore</code> has no <code>.env</code> and no dotenv/<code>--env-file</code> loader exists. Following the instruction risks committing tokens and silently does nothing.</td>
+<td><code>.gitignore:1-8</code>; <code>.env.example:1-2</code>; `grep dotenv</td>
+<td>env-file` → none.</td>
+</tr>
+<tr>
+<td><strong>S2-6</strong></td>
+<td><strong><code>merge_pr</code> does not check proof or gate itself.</strong> Only the workflow edge blocks it; a direct tool call (or any future graph edit) merges an unproven unit, and the local path writes <code>pr.json</code> and marks <code>merged</code>.</td>
+<td><code>src/tools.ts:657-706</code> (no assertion); graph guard <code>src/workflow.ts:120-124</code>.</td>
+<td>At the top of <code>merge_pr</code>: require <code>rec.probe?.verdict === "proven"</code>, <code>rec.gate?.status === "OK"</code>, ≥1 valid killed mutant; throw otherwise.</td>
+</tr>
+<tr>
+<td><strong>S2-7</strong></td>
+<td><strong>Morning report miscounts after a crash/restart.</strong> After killing a shift between units and resuming the same epoch, the report header said <code>1 units attempted · 1 PRs merged</code> while the same report listed <code>Merged: #101 … · #102 …</code> and <code>proven by mutant kill 2</code>. Skipped terminal units are not counted into <code>summary.merged/rejected/needsHuman</code>.</td>
+<td><code>src/shift.ts:198-204,228-230</code>; <code>src/shift.ts:84-99,113-121</code>. Repro below.</td>
+<td>Compute headline counts from <code>records</code>/<code>state</code> (or add skipped terminal units to the counters); add a restart-report test.</td>
+</tr>
+<tr>
+<td><strong>S2-8</strong></td>
+<td><strong>83 of 367 queued units (22.6 %) have zero mutable sites</strong> and are guaranteed <code>unverifiable</code> → <code>needs-human</code>, each after spending an Author pass. Provable ceiling is 284/367; the 6 h sizing claim counts all 367.</td>
+<td>Audit census (method in §6): 367 units / 147 files, <code>zeroSites=83</code>; <code>src/tools.ts:219-225,554</code>, <code>src/tools.ts:724-726</code>.</td>
+<td>Pre-screen the queue with the mutator (<code>planSites</code>-equivalent) and drop/tag <code>unverifiable</code> units before Author; report the expected provable yield.</td>
+</tr>
+<tr>
+<td><strong>S2-9</strong></td>
+<td><strong>Numeric config is unvalidated.</strong> <code>--window-minutes abc</code> → <code>windowMs=NaN</code> → <code>deadline=NaN</code>; <code>Date.now() &gt; deadline</code> is always false, so the window never closes and the shift will run the entire queue. <code>--max-units abc</code> disables the cap; <code>PROOFWRIGHT_GATE_POLL_MS=abc</code> yields a 0 ms poll loop.</td>
+<td><code>src/cli.ts:92-98</code>; <code>src/shift.ts:171,205</code>; repro log <code>window open, NaN ms</code>.</td>
+<td>Parse with a helper that rejects non-finite/non-positive values (fail fast).</td>
+</tr>
+<tr>
+<td><strong>S2-10</strong></td>
+<td><strong>Sonar auth/permission errors poll for the full timeout.</strong> <code>gate_check</code> catches every error inside the poll loop, so a wrong <code>SONAR_TOKEN</code> (401/403) waits 300 s per proven unit before parking — a 6.5 h run capped at ~72 units if the token is misconfigured.</td>
+<td><code>src/tools.ts:615-627</code>.</td>
+<td>Break on <code>SonarHttpError</code> status 401/403/404 (config error) and surface immediately; only retry transport/5xx/NONE.</td>
+</tr>
+<tr>
+<td><strong>S2-11</strong></td>
+<td><strong>Fleet repo is not self-contained.</strong> Tests and default target require a sibling <code>../target-testbed</code>; a standalone checkout fails 8/38 tests (3 files) and <code>shift</code> has no coverage file because <code>target-testbed/coverage/</code> is gitignored (README quickstart never says <code>npm run coverage</code>). README calls it “the bundled sample testbed”.</td>
+<td>Repro <code>np-head</code> (git archive) → `8 failed</td>
+<td>30 passed<code>; </code>tests/prove.test.ts:10<code>, </code>tests/runner.test.ts:10<code>; </code>src/config.ts:41-42<code>; </code>README.md:60`.</td>
+</tr>
+<tr>
+<td><strong>S2-12</strong></td>
+<td><strong>Two of the five agent roles have no effect.</strong> <code>adversary</code> and <code>gatekeeper</code> agent turns are executed and checkpointed, but their outputs are referenced nowhere; proof and gate decisions are made by deterministic tools. A judge asking “fleet or script with five names?” will find this.</td>
+<td><code>src/workflow.ts:61-72</code>; grep for <code>nodes.adversary</code>/<code>nodes.gatekeeper</code> → none; only scout/author/reporter outputs feed later steps (<code>:55,58,84</code>).</td>
+<td>Feed their content into <code>gate_check</code>/report (or make their verdict binding), or describe them honestly as advisory reviewers; at minimum record their output in the unit record.</td>
+</tr>
+<tr>
+<td><strong>S2-13</strong></td>
+<td><strong>README claims a Sonar fix round that is not implemented.</strong> README says gate failures “fetch PR issues and route them to a fix round” and “one fix round”. Actual: fetch issues → gate FAILED → <code>reject_unit</code> → <code>needs-human</code>. PRD §14 admits it is open; the playbook repeats it.</td>
+<td><code>README.md:89,118</code>; <code>src/tools.ts:628-640,721-723</code>; <code>playbook/PROOFWRIGHT.md:20</code>.</td>
+<td>Change README/playbook to “parks as needs-human with the failing conditions”, or wire the fix round before the run.</td>
+</tr>
+<tr>
+<td><strong>S2-14</strong></td>
+<td><strong>No in-repo tests for the credential and cloud paths.</strong> <code>npm test</code> covers core + safety + git helpers only. No repo tests for <code>gates/sonar.ts</code>, <code>gates/github.ts</code>, <code>gates/http.ts</code>, <code>workers/tirion.ts</code>, <code>tools.ts</code>, <code>shift.ts</code>, <code>schedule.ts</code>, <code>workflow.ts</code>, <code>roles.ts</code>. The 108 gate tests and 31 core tests exist only in <code>/opt/data/night-proof/lab</code> (both pass), and <code>lab/tirion-spike</code> is a script that vitest rejects (“No test suite found”). A judge cannot verify FR-7/8/12 from the repo.</td>
+<td><code>tests/</code> (6 files, 38 tests); lab run: 108 passed / 31 passed; <code>lab/tirion-spike/tirionWorker.test.ts</code> → 0 tests.</td>
+<td>Port <code>lab/gates/tests</code> into <code>fleet/tests/gates.*.test.ts</code>, add a <code>tools</code>/<code>shift</code> integration test, and a push-history test (S0-1).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s3--low--accuracy">S3 — Low / accuracy</h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Finding</th>
+<th>Evidence</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S3-1</td>
+<td>SECURITY.md: “Every role prompt states that repository content is data, not instructions”. Only the Tirion prompt and <code>docs/prompts/gatekeeper.md</code> have it; runtime role prompts and the playbook do not. Exposure is low (role agents have no repo-reading tools).</td>
+<td><code>docs/SECURITY.md:21-22</code>; <code>src/workers/tirion-entry.ts:104</code>; <code>src/roles.ts:13-43</code>; <code>playbook/PROOFWRIGHT.md</code>.</td>
+<td>Add the rule to <code>ROLE_CORE</code>/playbook or correct the doc.</td>
+</tr>
+<tr>
+<td>S3-2</td>
+<td>Playbook says a unit unproven after 3 passes becomes <code>rejected</code> (vacuous); actual and documented behavior (DESIGN §10) is <code>needs-human</code>. Every role sees the stale rule.</td>
+<td><code>playbook/PROOFWRIGHT.md:18</code> vs <code>src/tools.ts:710-741</code>.</td>
+<td>Update playbook.</td>
+</tr>
+<tr>
+<td>S3-3</td>
+<td>Kill switch is checked only between units, so latency can reach a full unit (author 420 s ×3 passes + mutants ≈ 30 min worst case); <code>run</code> ignores it entirely. SECURITY says “between units” so the claim is accurate; the demo risk is a slow stop.</td>
+<td><code>src/shift.ts:210,243-251</code>; <code>src/cli.ts:47-83</code>.</td>
+<td>Check inside author/probe loops (or abort signal) and document the latency.</td>
+</tr>
+<tr>
+<td>S3-4</td>
+<td>The scheduled path never enables <code>hold</code>, so an automated night can close when the queue drains; the 6 h safety net is only on the manual CLI <code>--hold</code>. Live pace (≈80 s/unit) makes drain unlikely before 6.5 h, but it is not wired.</td>
+<td><code>src/shift.ts:289-291</code>; <code>README.md:145</code>.</td>
+<td>Pass <code>hold: true</code> in <code>open_shift_window</code>.</td>
+</tr>
+<tr>
+<td>S3-5</td>
+<td>Report wording: “proven by mutant kill” counts <code>merged</code> units (a gate-failed unit with 3/3 killed prints <code>proven by mutant kill 0</code>); “What went wrong: (nothing rejected)” prints while a unit is parked unresolved; the checked-in sample report says <code>parked unresolved 0</code> with one needs-human.</td>
+<td><code>src/shift.ts:91-92,138-141</code>; repro gatefail report; <code>evidence/morning-report-sample.md:4-7</code>.</td>
+<td>Count proven by <code>probe.verdict</code>; include needs-human in “what went wrong”; regenerate the sample with current code.</td>
+</tr>
+<tr>
+<td>S3-6</td>
+<td>Evidence/claim drift: README describes the sample as “2 proven units + 1 vacuous unit rejected after three passes” but the report shows 1 needs-human / 0 rejected; PRD FR-3 says the session-skip path is “tested by crash rehearsal” but rehearsal scenario B is fixture mode and never touches <code>SubagentSupervisor</code>; DESIGN says the 4-unit live shift parked a unit “after a bounce” — <code>runs-live-2</code> failed with <code>tirion touched files outside tests/: est/…</code> (a path-parsing bug since fixed; the 3-pass park is <code>runs-live-5</code>).</td>
+<td><code>README.md:136</code>; <code>docs/PRD.md</code> FR-3; <code>DESIGN.md:141</code>; <code>runs-live-2</code> checkpoint error; <code>evidence/morning-report-sample.md</code>.</td>
+<td>Correct the claims or re-run the evidence after the fix.</td>
+</tr>
+<tr>
+<td>S3-7</td>
+<td><code>model.ts</code> ignores <code>PROOFWRIGHT_AUTH_JSON</code> (hardcodes <code>/opt/data/auth.json</code>); only <code>tirion-entry</code> honours it, while README documents it fleet-wide.</td>
+<td><code>src/model.ts:9,24-36</code>; <code>README.md:82</code>.</td>
+<td>Read the env var in <code>model.ts</code>.</td>
+</tr>
+<tr>
+<td>S3-8</td>
+<td><code>shift --crash-at</code> is silently ignored (the flag is parsed but only <code>run</code> passes <code>crashAt</code>). CLI usage lists <code>--crash-at</code> on <code>run</code> only, but a judge may try it on <code>shift</code>.</td>
+<td><code>src/cli.ts:65,100-107</code>.</td>
+<td>Pass it through or reject unknown flags.</td>
+</tr>
+<tr>
+<td>S3-9</td>
+<td>Target testbed README is stale: says 25 modules (now 147 per <code>git log</code>/queue) and points at <code>../lab/nightproof-core/fixtures/coverage-final.json</code>.</td>
+<td><code>target-testbed/README.md</code>; <code>target-testbed</code> git log <code>c0dfaf8</code>.</td>
+<td>Update module count and fixture path.</td>
+</tr>
+<tr>
+<td>S3-10</td>
+<td>Test seams <code>PROOFWRIGHT_FIXTURE_DELAY_MS</code> and <code>PROOFWRIGHT_SIMULATE_GATE_FAIL</code> are undocumented; verification-report claims “12 names, all documented in .env.example”. The simulate-fail switch is fail-closed (cannot fake a pass), so risk is low.</td>
+<td><code>src/tools.ts:274,642</code>; <code>docs/verification-report.md:37</code>; <code>.env.example</code>.</td>
+<td>Document them under a “test seams” heading.</td>
+</tr>
+<tr>
+<td>S3-11</td>
+<td>Local merge artifact <code>join(runsRoot(), unitId, "pr.json")</code> has no <code>safeJoin</code>/<code>assertSafeUnitId</code>; unitId is queue-derived today, so not reachable from the CLI, but inconsistent with the stated confinement.</td>
+<td><code>src/tools.ts:699</code>; <code>src/store.ts:68-76</code> (creates records for any id).</td>
+<td><code>assertSafeUnitId(unitId)</code> + <code>safeJoin</code> at tool entry points.</td>
+</tr>
+<tr>
+<td>S3-12</td>
+<td><code>changedPaths</code> still mis-parses quoted paths (spaces/non-ASCII): git quotes them, <code>slice(3)</code> leaves quotes → treated as illegal. Unit ids cannot contain spaces, so this only bites test helpers with spaces.</td>
+<td><code>src/gates/git.ts:57-68</code>; current test covers deleted paths only.</td>
+<td>Use <code>git status --porcelain=v1 -z</code> and parse NUL records.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="2-key-reproductions-actual-output-excerpts">2. Key reproductions (actual output excerpts)</h2>
+<p><strong>S0-1 — pushed branch is an orphan (simulated against a bare clone of the real testbed, using the real <code>ensureGitWorktree</code>/<code>commitPaths</code>/<code>pushBranch</code>):</strong></p>
+<pre><code>ensureGitWorktree ok: true
+push ok: true   * [new branch] HEAD -&gt; proofwright/np-src-pricing-shipping-L6-L11
+remote branches: main, proofwright/np-src-pricing-shipping-L6-L11
+merge-base main..branch: {"ok":false,"out":""}
+commits main..branch: 2
+branch root: 6d1f8f0…  (no parent)  proofwright: worktree base
+main root:   e546b48…  Expand sample testbed to 147 modules…
+</code></pre>
+<p><strong>S2-4 — epoch traversal (report written outside <code>--root</code>):</strong></p>
+<pre><code>$ node src/cli.ts shift np-nonexistent --mode scripted --epoch ../../np-epoch-escape --root …/np-epoch
+[nf] shift ../../np-epoch-escape: complete — attempted 0 …
+[nf] morning report: /opt/data/cache/scratch/np-epoch-escape.md
+</code></pre>
+<p><strong>S2-7 — report after SIGKILL mid-shift + resume (same epoch):</strong></p>
+<pre><code>run 1 (killed at 40 s): state → U1 merged (3/3), U2 authoring
+run 2: [nf] shift resume-test3: complete — attempted 1, merged 1, …, skipped 1
+report:
+  Shift … 1 units attempted · 1 PRs merged · 0 needs-human · 0 rejected
+  Tests written 2 · proven by mutant kill 2 …
+  Merged: #101 np-src-pricing-shipping-L6-L11 · #102 np-src-pricing-discount-L19-L22
+</code></pre>
+<p><strong>S2-9 — NaN window:</strong></p>
+<pre><code>$ node src/cli.ts shift np-nonexistent --mode scripted --window-minutes abc --hold --root …
+[nf] shift nan-test: window open, NaN ms, queue []
+</code></pre>
+<p><strong>S2-2 — untracked file survives “revert”:</strong></p>
+<pre><code>$ git checkout -- evil.ts
+error: pathspec 'evil.ts' did not match any file(s) known to git
+$ ls evil.ts      → evil.ts   (FILE SURVIVED)
+</code></pre>
+<p><strong>S2-8 — zero-mutable-site census over the real coverage (per-file <code>mutate(..., {includeOutsideRange:true})</code>, then count sites per unit line range — same filter as <code>planSites</code>):</strong></p>
+<pre><code>units=367 files=147 zeroSites=83
+hist(0..6+= {"0":83,"1":92,"2":44,"3":93,"4":20,"5":18,"6":17})
+examples: np-src-formatters-phone-L8-L12 (also asserted unverifiable in tests), np-src-math-factorial-L11-L11, np-src-collections-groupby-L32-L32 …
+</code></pre>
+<p><strong>S2-11 — standalone checkout of <code>HEAD</code> (<code>git archive</code>), sibling testbed absent:</strong></p>
+<pre><code>Test Files  3 failed | 3 passed (6)
+Tests       8 failed | 30 passed (38)
+</code></pre>
+<hr>
+<h2 id="3-securitymd-claimed-controls--verified">3. SECURITY.md claimed controls — verified?</h2>
+<table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Verdict</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Unit-id charset + <code>safeJoin</code> confinement</td>
+<td><strong>PASS</strong></td>
+<td><code>src/safety.ts:4-26</code>; 3 tests pass; used in <code>buildQueue</code>, <code>testFileFor</code>, <code>planSites</code>, mutant copy.</td>
+</tr>
+<tr>
+<td>“Every role prompt states repo content is data, not instructions”</td>
+<td><strong>FAIL (claim)</strong></td>
+<td>Only <code>tirion-entry.ts:104</code> and <code>docs/prompts/gatekeeper.md:10</code>; runtime <code>roles.ts</code>/playbook lack it. Low exposure.</td>
+</tr>
+<tr>
+<td>Author scope: non-<code>test/</code> changes reverted and pass fails</td>
+<td><strong>PARTIAL</strong></td>
+<td>Tracked paths reverted (<code>tools.ts:367</code>); untracked files survive (S2-2).</td>
+</tr>
+<tr>
+<td>Never pushes to <code>main</code>; lease-protected push</td>
+<td><strong>PASS (lease) / FAIL (cloud outcome)</strong></td>
+<td><code>branchName</code> forces <code>proofwright/…</code>; <code>--force-with-lease=&amp;lt;ref&amp;gt;:&amp;lt;sha&amp;gt;</code>; local bare-repo test passes. But branch is orphan (S0-1).</td>
+</tr>
+<tr>
+<td>Merge only after proof + Sonar <code>OK</code></td>
+<td><strong>PASS (graph) / PARTIAL (tool)</strong></td>
+<td><code>workflow.ts:114-124</code>; <code>gate_check</code> checks proof (<code>tools.ts:594-599</code>). <code>merge_pr</code> has no self-check (S2-6).</td>
+</tr>
+<tr>
+<td>Secrets: env-only; Tirion key not in argv; settings file has no key</td>
+<td><strong>PASS (LLM key)</strong></td>
+<td><code>tirion-entry.ts:61-76,160-171</code>; lab test; <code>config/tirion-settings.template.toml</code> has no key.</td>
+</tr>
+<tr>
+<td>“Secrets stay out of files and argv” (general)</td>
+<td><strong>PARTIAL</strong></td>
+<td>PAT in <code>git</code> argv (S2-3); <code>.env</code> not ignored (S2-5).</td>
+</tr>
+<tr>
+<td>Token URLs redacted from every git output</td>
+<td><strong>PASS</strong></td>
+<td><code>git.ts:21-23</code>, unit test; error paths use <code>pushed.stderr</code> already redacted.</td>
+</tr>
+<tr>
+<td>Hard caps: 3 passes, 3 mutants, 60 s test, author timeout, bounded gate poll</td>
+<td><strong>PASS</strong></td>
+<td><code>workflow.ts:38</code>; <code>tools.ts:45-46</code>; <code>config.ts:64-66</code>; <code>tools.ts:615-627</code>. Gate poll bound but auth-slow (S2-10).</td>
+</tr>
+<tr>
+<td>Kill switch</td>
+<td><strong>PASS (between units)</strong></td>
+<td><code>shift.ts:210</code>; verified with <code>KILL_SWITCH</code> present → <code>kill-switch</code>, attempted 0. Latency unbounded within a unit (S3-3).</td>
+</tr>
+<tr>
+<td><code>npm audit</code> clean</td>
+<td><strong>PASS</strong></td>
+<td><code>npm audit</code> and <code>--omit=dev</code>: 0 vulnerabilities.</td>
+</tr>
+<tr>
+<td>Tracked-file secret scan clean</td>
+<td><strong>PASS</strong></td>
+<td><code>git grep</code> for <code>ghp_/github_pat_/AKIA/sk-/xox/PRIVATE KEY/AIza</code> → only the scan regexes in <code>docs/verification-report.md</code>. No literals.</td>
+</tr>
+<tr>
+<td>Repo hygiene: runs/node_modules/coverage/.proofwright ignored</td>
+<td><strong>PASS (with <code>.env</code> gap)</strong></td>
+<td><code>.gitignore:1-8</code>; <code>.env</code> missing (S2-5).</td>
+</tr>
+<tr>
+<td>Atomic state, append-only JSONL, checkpoints</td>
+<td><strong>PASS</strong></td>
+<td><code>store.ts:40-45,95-106</code>; <code>workflow.ts:133-165</code>; crash rehearsal.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="4-functional-requirements-prd-7">4. Functional requirements (PRD §7)</h2>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-1 coverage → ranked queue; LCOV fallback; ids validated</td>
+<td><strong>Verified</strong></td>
+<td><code>coverage.ts:184-255</code>; <code>tools.ts:63-88</code>; 367 units; 9 coverage tests.</td>
+</tr>
+<tr>
+<td>FR-2 5-role Omega workflow, branch/loop/fallback, cap 3</td>
+<td><strong>Verified (caveat S2-12)</strong></td>
+<td><code>workflow.ts:46-130</code>; <code>MAX_AUTHOR_PASSES:38</code>; live evidence <code>runs-live-2</code> 4 steps. Two role outputs unused.</td>
+</tr>
+<tr>
+<td>FR-3 Tirion headless under supervisor, attempt-scoped files, session reuse</td>
+<td><strong>Verified (session-skip untested)</strong></td>
+<td><code>tools.ts:237-385</code>; <code>evidence/live-run-1/state.json</code> (33 609 ms, 9 tests, session <code>sess_8c22166a…</code>). Session-skip branch <code>tools.ts:303-316</code> has no test; PRD’s “tested by crash rehearsal” is false (S3-6).</td>
+</tr>
+<tr>
+<td>FR-4 ts-morph ROR/LCR/BOL ≤3, copy-mutate, Vitest per mutant, invalid excluded</td>
+<td><strong>Verified</strong></td>
+<td><code>mutator.ts:238-340</code>; <code>tools.ts:45,219-225,432-580</code>; 9 mutator tests; live 3/3 and 0/3.</td>
+</tr>
+<tr>
+<td>FR-5 proof gate (baseline, ≥1 valid, all killed, unverifiable)</td>
+<td><strong>Verified</strong></td>
+<td><code>tools.ts:554,594-599</code>; <code>prove.ts:212</code>; 5 prove tests; audit shift.</td>
+</tr>
+<tr>
+<td>FR-6 bounce ≤3 then <code>needs-human</code></td>
+<td><strong>Verified</strong></td>
+<td><code>workflow.ts:103-113</code>; <code>tools.ts:710-741</code>; <code>runs-live-5</code> (3 passes → needs-human), audit shift <code>discount-L15</code>.</td>
+</tr>
+<tr>
+<td>FR-7 Sonar gate (cloud) / stand-in (local); fail → needs-human</td>
+<td><strong>Partial</strong></td>
+<td>Local + simulated failure verified (audit <code>gatefail</code> → needs-human with issues). Cloud code <code>tools.ts:604-640</code> + <code>sonar.ts</code>, mocked tests only in <code>lab/gates</code> (not in repo); never live; auth-slow (S2-10).</td>
+</tr>
+<tr>
+<td>FR-8 idempotent merge</td>
+<td><strong>Partial</strong></td>
+<td>Local merge verified; <code>github.ts:816-1010</code> re-reads PR and treats 405/already-merged as success, mocked tests only; cloud unreachable end-to-end (S0-1).</td>
+</tr>
+<tr>
+<td>FR-9 atomic state, per-superstep checkpoints, per-mutant results, JSONL</td>
+<td><strong>Verified</strong></td>
+<td><code>store.ts</code>; <code>workflow.ts:133</code>; <code>tools.ts:539</code>; <code>CRASH-RESUME OK</code>.</td>
+</tr>
+<tr>
+<td>FR-10 shift loop, terminal skip, kill switch, hold, report</td>
+<td><strong>Verified (report bug S2-7)</strong></td>
+<td><code>shift.ts:161-272</code>; audit runs; restart report miscounts. Hold path exercised only by code (headless).</td>
+</tr>
+<tr>
+<td>FR-11 Omega durable nightly schedule, dedupe, worker drain</td>
+<td><strong>Verified</strong></td>
+<td><code>schedule.ts:77-131</code>; audit: <code>plan #1 queued=1 alreadyQueued=0</code>, <code>plan #2 queued=0 alreadyQueued=1</code>, one durable run succeeded. No hold (S3-4).</td>
+</tr>
+<tr>
+<td>FR-12 per-unit branch, lease push, one PR per unit</td>
+<td><strong>Partial</strong></td>
+<td><code>git.ts:84-95</code> + <code>tests/git.test.ts</code> vs bare repo; <code>ensurePullRequest</code> idempotent via state + 422 lookup. Cloud PR cannot be created due to orphan history (S0-1).</td>
+</tr>
+<tr>
+<td>FR-13 CLI run/resume/shift/schedule/inspect + crash script</td>
+<td><strong>Verified</strong></td>
+<td>All executed; <code>scripts/crash-test.ts</code>. (<code>shift --crash-at</code> ignored, S3-8.)</td>
+</tr>
+<tr>
+<td>FR-14 fixture author mode</td>
+<td><strong>Verified</strong></td>
+<td><code>tools.ts:266-286</code>; fixture shift, crash test, gatefail run.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="5-hackathon-mandatory-rules">5. Hackathon mandatory rules</h2>
+<table>
+<thead>
+<tr>
+<th>Rule</th>
+<th>Status</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Public repo with license + README</td>
+<td><strong>Missing</strong></td>
+<td>Both repos local only (<code>git remote -v</code> empty); MIT <code>LICENSE</code>, README present.</td>
+</tr>
+<tr>
+<td>Built during hackathon (Dec 17–23)</td>
+<td><strong>Verified</strong></td>
+<td>Fleet commits 21 Dec 11:46–12:51 UTC; target commits 21 Dec. All within window.</td>
+</tr>
+<tr>
+<td>SonarQube gate on <code>main</code></td>
+<td><strong>Missing</strong></td>
+<td>No project/key; fleet never scanned; cloud mode never live (S0-3).</td>
+</tr>
+<tr>
+<td>Uses both tools (Tirion + Omega)</td>
+<td><strong>Verified (local)</strong></td>
+<td><code>evidence/live-run-1</code> real Tirion session 33.6 s → 9 tests; Omega workflow checkpoints/events in <code>runs-live-2</code>; roles in <code>roles.ts</code>.</td>
+</tr>
+<tr>
+<td>≥6 h unattended log</td>
+<td><strong>Missing</strong></td>
+<td>Longest shift 5.3 min (4 units); no 6 h JSONL.</td>
+</tr>
+<tr>
+<td>≤3 min demo incl. pull-the-plug</td>
+<td><strong>Partial</strong></td>
+<td>Rehearsal works (<code>CRASH-RESUME OK</code>, ~30 s) and storyboard exists; no recording.</td>
+</tr>
+<tr>
+<td>Feedback form</td>
+<td><strong>Missing</strong></td>
+<td>None.</td>
+</tr>
+<tr>
+<td>No faked logs / staged demos</td>
+<td><strong>Verified (with labelling)</strong></td>
+<td>Fixture runs are labelled (<code>author.fixture</code>, <code>mode: local</code> in <code>pr.json</code>, report <code>status</code>); live evidence has real session ids/durations; Sonar is explicitly “simulated OK” in local mode. The README’s fix-round claim is a doc overclaim (S2-13), not a fake log.</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2 id="6-commands-reproduced-this-audit">6. Commands reproduced (this audit)</h2>
+<pre><code class="language-bash">cd /opt/data/night-proof/fleet
+npx tsc -p tsconfig.json                  # exit 0
+npm test                                  # 6 files, 38 tests passed
+node scripts/probe-queue.ts               # units: 367
+node scripts/crash-test.ts                # CRASH-RESUME OK (scenarios A + B), exit 0, ~30 s
+npm audit; npm audit --omit=dev           # found 0 vulnerabilities (both)
+git grep -nEI "ghp_|gho_|github_pat_|AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|xox[baprs]-|-----BEGIN .*PRIVATE KEY|AIza[0-9A-Za-z_-]{35}"  # only self-referential doc lines
+PROOFWRIGHT_AUTHOR_MODE=fixture PROOFWRIGHT_GATE=local \
+  node src/cli.ts shift np-src-pricing-shipping-L6-L11 np-src-pricing-discount-L15-L15 \
+  --mode scripted --window-minutes 2 --epoch audit-shift --root /opt/data/cache/scratch/np-audit-runs
+#   → 21.2 s: attempted 2, merged 1 (shipping, 3/3), needs-human 1 (discount-L15, 0/3 after 3 passes)
+#   → report: /opt/data/cache/scratch/np-audit-runs/reports/audit-shift.md
+node src/cli.ts schedule --now 2026-12-21T19:00:00Z --mode scripted --root … --window-ms 1
+#   → plan #1 queued=1 alreadyQueued=0; plan #2 queued=0 alreadyQueued=1; worker run succeeded
+PROOFWRIGHT_SIMULATE_GATE_FAIL=np-src-pricing-shipping-L6-L11 … shift …      # gate failed → needs-human, report written
+touch &amp;lt;root&amp;gt;/KILL_SWITCH &amp;&amp; … shift …                                       # kill-switch, attempted 0
+PROOFWRIGHT_COVERAGE=/nonexistent/cov.json … shift … (root with queue.json) # falls back to snapshot
+PROOFWRIGHT_COVERAGE=/nonexistent/cov.json … shift … (fresh root)           # throws "coverage file not found" + stack trace
+cd ../target-testbed &amp;&amp; npm test &amp;&amp; npm run typecheck &amp;&amp; git status --short # 17 files / 163 tests, clean
+cd ../lab/gates &amp;&amp; npx vitest run                                           # 4 files / 108 tests passed
+cd ../lab/nightproof-core &amp;&amp; npx vitest run                                 # 4 files / 31 tests passed
+cd ../lab/tirion-spike &amp;&amp; npx vitest run                                    # 1 file failed: "No test suite found"
+</code></pre>
+<p>Standalone check (<code>git archive HEAD</code> into a temp dir, sibling target absent): <code>8 failed | 30 passed (38)</code>.
+Zero-site census script: <code>/opt/data/cache/scratch/count-sites.ts</code> (<code>units=367 files=147 zeroSites=83</code>).
+Cloud-history simulation: <code>/opt/data/cache/scratch/cloud-hist.ts</code>.</p>
+<p><em>Artifacts written by this audit live under <code>/opt/data/cache/scratch/</code> (audit roots <code>np-*</code>) and this report; the repos were not modified. The crash rehearsal wrote its normal gitignored <code>runs/crash-test-a|b</code> outputs.</em></p>
+<hr>
+<h2 id="7-not-verifiable-without-credentials">7. Not verifiable without credentials</h2>
+<ul>
+<li><strong>SonarQube PR gate</strong> against the real API: gate poll → OK, PR issues fetch, condition parsing, auth/permission behavior (the 300 s poll on 401 in S2-10 is inferred from code, not observed live).</li>
+<li><strong>GitHub PR create / Sonar re-read / squash merge</strong> live; the S0-1 consequence (422 on unrelated histories) is inferred from local git (<code>merge-base</code> empty), not a live API call.</li>
+<li><strong>PAT-authenticated push</strong> and its redaction in real error output.</li>
+<li><strong>Tirion live</strong> runs (live-run evidence is from recorded artifacts; not re-executed here as instructed).</li>
+<li><strong>Omega live model</strong> role outputs and prompt-injection resistance of the live model.</li>
+<li><strong>The 6-hour run</strong> behavior (queue pacing, hold heartbeats, window enforcement, cost) — only fixture-scale shifts were run.</li>
+<li><strong>SonarQube scan of the fleet repo itself</strong> and its gate on <code>main</code>.</li>
+</ul>
+<h2 id="8-suggested-fix-order">8. Suggested fix order</h2>
+<ol>
+<li><strong>S0-1</strong> worktree history (blocker for cloud) + a <code>merge-base</code>/diff-names test; then one-unit cloud smoke test with real tokens.</li>
+<li><strong>S2-6</strong> gate assert in <code>merge_pr</code>; <strong>S2-4</strong> epoch validation; <strong>S2-2</strong> untracked-file clean; <strong>S2-9</strong> numeric validation.</li>
+<li><strong>S2-1</strong> env scrubbing for vitest; <strong>S2-3</strong> PAT via askpass; <strong>S2-5</strong> <code>.env</code> ignore + loader.</li>
+<li><strong>S2-7</strong> report counters after restart (this is the demo’s closing artifact); <strong>S2-8</strong> pre-screen unprovable units; <strong>S2-10</strong> fail-fast Sonar auth.</li>
+<li><strong>S2-11</strong> self-contained repo/testbed; <strong>S2-14</strong> port lab gate tests; <strong>S2-13/S3-6</strong> correct README/PRD/evidence claims; <strong>S2-12</strong> make the two unused roles count.</li>
+<li>Then the submission blockers: public repos, Sonar projects, the 6 h run (start by 23 Dec 12:29 UTC), video, feedback form.</li>
+</ol>
+</div> <nav class="docs-pager" aria-label="Documentation pages"> <a href="/docs/security/">← Security notes</a> <a href="/docs/rea-hermes-client/">REA on the Hermes clients →</a> </nav> </article> </div> </section>  </main> <footer class="site-footer" aria-label="Footer"> <div class="wrap"> <p class="footer-word">Proofwright</p> <div class="footer-grid"> <div class="footer-lead"> <h2>The claim</h2> <p>We don’t count coverage. We prove it: a test merges only when it kills a real injected mutant.</p> <p class="footer-status" data-slot="constraints">Status · 71 % complete
+Core 98 · Security 92 · Cloud 60 · Submission 25
+Cloud gate: not yet run (credentials pending)</p> </div> <div> <h2>Project</h2> <ul> <li><a href="/docs/readme/">README</a></li> <li><a href="/docs/prd/">PRD</a></li> <li><a href="/docs/verification-report/">Verification report</a></li> <li><a href="/docs/security/">Security notes</a></li> </ul> </div> <div> <h2>Evidence</h2> <ul> <li><a href="/docs/morning-report-sample/">Morning report</a></li> <li><a href="/docs/audit-independent/">Independent audit</a></li> <li><a href="/docs/rea-hermes-client/">REA notes</a></li> <li><a href="/docs/quality-checklist/">Quality checklist</a></li> </ul> </div> <div> <h2>Hackathon</h2> <ul> <li>WeMakeDevs Night Shift 2026</li> <li>Omega × Tirion × SonarQube</li> <li>Submission 23 Dec · 18:29 UTC</li> <li>Unattended window 00:30–07:00 IST</li> </ul> </div> </div> <div class="footer-bottom"> <span>Proofwright — tests that earn their merge.</span> <span>Built for WeMakeDevs Night Shift 2026 · Dec 2026</span> </div> </div> </footer> </div><script type="module">var e=document.getElementById(`main`);document.querySelector(`.skip`)?.addEventListener(`click`,t=>{t.preventDefault(),e?.focus({preventScroll:!0}),e?.scrollIntoView({behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`auto`:`smooth`})});var t=document.querySelector(`.site-header`),n=document.body.classList.contains(`blue-top`),r=()=>t?.classList.toggle(`solid`,!n||window.scrollY>56);window.addEventListener(`scroll`,r,{passive:!0}),r();var i=document.getElementById(`menuBtn`),a=document.getElementById(`mobileMenu`),o=e=>{a?.classList.toggle(`open`,e),i?.setAttribute(`aria-expanded`,String(e))};i?.addEventListener(`click`,()=>o(i.getAttribute(`aria-expanded`)!==`true`)),a?.addEventListener(`click`,e=>{e.target.closest(`a`)&&o(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&o(!1)});</script> </body> </html>

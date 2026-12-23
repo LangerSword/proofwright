@@ -1,0 +1,275 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><title>Quality checklist — Proofwright docs</title><meta name="description" content="The checklist every Proofwright role prompt and evidence bundle is held against."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0000f2"><meta name="color-scheme" content="light"><link rel="canonical" href="/docs/quality-checklist/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta property="og:site_name" content="Proofwright"><meta property="og:title" content="Quality checklist — Proofwright docs"><meta property="og:description" content="The checklist every Proofwright role prompt and evidence bundle is held against."><meta property="og:type" content="website"><meta property="og:image" content="/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Proofwright — Tests That Earn Their Merge."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Quality checklist — Proofwright docs"><meta name="twitter:description" content="The checklist every Proofwright role prompt and evidence bundle is held against."><meta name="twitter:image" content="/og.png"><link rel="preload" href="/_astro/oswald-latin-wght-normal.CzS3kehr.woff2" as="font" type="font/woff2" crossorigin><script>document.documentElement.classList.add("js");</script><style>
+    :root{--blue:#0000f2;--blue-deep:#000092;--paper:#f2f2f2;--paper-2:#fdfdfd;--ink:#1a1a1a;--muted:#56565f;--on-blue:#f2f2f2;--on-blue-dim:#d5dbff;--line:rgba(0,0,146,.30);--line-blue:rgba(242,242,242,.34);--fail:#b3261e;--font-heading:"Oswald Variable","Arial Narrow",sans-serif;--font-body:"Mona Sans Variable","Helvetica Neue",Arial,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--shell:1568px;--content:1096px;--ease:cubic-bezier(.22,.61,.36,1);--night:#05060a;--night-2:#0a0c12;--night-ink:#eef0f6;--night-muted:#a3a8b8;--night-line:rgba(238,240,246,.16);--stack-blue:#126ed3;--neon-pink:#ff4fd8;--neon-cyan:#57e6ff;--yellow:#ffd84d}
+    :focus-visible{outline:3px solid var(--blue-deep);outline-offset:2px}
+    .band-blue :focus-visible,.site-footer :focus-visible{outline-color:var(--on-blue)}
+  </style><link rel="stylesheet" href="/_astro/Base.hOJ5iiqu.css"><script type="module" src="/_astro/page.CQVzs717.js"></script></head> <body> <a class="skip" href="#main">Skip to the proof</a> <div class="sheet"> <div class="announce"> <p>Night Shift 2026 · Live unit proven: 3/3 mutants killed</p> <a class="announce-btn" href="/docs/morning-report-sample/">Read the morning report</a> </div> <header class="site-header" id="top"> <div class="wrap"> <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><i></i><i></i><i></i></button> <nav class="nav-group nav-left" aria-label="Sections"> <a class="nav-link" href="/bench/">The bench</a><a class="nav-link" href="/receipts/">Receipts</a> </nav> <a class="wordmark" href="/" data-slot="brand" aria-label="Proofwright — home"><span>Proof</span><span>wright</span></a> <div class="nav-group nav-right"> <a class="nav-link" href="/faq/">FAQ</a><a class="nav-link" href="/docs/" aria-current="page">Docs</a> <a class="cta" href="/docs/morning-report-sample/">Read the report</a> </div> </div> <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile sections"> <a href="/bench/">The bench</a><a href="/receipts/">Receipts</a><a href="/faq/">FAQ</a><a href="/docs/" aria-current="page">Docs</a> <a href="/docs/morning-report-sample/">Read the report</a> </nav> </header> <main id="main" tabindex="-1">  <section class="band-paper section page-top"> <div class="wrap docs-layout"> <aside class="docs-nav" aria-label="Documentation"> <span class="label">Documentation</span> <ul> <li><a href="/docs/readme/">Project README</a></li><li><a href="/docs/prd/">Product requirements</a></li><li><a href="/docs/verification-report/">Verification report</a></li><li><a href="/docs/morning-report-sample/">Morning report · sample</a></li><li><a href="/docs/security/">Security notes</a></li><li><a href="/docs/audit-independent/">Independent audit</a></li><li><a href="/docs/rea-hermes-client/">REA on the Hermes clients</a></li><li><a href="/docs/hermes-teardown/">Hermes teardown</a></li><li><a href="/docs/quality-checklist/" aria-current="page">Quality checklist</a></li><li><a href="/docs/env-example/">Environment template</a></li> </ul> </aside> <article class="docs-article"> <a class="doc-back" href="/docs/">← All documentation</a> <span class="docs-kicker">Design source</span> <h1 class="docs-title">Quality checklist</h1> <p class="docs-desc">The checklist every Proofwright role prompt and evidence bundle is held against.</p> <div class="prose"><h2 id="proofwright--scoring-checklist">Proofwright — scoring checklist</h2>
+<p>Use this before the main run, before the video, and 15 minutes before submission. Each rubric line maps to a Proofwright mechanism and to the thing a judge can actually see.</p>
+<h2 id="1-rubric-criteria">1. Rubric criteria</h2>
+<h3 id="tirion--sonarqube--25-pts">Tirion + SonarQube — 25 pts</h3>
+<p><strong>Judge asks:</strong> is Tirion the writer, and is SonarQube load-bearing rather than decorative?</p>
+<table>
+<thead>
+<tr>
+<th>Design / prompt choice</th>
+<th>Where it lives</th>
+<th>What the judge sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every test is written by <code>tirion --prompt @task.md --format result-json</code>; Author never edits <code>src/</code></td>
+<td><code>design/prompts/author.md</code> §Proof rules, §Budgets</td>
+<td><code>task.md</code> per unit + Tirion run transcript + PR diff whose <code>tests/</code> lines trace to a Tirion session id</td>
+</tr>
+<tr>
+<td>Tirion’s exit code and <code>result-json</code> outcome are the only authoring evidence; its summary is explicitly a self-report</td>
+<td><code>author.md</code> §Proof rules</td>
+<td>Author’s JSON handoff carrying <code>tirionSessionId</code>; log line with exit code</td>
+</tr>
+<tr>
+<td>Sonar gap queue: Scout reads <code>api/measures</code> + coverage; Sonar test smells (<code>S2699</code> assertions, <code>S2187</code> test-file-without-tests) routed to Author as findings</td>
+<td><code>scout.md</code>, <code>gatekeeper.md</code></td>
+<td><code>runs/queue.json</code> with Sonar measure values; a real Sonar issue fixed in a later commit</td>
+</tr>
+<tr>
+<td>Every PR gated by <code>/api/qualitygates/project_status?...&amp;pullRequest=…</code>; merge only on <code>OK</code></td>
+<td><code>gatekeeper.md</code> §Proof rules, §Budgets</td>
+<td>Gatekeeper log lines: <code>gate=pending → OK → merged</code>; SonarQube PR dashboard open in the video</td>
+</tr>
+<tr>
+<td>The fleet’s own repo is built with Tirion and kept gate-green from hour 1</td>
+<td>DESIGN §6 build plan</td>
+<td>Own-repo SonarQube project showing 0 bugs / 0 vulnerabilities on real code</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pre-empt:</strong> “you generated tests and ran them once” → show the gate poll and the merged PR with its Sonar status; “Sonar just runs at the end” → show a fix round triggered by a PR issue.</p>
+<h3 id="omega--25-pts">Omega — 25 pts</h3>
+<p><strong>Judge asks:</strong> is this a fleet with durable handoffs, or one script with five names?</p>
+<table>
+<thead>
+<tr>
+<th>Design / prompt choice</th>
+<th>Where it lives</th>
+<th>What the judge sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Five roles, each with one job, one handoff-in schema and one handoff-out schema</td>
+<td><code>design/prompts/*.md</code> §Handoff in/out</td>
+<td>The five JSON files in <code>runs/</code> naming <code>unitId</code> end to end</td>
+</tr>
+<tr>
+<td>Unit state machine <code>queued → authoring → mutating → gating → merged/rejected/needs-human</code>, checkpointed per phase <strong>and per mutant</strong></td>
+<td>DESIGN §3; <code>adversary.md</code> §State digest</td>
+<td><code>state.json</code> showing <code>mutantsDone: 2/3</code> mid-unit; restart log “resuming u-014 at mutant 2/3”</td>
+</tr>
+<tr>
+<td>Idempotent steps: Author re-checks branch/PR, Adversary resumes at mutant N, Gatekeeper re-reads PR state</td>
+<td><code>author.md</code>, <code>adversary.md</code>, <code>gatekeeper.md</code> §Budgets</td>
+<td><code>resume</code> after <code>kill -9</code> prints “skipped 7 merged units”; no duplicate PRs</td>
+</tr>
+<tr>
+<td>Append-only <code>runs/&amp;lt;date&amp;gt;.jsonl</code> with ISO timestamps, written by an Omega checkpointed workflow</td>
+<td><code>reporter.md</code> §Proof rules</td>
+<td><code>wc -l runs/2026-12-22.jsonl</code>, <code>tail</code> showing the restart gap</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pre-empt:</strong> “it’s a loop, not agents” → show three distinct tool surfaces (Tirion CLI, ts-morph mutator, Sonar API) and the refusal path (<code>needs-human</code>). “the checkpoint is a file you wrote by hand” → show the interrupted-mutant resume line.</p>
+<h3 id="both-tools-together--20-pts">Both tools together — 20 pts</h3>
+<p><strong>Judge asks:</strong> do Omega and Tirion compound, or sit in parallel?</p>
+<table>
+<thead>
+<tr>
+<th>Design / prompt choice</th>
+<th>Where it lives</th>
+<th>What the judge sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Every code change (tests and the playbook patch) is handed to Tirion; nothing merges before the PR’s SonarQube gate is green</td>
+<td><code>author.md</code>, <code>reporter.md</code>, <code>gatekeeper.md</code></td>
+<td>One unit traced end to end: Omega step → <code>tirion --prompt</code> → PR → Sonar gate → merge</td>
+</tr>
+<tr>
+<td>Adversary acts on Sonar findings: test smells and surviving mutants are the same signal (a test that proves nothing)</td>
+<td><code>adversary.md</code> §Proof rules; DESIGN §2</td>
+<td>A surviving mutant <code>&gt;</code>→<code>&gt;=</code> and the rewritten test in the same PR timeline</td>
+</tr>
+<tr>
+<td>The fleet’s own repo is also Omega-run and gate-green, so the toolchain proves itself on itself</td>
+<td>DESIGN §6</td>
+<td>SonarQube link in the README next to the Omega workflow id</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pre-empt:</strong> “you could swap either tool out” → the gate is in the loop’s only irreversible edge (merge); the writer is a supervised CLI worker whose resume id is part of the unit state.</p>
+<h3 id="would-a-real-team-leave-this-running--20-pts">Would a real team leave this running — 20 pts</h3>
+<p><strong>Judge asks:</strong> is this a recurring chore with honest output, or a demo that only works once?</p>
+<table>
+<thead>
+<tr>
+<th>Design / prompt choice</th>
+<th>Where it lives</th>
+<th>What the judge sees</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Niche is real test debt: coverage gates exist in CI; writing the test is the easy half, trusting it is the hard half</td>
+<td>DESIGN §2</td>
+<td>“Coverage is a lie you tell your CI” hook; target repo’s real uncovered modules</td>
+</tr>
+<tr>
+<td>Proof rule: unit passes only if ≥1 valid mutant and <strong>all</strong> valid mutants killed; no mutable sites → <code>unverifiable</code>, never merged as proven</td>
+<td><code>adversary.md</code> §Proof rules, §Handoff out</td>
+<td>Rejected/vacuous counts in the morning report; a <code>needs-human</code> unit with its reason</td>
+</tr>
+<tr>
+<td>Hard budgets stop runaway spend: 2 mutation rounds, 1 Sonar-fix round, per-unit token budget, gate timeout → park</td>
+<td><code>adversary.md</code>, <code>gatekeeper.md</code>, <code>author.md</code> §Budgets</td>
+<td>Log lines showing a bounce at round 2 followed by <code>verdict: survived</code> → <code>parked</code>, not a third round</td>
+</tr>
+<tr>
+<td>Nightly schedule + re-scan when the queue drains; report written for a human</td>
+<td><code>scout.md</code>, <code>reporter.md</code>; DESIGN §6 (recipe 41)</td>
+<td>6+ h of timestamps incl. a heartbeat after queue drain; morning report opened at the end</td>
+</tr>
+<tr>
+<td>Honest failure: “first test asserted only <code>typeof number</code>; mutant survived; rewrote to assert exact cents”</td>
+<td><code>reporter.md</code> §Proof rules</td>
+<td>That sentence in the report — it is the trust artifact</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Pre-empt:</strong> “one good night, then it rots” → playbook loop: Reporter proposes <code>PROOFWRIGHT.md</code> patch through Tirion and the gate; show the merged playbook PR.</p>
+<h3 id="demo--10-pts">Demo — 10 pts</h3>
+<p><strong>Judge asks:</strong> can I see trust being earned in 3 minutes?</p>
+<table>
+<thead>
+<tr>
+<th>Beat</th>
+<th>What is on screen</th>
+<th>Backed by</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0:00–0:20 hook</td>
+<td>uncovered function + vacuous test; mutant <code>&gt;</code>→<code>&gt;=</code> survives</td>
+<td><code>adversary.md</code> §Proof rules</td>
+</tr>
+<tr>
+<td>0:20–0:40 crew</td>
+<td>five roles, “proved or rejected, never trusted”</td>
+<td><code>design/prompts/</code> five files</td>
+</tr>
+<tr>
+<td>0:40–1:20 real run</td>
+<td>Scout queue → Tirion headless → mutant red = killed → PR → Sonar green → merged</td>
+<td><code>gatekeeper.md</code> gate poll log</td>
+</tr>
+<tr>
+<td>1:20–2:00 the night</td>
+<td>6 h of timestamps; bounced-then-rewritten test; rejected count</td>
+<td><code>runs/*.jsonl</code>, report</td>
+</tr>
+<tr>
+<td>2:00–2:35 pull-the-plug</td>
+<td><code>kill -9</code> at mutant 2/3; restart; “resuming unit X at mutant 2/3; skipped 7 merged”</td>
+<td><code>adversary.md</code> §State digest, DESIGN §5</td>
+</tr>
+<tr>
+<td>2:35–3:00 closer</td>
+<td>morning report + coverage delta + SonarQube dashboard + PR links</td>
+<td><code>reporter.md</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-hermes-principle--proofwright-mechanism--how-a-judge-sees-it">2. Hermes principle → Proofwright mechanism → how a judge sees it</h2>
+<table>
+<thead>
+<tr>
+<th>Hermes principle (source)</th>
+<th>Proofwright mechanism</th>
+<th>How a judge sees it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tiered prompt: stable → context → volatile, rebuilt only on compaction (<code>agent/system_prompt.py:808-883</code>)</td>
+<td>Frozen role core + playbook + state digest, recomposed at checkpoints only (<code>prompts/README.md</code>)</td>
+<td>Same role contract across units; digest differs per unit; no prompt drift mid-shift</td>
+</tr>
+<tr>
+<td>Evidence ledger + verify-on-stop, attributed runs only (<code>agent/verification_stop.py:169-241</code>, <code>verification_evidence.py:553-597</code>)</td>
+<td>Proof gate: fresh coverage delta, mutant attestations, exit codes; self-report never evidence</td>
+<td>A unit that cannot produce evidence is parked, not merged</td>
+</tr>
+<tr>
+<td>Bounded nudges, then stop (<code>verification_stop.py:170-175</code>, <code>turn_stop_gates.py:196-206</code>)</td>
+<td>2 mutation rounds / 1 Sonar-fix round; “if X fails twice → needs-human”</td>
+<td>Budget exhaustion lines in the log; no infinite Author⇄Adversary ping-pong</td>
+</tr>
+<tr>
+<td>Loop guardrails: identical-call steer at 3, cycle detection (<code>agent/tool_guardrails.py:40-49, 293-300</code>)</td>
+<td>Per-unit step budget + “never re-issue the same failed command” in every prompt</td>
+<td>Adversary moving from mutant 1 to 2 to 3, not re-running mutant 1</td>
+</tr>
+<tr>
+<td>Iteration budget as backstop (<code>agent/iteration_budget.py:26-67</code>)</td>
+<td><code>{{tokenBudget}}</code> per unit, <code>max_turns</code> on each role</td>
+<td>Shift does not stall on one unit; report shows time per unit</td>
+</tr>
+<tr>
+<td>Subagents isolated, self-reports not facts, schema + one retry (<code>tools/delegate_task_tool.py:77-80</code>, <code>agent/subagents/output_schema.py:3-7</code>)</td>
+<td>Every handoff is schema-checked JSON; “self-report” wording in each proof-rules section</td>
+<td>A correction turn in the log, then a valid handoff; raw text preserved</td>
+</tr>
+<tr>
+<td>Summary budget + spill pointer (<code>agent/subagents/results.py:165-173, 198-242</code>)</td>
+<td>Reporter reads the JSONL, not context; report counts computed by code</td>
+<td>Morning report totals reconcile with <code>wc -l</code> of events</td>
+</tr>
+<tr>
+<td>Compaction handoff: REFERENCE ONLY, latest message wins, hypotheses labelled (<code>session_rules/turns.py:288-318</code>, <code>agent/context_compressor_prompt_rules.py:11-21</code>)</td>
+<td><code>state.json</code> + JSONL are the only memory; “UNVERIFIED” never becomes “proven”</td>
+<td>After restart, resume reads state first, not a summary</td>
+</tr>
+<tr>
+<td>Deferred tool catalog: few tools, index not manual (<code>tools/deferral.py:537-627</code>)</td>
+<td>≤4 tools per role; playbook is pointers, bodies load on demand</td>
+<td>Each role’s transcript shows only its own tools</td>
+</tr>
+<tr>
+<td>Memory vs skills: narrow facts, declarative, hard cap; procedures in skills (<code>agent/prompt_builder.py:200-238</code>)</td>
+<td><code>PROOFWRIGHT.md</code> + <code>skills/</code> hold repo procedures; a shift lesson is a patch</td>
+<td>Playbook PR with “in this repo assert exact rounding, not <code>typeof number</code>”</td>
+</tr>
+<tr>
+<td>Guarded boundaries: approvals (<code>approval/gate.py:1-12</code>), read-back after external writes (<code>agent/prompt_builder.py:481-489</code>), untrusted output as data (<code>agent/tool_dispatch_helpers.py:703-727</code>)</td>
+<td>Merge is the only irreversible edge; re-read PR after merge; target-repo text treated as data</td>
+<td>Gatekeeper log “merge returned ok → re-read state: merged”; no force-push</td>
+</tr>
+<tr>
+<td>Untrusted context files blocked, not warned (<code>agent/prompt_builder.py:89-115</code>)</td>
+<td>Target repo issues/PR comments never alter the proof rules</td>
+<td>A prompt-injection-ish issue title in the log, ignored</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-final-15-minute-check">3. Final 15-minute check</h2>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" disabled> Every merged PR has a SonarQube PR gate <code>OK</code> in <code>runs/*.jsonl</code>; count equals the report’s <code>merged</code>.</li>
+<li class="task-list-item"><input type="checkbox" disabled> At least one <code>rejected</code> and one <code>needs-human</code> with a concrete reason — honesty is part of the score.</li>
+<li class="task-list-item"><input type="checkbox" disabled> <code>state.json</code> mid-mutant and resume log exist for the pull-the-plug beat.</li>
+<li class="task-list-item"><input type="checkbox" disabled> Own repo: Sonar gate green, CI green, README links to the gate, the log, the report, the video.</li>
+<li class="task-list-item"><input type="checkbox" disabled> All five role prompts in the repo match <code>design/prompts/*.md</code> (they are the deliverable’s design evidence).</li>
+<li class="task-list-item"><input type="checkbox" disabled> Video ≤ 3:00, red/green mutant visible, morning report readable, no staged kills.</li>
+</ul>
+</div> <nav class="docs-pager" aria-label="Documentation pages"> <a href="/docs/hermes-teardown/">← Hermes teardown</a> <a href="/docs/env-example/">Environment template →</a> </nav> </article> </div> </section>  </main> <footer class="site-footer" aria-label="Footer"> <div class="wrap"> <p class="footer-word">Proofwright</p> <div class="footer-grid"> <div class="footer-lead"> <h2>The claim</h2> <p>We don’t count coverage. We prove it: a test merges only when it kills a real injected mutant.</p> <p class="footer-status" data-slot="constraints">Status · 71 % complete
+Core 98 · Security 92 · Cloud 60 · Submission 25
+Cloud gate: not yet run (credentials pending)</p> </div> <div> <h2>Project</h2> <ul> <li><a href="/docs/readme/">README</a></li> <li><a href="/docs/prd/">PRD</a></li> <li><a href="/docs/verification-report/">Verification report</a></li> <li><a href="/docs/security/">Security notes</a></li> </ul> </div> <div> <h2>Evidence</h2> <ul> <li><a href="/docs/morning-report-sample/">Morning report</a></li> <li><a href="/docs/audit-independent/">Independent audit</a></li> <li><a href="/docs/rea-hermes-client/">REA notes</a></li> <li><a href="/docs/quality-checklist/">Quality checklist</a></li> </ul> </div> <div> <h2>Hackathon</h2> <ul> <li>WeMakeDevs Night Shift 2026</li> <li>Omega × Tirion × SonarQube</li> <li>Submission 23 Dec · 18:29 UTC</li> <li>Unattended window 00:30–07:00 IST</li> </ul> </div> </div> <div class="footer-bottom"> <span>Proofwright — tests that earn their merge.</span> <span>Built for WeMakeDevs Night Shift 2026 · Dec 2026</span> </div> </div> </footer> </div><script type="module">var e=document.getElementById(`main`);document.querySelector(`.skip`)?.addEventListener(`click`,t=>{t.preventDefault(),e?.focus({preventScroll:!0}),e?.scrollIntoView({behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`auto`:`smooth`})});var t=document.querySelector(`.site-header`),n=document.body.classList.contains(`blue-top`),r=()=>t?.classList.toggle(`solid`,!n||window.scrollY>56);window.addEventListener(`scroll`,r,{passive:!0}),r();var i=document.getElementById(`menuBtn`),a=document.getElementById(`mobileMenu`),o=e=>{a?.classList.toggle(`open`,e),i?.setAttribute(`aria-expanded`,String(e))};i?.addEventListener(`click`,()=>o(i.getAttribute(`aria-expanded`)!==`true`)),a?.addEventListener(`click`,e=>{e.target.closest(`a`)&&o(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&o(!1)});</script> </body> </html>

@@ -1,0 +1,94 @@
+{
+  "fleet_tests": 116,
+  "fleet_test_files": 11,
+  "target_total_tests": 1920,
+  "target_total_test_files": 281,
+  "target_baseline_tests": 163,
+  "target_baseline_test_files": 17,
+  "proof_tests_added": 1757,
+  "proof_test_files": 264,
+  "merged_units_union": 264,
+  "merged_s1": 102,
+  "merged_s2": 161,
+  "merged_retry_extra": 1,
+  "events": {
+    "author_passes_done": 359,
+    "author_duration_ms_median": 44332,
+    "author_duration_ms_max": 369122,
+    "mutants_injected_events": 754,
+    "mutants_killed": 646,
+    "mutants_survived": 108,
+    "mutants_invalid": 0,
+    "probe_done": 359,
+    "verdicts": {
+      "proven": 268,
+      "vacuous": 91
+    },
+    "gate_events": 267,
+    "gate_cloud_ok": 263,
+    "merge_events": 263
+  },
+  "needs_human_final": {
+    "weak test (survivor after 3 passes)": 17,
+    "no mutable site (unverifiable)": 83,
+    "author session failed": 2,
+    "Sonar gate failed": 1
+  },
+  "needs_human_total": 103,
+  "shift1": {
+    "epochId": "night-shift-1",
+    "status": "complete",
+    "startedAt": "2026-12-22T19:32:19.279Z",
+    "endedAt": "2026-12-23T02:12:19.329Z",
+    "durationMs": 24000050,
+    "attempted": 367,
+    "merged": 102,
+    "rejected": 0,
+    "needsHuman": 265,
+    "skipped": 140
+  },
+  "shift2": {
+    "epochId": "night-shift-2",
+    "status": "complete",
+    "startedAt": "2026-12-23T00:01:00.298Z",
+    "endedAt": "2026-12-23T04:01:00.314Z",
+    "durationMs": 14400016,
+    "attempted": 181,
+    "merged": 161,
+    "rejected": 0,
+    "needsHuman": 20,
+    "skipped": 0
+  },
+  "sample": {
+    "unit": "np-src-validators-port-L21-L21",
+    "pr": 283,
+    "scout_at": "2026-12-23T03:55:29.571Z",
+    "pr_opened_at": "2026-12-23T03:57:10.627Z",
+    "author_duration_ms": 80722,
+    "baseline_exit": 0,
+    "mutants": [
+      {
+        "id": "mut-fc16a05e74",
+        "line": 21,
+        "from": ">",
+        "to": ">="
+      },
+      {
+        "id": "mut-34f0120beb",
+        "line": 21,
+        "from": "<",
+        "to": "<="
+      },
+      {
+        "id": "mut-efb4352180",
+        "line": 21,
+        "from": "&&",
+        "to": "||"
+      }
+    ],
+    "verdict": "proven",
+    "verdict_at": "2026-12-23T03:57:32.069Z",
+    "gate_ok_at": "2026-12-23T03:58:28.966Z",
+    "merged_at": "2026-12-23T03:58:32.431Z"
+  }
+}

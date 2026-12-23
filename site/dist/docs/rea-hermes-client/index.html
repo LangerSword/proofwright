@@ -1,0 +1,167 @@
+<!DOCTYPE html><html lang="en"> <head><meta charset="utf-8"><title>REA on the Hermes clients — Proofwright docs</title><meta name="description" content="Static reverse-engineering of Hermes' shipped web dashboard and desktop web bundle, with evidence ids and limitations."><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#0000f2"><meta name="color-scheme" content="light"><link rel="canonical" href="/docs/rea-hermes-client/"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/manifest.webmanifest"><meta property="og:site_name" content="Proofwright"><meta property="og:title" content="REA on the Hermes clients — Proofwright docs"><meta property="og:description" content="Static reverse-engineering of Hermes' shipped web dashboard and desktop web bundle, with evidence ids and limitations."><meta property="og:type" content="website"><meta property="og:image" content="/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Proofwright — Tests That Earn Their Merge."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="REA on the Hermes clients — Proofwright docs"><meta name="twitter:description" content="Static reverse-engineering of Hermes' shipped web dashboard and desktop web bundle, with evidence ids and limitations."><meta name="twitter:image" content="/og.png"><link rel="preload" href="/_astro/oswald-latin-wght-normal.CzS3kehr.woff2" as="font" type="font/woff2" crossorigin><script>document.documentElement.classList.add("js");</script><style>
+    :root{--blue:#0000f2;--blue-deep:#000092;--paper:#f2f2f2;--paper-2:#fdfdfd;--ink:#1a1a1a;--muted:#56565f;--on-blue:#f2f2f2;--on-blue-dim:#d5dbff;--line:rgba(0,0,146,.30);--line-blue:rgba(242,242,242,.34);--fail:#b3261e;--font-heading:"Oswald Variable","Arial Narrow",sans-serif;--font-body:"Mona Sans Variable","Helvetica Neue",Arial,sans-serif;--font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;--shell:1568px;--content:1096px;--ease:cubic-bezier(.22,.61,.36,1);--night:#05060a;--night-2:#0a0c12;--night-ink:#eef0f6;--night-muted:#a3a8b8;--night-line:rgba(238,240,246,.16);--stack-blue:#126ed3;--neon-pink:#ff4fd8;--neon-cyan:#57e6ff;--yellow:#ffd84d}
+    :focus-visible{outline:3px solid var(--blue-deep);outline-offset:2px}
+    .band-blue :focus-visible,.site-footer :focus-visible{outline-color:var(--on-blue)}
+  </style><link rel="stylesheet" href="/_astro/Base.hOJ5iiqu.css"><script type="module" src="/_astro/page.CQVzs717.js"></script></head> <body> <a class="skip" href="#main">Skip to the proof</a> <div class="sheet"> <div class="announce"> <p>Night Shift 2026 · Live unit proven: 3/3 mutants killed</p> <a class="announce-btn" href="/docs/morning-report-sample/">Read the morning report</a> </div> <header class="site-header" id="top"> <div class="wrap"> <button class="menu-btn" type="button" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><i></i><i></i><i></i></button> <nav class="nav-group nav-left" aria-label="Sections"> <a class="nav-link" href="/bench/">The bench</a><a class="nav-link" href="/receipts/">Receipts</a> </nav> <a class="wordmark" href="/" data-slot="brand" aria-label="Proofwright — home"><span>Proof</span><span>wright</span></a> <div class="nav-group nav-right"> <a class="nav-link" href="/faq/">FAQ</a><a class="nav-link" href="/docs/" aria-current="page">Docs</a> <a class="cta" href="/docs/morning-report-sample/">Read the report</a> </div> </div> <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile sections"> <a href="/bench/">The bench</a><a href="/receipts/">Receipts</a><a href="/faq/">FAQ</a><a href="/docs/" aria-current="page">Docs</a> <a href="/docs/morning-report-sample/">Read the report</a> </nav> </header> <main id="main" tabindex="-1">  <section class="band-paper section page-top"> <div class="wrap docs-layout"> <aside class="docs-nav" aria-label="Documentation"> <span class="label">Documentation</span> <ul> <li><a href="/docs/readme/">Project README</a></li><li><a href="/docs/prd/">Product requirements</a></li><li><a href="/docs/verification-report/">Verification report</a></li><li><a href="/docs/morning-report-sample/">Morning report · sample</a></li><li><a href="/docs/security/">Security notes</a></li><li><a href="/docs/audit-independent/">Independent audit</a></li><li><a href="/docs/rea-hermes-client/" aria-current="page">REA on the Hermes clients</a></li><li><a href="/docs/hermes-teardown/">Hermes teardown</a></li><li><a href="/docs/quality-checklist/">Quality checklist</a></li><li><a href="/docs/env-example/">Environment template</a></li> </ul> </aside> <article class="docs-article"> <a class="doc-back" href="/docs/">← All documentation</a> <span class="docs-kicker">Research</span> <h1 class="docs-title">REA on the Hermes clients</h1> <p class="docs-desc">Static reverse-engineering of Hermes&#39; shipped web dashboard and desktop web bundle, with evidence ids and limitations.</p> <div class="prose"><h2 id="rea-notes--static-analysis-of-the-shipped-hermes-clients">REA notes — static analysis of the shipped Hermes clients</h2>
+<p>Tool: REA (<code>npx -y rea-agents@7.1.0</code>, skill <code>reverse-engineer-anything</code>, CLI path — no MCP registration
+needed for JavaScript applications). The Hermes server is readable Python source, so REA is not the
+right tool for the agent core (see <code>docs/REA-notes.md</code>); it <em>is</em> the right tool for what Hermes ships
+to users: the compiled dashboard bundle and the desktop web bundle. Evidence is static
+(ast-static-analysis + relationship inference), not runtime observation.</p>
+<h2 id="target-1--hermes-web-dashboard-opthermeshermes_cliweb_dist">Target 1 — Hermes web dashboard (<code>/opt/hermes/hermes_cli/web_dist</code>)</h2>
+<p>Command (run from <code>/opt/data/night-proof/rea</code>):</p>
+<pre><code class="language-bash">npx -y rea-agents@7.1.0 analyze-javascript-application /opt/hermes/hermes_cli/web_dist \
+  --detail summary --evidence_output /opt/data/night-proof/rea/web-dist-evidence.json --json
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artifact sha256 (directory)</td>
+<td><code>7123f698f6be3f29e0b352f1dd13525ae64cc5a40329fa753ce2e8ddcfc67577</code></td>
+</tr>
+<tr>
+<td>Summary evidence id</td>
+<td><code>ev_30d02cb3f3ee2bd8ba1b2fb4a3cc61a845ecdbf91578e3db319d28d7e877a96f</code></td>
+</tr>
+<tr>
+<td>Parent analysis evidence id</td>
+<td><code>ev_e5042ec294613c9b329a3f08c57a97b84b0c2fdc5d0b8bda11b4e46d787284c7</code></td>
+</tr>
+<tr>
+<td>Files / JS parsed</td>
+<td>41 relevant, 39 parsed (0 parse failures, 0 invalid UTF-8)</td>
+</tr>
+<tr>
+<td>Source size</td>
+<td>2,345,325 text bytes; <strong>481,810 AST nodes</strong>; 1,009 findings</td>
+</tr>
+<tr>
+<td>Application graph</td>
+<td>161 nodes (61 modules, 39 assets, 8 endpoints, 3 storage, 3 artifacts, 1 renderer, 46 unknown), 854 edges (702 imports, 107 contains, 29 exposes, 9 calls, 5 persists_to)</td>
+</tr>
+<tr>
+<td>Semantic graph</td>
+<td>49,566 nodes (36,667 expressions, 3,778 call-sites, 2,614 property slots, 2,374 bindings, 1,392 literals, 933 functions, 59 boundaries), 914 evidence contexts, 930 fingerprints</td>
+</tr>
+<tr>
+<td>Routes</td>
+<td>1 route pattern: <code>/config</code> (navigation target, 2 occurrences)</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td><code>localStorage</code> getItem / setItem / removeItem only (3 storage nodes, 5 persists_to edges); no cookie, no IndexedDB observed</td>
+</tr>
+<tr>
+<td>Network</td>
+<td>route node <code>/api/ws</code> (WebSocket) + candidate RPC endpoints: <code>session.create</code>, <code>resume</code>, <code>file</code> (get), <code>config.set</code>, <code>model.options</code> — mechanism <code>call:t.request</code> / <code>call:u.request</code> / <code>call:WebSocket</code></td>
+</tr>
+<tr>
+<td>Renderer</td>
+<td>single entry <code>index.html</code>; web build has <strong>no</strong> Electron IPC (all IPC counts 0)</td>
+</tr>
+<tr>
+<td>Sink scan (text)</td>
+<td><code>eval(</code> 0, <code>new Function</code> 0, <code>innerHTML</code> 0, <code>dangerouslySetInnerHTML</code> 0, <code>document.cookie</code> 0, <code>postMessage</code> 0 — <code>WebSocket</code> 29, <code>/api/</code> 8, <code>localStorage</code> 25, <code>sessionStorage</code> 6</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Observations (static, from REA evidence):</strong> the shipped dashboard is a thin client — one WebSocket
+route (<code>/api/ws</code>) plus a small set of RPC-style calls; persistence is browser <code>localStorage</code> only;
+there is no HTML-injection sink in the bundle strings; the web build carries no Electron IPC surface.</p>
+<p><strong>Inferences (not proof):</strong> the client delegates all authority to the gateway over <code>/api/ws</code>, and the
+browser keeps only client-side state — which matches the server-side design rule we ported: <em>an agent’s
+output is a proposal; the boundary verifies it</em>. REA static analysis cannot show what the server does
+with a request, and string scans are not a taint analysis.</p>
+<p><strong>Limitations carried from REA:</strong> semantic coverage is <code>partial</code>/<code>truncated</code> (coverage
+<code>complete-within-view</code> for the summary view: 72/72 records examined); 46 application unknowns and
+43,268 semantic unknowns remain; alias selection expansion was bounded (max 512 extra selector states);
+boundary extraction covers unshadowed JSON/global coercions and parse/validation candidates only.
+Endpoint values marked <code>candidate</code> are name-based inference (<code>call:t.request</code> with a string argument),
+not confirmed wire paths.</p>
+<p><strong>Raw artefacts (not committed):</strong> <code>rea/web-dist-evidence.json</code> (111 MB), <code>rea/web-dist-summary.json</code>
+(22 KB, copied to <code>evidence/rea/</code>), progress log <code>rea/web-dist-err.txt</code>.</p>
+<h2 id="target-2--hermes-desktop-web-bundle-opthermesappsdesktopdist-webapp">Target 2 — Hermes desktop web bundle (<code>/opt/hermes/apps/desktop/dist-webapp</code>)</h2>
+<p>Same command against the 34 MB desktop web bundle (renderer assets; the Electron main/preload code is
+not in this artifact):</p>
+<table>
+<thead>
+<tr>
+<th>Fact</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Artifact sha256</td>
+<td><code>e79f2e1df515a77e41afd8161716d5230bedd3ffbf805b26a9b448ddb1035961</code></td>
+</tr>
+<tr>
+<td>Summary evidence id</td>
+<td><code>ev_28468a37be36e63d733e25ddfb898f3953f2215240144093d57157c9d2d40b9c</code></td>
+</tr>
+<tr>
+<td>Parent analysis evidence id</td>
+<td><code>ev_1e12dea9b008b0f37aef4242cd02028e9a89439de15945a645b3b465c84ae1f2</code></td>
+</tr>
+<tr>
+<td>Files / JS parsed</td>
+<td>460 relevant, 454 parsed (0 parse failures, 0 invalid UTF-8)</td>
+</tr>
+<tr>
+<td>Size</td>
+<td>19,849,474 text bytes; <strong>2,611,057 AST nodes</strong>; 5,662 findings</td>
+</tr>
+<tr>
+<td>Application graph</td>
+<td>1,526 nodes (454 assets, 217 modules, 7 endpoint candidates, 1 storage, 7 artifacts, 1 renderer, 839 unknown), 2,418 edges (1,347 contains, 891 imports, 170 exposes, 7 calls)</td>
+</tr>
+<tr>
+<td>Semantic graph</td>
+<td>56,545 nodes</td>
+</tr>
+<tr>
+<td>Electron extraction</td>
+<td>all Electron counters 0 for this artifact (browser windows / preload / context bridge / IPC / utility processes) — this is the renderer web bundle, <strong>not</strong> the Electron main process</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>one <code>indexedDB</code> storage node (<code>self.indexedDB.open</code>)</td>
+</tr>
+<tr>
+<td>Endpoint candidates</td>
+<td>7 <code>network</code> candidates whose values are canvas/style property strings (<code>stroke</code>, <code>edge</code>, <code>class</code>, <code>font-size</code>, …) — name-based candidates, not URLs; no routes in the route inventory</td>
+</tr>
+<tr>
+<td>Source coverage</td>
+<td>syntax complete 454/454; semantics complete 400, limited 45, not examined 9; 140 sources with unknowns; parent application coverage <code>partial</code></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Observation:</strong> the desktop client bundle is a large renderer app (UI kit, emoji assets, canvas/frame
+code) with browser-local persistence (<code>indexedDB</code>) and no server route literals of its own; Electron
+boundary facts are not observable from this artifact (they live in the desktop’s Electron main/preload
+code, which REA reports as not present here).</p>
+<p><strong>Limitations:</strong> 857 limitation entries and a <code>partial</code> application graph in the parent Evidence;
+candidate endpoints are inferred from call/property names, not confirmed network destinations.</p>
+<p><strong>Raw artefacts (not committed):</strong> <code>rea/desktop-webapp-evidence.json</code> (127 MB),
+<code>rea/desktop-webapp-summary.json</code> (26 KB, copied to <code>evidence/rea/</code>), progress log
+<code>rea/desktop-webapp-err.txt</code>.</p>
+<h2 id="what-we-changed-in-proofwright-because-of-the-rea-look">What we changed in Proofwright because of the REA look</h2>
+<ul>
+<li>Kept the trust boundary explicit: every model/CLI output is a self-report; only the Adversary’s
+mutant attestations and process exit codes count (<code>src/tools.ts</code>, <code>docs/hermes-deep-teardown.md</code>).</li>
+<li>Kept the client/prompt surface free of HTML/JS sink assumptions: our own report is Markdown; no
+<code>eval</code>, no dynamic <code>new Function</code>, no <code>innerHTML</code> anywhere in the fleet (<code>src/**</code>).</li>
+<li>Validated ids before they reach branch names, test paths and templates (<code>src/safety.ts</code>) — the
+boundary-verification rule applied to our own inputs.</li>
+<li>Recorded evidence ids for every REA fact cited in the PRD, with limitations preserved.</li>
+</ul>
+</div> <nav class="docs-pager" aria-label="Documentation pages"> <a href="/docs/audit-independent/">← Independent audit</a> <a href="/docs/hermes-teardown/">Hermes teardown →</a> </nav> </article> </div> </section>  </main> <footer class="site-footer" aria-label="Footer"> <div class="wrap"> <p class="footer-word">Proofwright</p> <div class="footer-grid"> <div class="footer-lead"> <h2>The claim</h2> <p>We don’t count coverage. We prove it: a test merges only when it kills a real injected mutant.</p> <p class="footer-status" data-slot="constraints">Status · 71 % complete
+Core 98 · Security 92 · Cloud 60 · Submission 25
+Cloud gate: not yet run (credentials pending)</p> </div> <div> <h2>Project</h2> <ul> <li><a href="/docs/readme/">README</a></li> <li><a href="/docs/prd/">PRD</a></li> <li><a href="/docs/verification-report/">Verification report</a></li> <li><a href="/docs/security/">Security notes</a></li> </ul> </div> <div> <h2>Evidence</h2> <ul> <li><a href="/docs/morning-report-sample/">Morning report</a></li> <li><a href="/docs/audit-independent/">Independent audit</a></li> <li><a href="/docs/rea-hermes-client/">REA notes</a></li> <li><a href="/docs/quality-checklist/">Quality checklist</a></li> </ul> </div> <div> <h2>Hackathon</h2> <ul> <li>WeMakeDevs Night Shift 2026</li> <li>Omega × Tirion × SonarQube</li> <li>Submission 23 Dec · 18:29 UTC</li> <li>Unattended window 00:30–07:00 IST</li> </ul> </div> </div> <div class="footer-bottom"> <span>Proofwright — tests that earn their merge.</span> <span>Built for WeMakeDevs Night Shift 2026 · Dec 2026</span> </div> </div> </footer> </div><script type="module">var e=document.getElementById(`main`);document.querySelector(`.skip`)?.addEventListener(`click`,t=>{t.preventDefault(),e?.focus({preventScroll:!0}),e?.scrollIntoView({behavior:matchMedia(`(prefers-reduced-motion: reduce)`).matches?`auto`:`smooth`})});var t=document.querySelector(`.site-header`),n=document.body.classList.contains(`blue-top`),r=()=>t?.classList.toggle(`solid`,!n||window.scrollY>56);window.addEventListener(`scroll`,r,{passive:!0}),r();var i=document.getElementById(`menuBtn`),a=document.getElementById(`mobileMenu`),o=e=>{a?.classList.toggle(`open`,e),i?.setAttribute(`aria-expanded`,String(e))};i?.addEventListener(`click`,()=>o(i.getAttribute(`aria-expanded`)!==`true`)),a?.addEventListener(`click`,e=>{e.target.closest(`a`)&&o(!1)}),document.addEventListener(`keydown`,e=>{e.key===`Escape`&&o(!1)});</script> </body> </html>

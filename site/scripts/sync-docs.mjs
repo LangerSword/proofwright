@@ -39,7 +39,7 @@ const DOCS = [
     slug: "morning-report-sample",
     title: "Morning report · sample",
     kicker: "Evidence",
-    description: "The 07:00 report from the verify-3 run, verbatim: what merged, what bounced and what needs a human.",
+    description: "The real morning report written at 07:42 IST when night-shift-1 closed (6 h 40 m, 102 merged): what merged, what bounced and what needs a human.",
     order: 4,
     file: resolve(FLEET, "evidence/morning-report-sample.md"),
   },

@@ -1,5 +1,9 @@
 # Proofwright — Independent Security & Completeness Audit
 
+> **Historical snapshot (21 Dec 2026, before cloud credentials, the two shift epochs and the final
+> fix pass).** The findings below were real for the code as audited and were resolved; the final
+> state, measured after the runs, is in `verification-report.md` and `docs/real-data.json`.
+
 | | |
 |---|---|
 | **Auditor** | Independent reviewer (adversarial pass, read-only on the repos) |

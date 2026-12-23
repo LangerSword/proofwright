@@ -4,8 +4,8 @@
 |---|---|
 | **Product** | Proofwright — a mutation-verified test crew that works the night shift |
 | **Event** | WeMakeDevs Night Shift (Sonar × Future AGI), Dec 17–23 2026 [1] |
-| **Version** | 1.0 — 21 Dec 2026 |
-| **Status** | Built and working in local mode; cloud gate pending credentials |
+| **Version** | 1.0 — 21 Dec 2026 (requirements as written before the runs; post-run results: `VERIFICATION.md`, `GRADING.md`, `docs/real-data.json`) |
+| **Status** | Shipped and run: 264 units proven & merged through the real SonarQube PR gate; 103 parked needs-human; see `VERIFICATION.md` |
 | **Owners** | Proofwright team |
 | **Companion docs** | `DESIGN.md` (design + storyboard), `docs/SECURITY.md`, `docs/verification-report.md`, `docs/hermes-deep-teardown.md`, `docs/rea-hermes-client.md` |
 
