@@ -47,7 +47,9 @@ Grade key: A ≥ 90 · B 80–89 · C 70–79 · D 60–69 · F < 60.
 
 - `fleet/` — 11 test files, 116 tests; `runs-shift-1/`, `runs-shift-2/` (logs, checkpoints, reports,
   summaries); `evidence/crash-demo-live*.md`; `docs/real-data.json`; `templates/`.
-- `fleet/site/` — Astro site with real shift data; `dist/` 16 pages; validation in `site/VALIDATION.md`.
+- `fleet/site/` — the static site (`dist/` 17 pages; dawn footer with clickable greeting, dark mode,
+  filterable 367-square matrix, refund plate, Adversary's bench), validation in `site/VALIDATION.md`
+  (55 static + 44 browser).
 - `VERIFICATION.md` — headline table, rubric map, reproduce commands, honest limits.
 - `audit-independent.md` — adversarial audit (1 blocker + 6 findings, resolved).
 - `rea/` — REA evidence bundles for both Hermes clients, reference captures, data scripts.

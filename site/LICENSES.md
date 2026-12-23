@@ -1,35 +1,42 @@
-# Font licenses
+# Font and artwork licenses
 
-The site self-hosts latin-subset variable builds of two open-source fonts, installed through
-Fontsource (`@fontsource-variable/oswald@5.3.1`, `@fontsource-variable/mona-sans@5.3.1`) and
-bundled into `dist/_astro/*.woff2`. Both are licensed under the SIL Open Font License 1.1.
+The site self-hosts latin builds of four open-source fonts through Fontsource and bundles them into
+`dist/_astro/*.woff2|.woff`:
 
-## Oswald Variable
+| Family | Used for | License |
+|---|---|---|
+| **Oswald Variable** | display headings | SIL Open Font License 1.1 |
+| **Mona Sans Variable** | body text | SIL Open Font License 1.1 |
+| **Pacifico** | the red script word ("dev!") in the dawn footer | SIL Open Font License 1.1 |
+| **Pirata One** | the blackletter "Good morning," line | SIL Open Font License 1.1 |
 
-- Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
-- License: SIL Open Font License, Version 1.1 — https://scripts.sil.org/OFL
-- File used: `oswald-latin-wght-normal.woff2` (weight axis 200–700, latin subset)
+## Copyright notices
 
-## Mona Sans Variable
-
-- Copyright 2022 The Mona Sans Project Authors (https://github.com/github/mona-sans),
-  with Reserved Font Name "Mona".
-- License: SIL Open Font License, Version 1.1 — https://openfontlicense.org
-- File used: `mona-sans-latin-standard-normal.woff2` (weight axis 200–900, width axis 75–125 %,
-  latin subset)
-
-## Artwork
-
-Every halftone illustration in `public/art/` (and its hi-res source in `src/assets/art/`) is
-generated for this project by `../rea/site_art.py` and `scripts/gen-art-variants.py`. No
-third-party images, icons or illustrations are used. The favicon, apple-touch-icon, PWA icons and
-`og.png` are generated for this project (`../rea/gen_brand_assets.py`).
+- **Oswald** — Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+- **Mona Sans** — Copyright 2022 The Mona Sans Project Authors
+  (https://github.com/github/mona-sans), with Reserved Font Name "Mona".
+- **Pacifico** — Copyright The Pacifico Project Authors
+  (https://github.com/googlefonts/Pacifico).
+- **Pirata One** — Copyright The Pirata One Project Authors
+  (https://github.com/googlefonts/PirataOne).
 
 ## SIL Open Font License 1.1 — summary of terms
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software,
-to use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of
-the Font Software, subject to the conditions that the Font Software is not sold by itself, that the
+Permission is hereby granted, free of charge, to any person obtaining a copy of the Font Software, to
+use, study, copy, merge, embed, modify, redistribute, and sell modified and unmodified copies of the
+Font Software, subject to the conditions that the Font Software is not sold by itself, that the
 copyright notice and this license are included with any copy, and that modified versions use a name
 that is not the Reserved Font Name. The Font Software is provided "as is", without warranty of any
 kind. Full text: https://openfontlicense.org and https://scripts.sil.org/OFL.
+
+## Artwork and icons
+
+- The 1-bit halftone illustrations in `dist/art/*.png` (banner, fleet, gates, park, prove, report,
+  resume, hero-dial) are original work generated for this project.
+- The dawn footer stickers (moon, sun, coffee, check), the wordmark and the inline diagrams are
+  original SVG drawn for this project.
+- `engraving.webp`, the favicon set, Apple touch icon, PWA icons (192/512) and `og.png` (1200×630)
+  are original assets made for this project.
+
+No third-party images, icon packs or illustration assets are used. Astro (MIT) was used to build the
+static output.

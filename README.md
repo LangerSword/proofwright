@@ -180,30 +180,41 @@ versus ~30 merges/hour sequential.
 | `runs-shift-1/`, `runs-shift-2/` | full working state roots: JSONL event log, checkpoints, queue, state, morning reports |
 | `evidence/` | crash rehearsal transcript, live crash-resume demos, morning handover (md + png), video kit |
 | `scripts/` | `crash-test.ts` (pull-the-plug rehearsal) and checkpoint/session inspection helpers |
-| `site/` | the Astro product site, validators and committed `dist/` (see below) |
+| `site/` | the product site — static build in `dist/` (17 pages), `validate.py` (55 checks), `e2e_check.py` (44 browser checks), `serve.py` (see below) |
 | `fixtures/`, `demo/` | candidate test files for keyless fixture mode and the demo |
 | `../target-testbed` | the downstream sample repo (separate git repo, pushed to `LangerSword/proofwright-target`) |
 
 ## The site
 
-`site/` is a multi-page **Astro** static site (build committed in `site/dist/`, live at
-[langersword.github.io/proofwright](https://langersword.github.io/proofwright/)) in the visual language of
-hermesagent.com: electric-blue field alternating with paper bands, ultra-light condensed Oswald Variable
-headlines, Mona Sans Variable body (both self-hosted from Fontsource), 1-bit halftone art with PPI
-`srcset`, clean directory routes — no `.html` and no `#` in the address bar. Pages: `/`,
-`/morning-report/`, `/bench/` (the interactive Adversary's bench — inject a real mutant from PR #1 in the
-page), `/receipts/`, `/faq/`, `/docs/` (10 rendered docs) and a branded 404.
+`site/dist/` is the redesigned static site (17 pages, ~1.8 MB), live at
+[langersword.github.io/proofwright](https://langersword.github.io/proofwright/) and deployed as-is by
+`.github/workflows/pages.yml` (upload `site/dist` → deploy-pages; no build step in CI, every
+root-absolute URL prefixed with `/proofwright/`).
+
+Home opens on the blue hero "**Tests that catch bugs while you sleep**", a dawn-sky app window with
+the real morning report (264 of 367 merged, 103 parked), and the proof rule. **What merged overnight?**
+turns the 367 units into a filterable square matrix (264 tested and merged · 83 no operator to change ·
+17 mutation survived three attempts · 2 test generation failed · 1 SonarQube timed out); the
+refund-policy example (PR #254) has a four-step plate from "Day 30 has no test" to "Source restored ·
+PR #254 merged". Other routes: `/bench/` (inject a real mutant into the shipping rule and read the
+verdict), `/receipts/`, `/faq/`, `/docs/` (10 rendered docs), the restored `/morning-report/`
+handover, and a branded 404. A **light/dark theme** toggle persists in `localStorage`, and the
+**dawn footer** — "Good morning, dev!" — is inspired by damru.fly.dev: **click the red script word
+(or press Enter on it) and it cycles `dev! → tester! → reviewer! → operator! → sleeper!`**, popping the
+word and hopping the four stickers, with `prefers-reduced-motion` respected. Four self-hosted
+Fontsource families (Oswald Variable, Mona Sans Variable, Pacifico, Pirata One) and original
+1-bit halftone art + sticker SVGs are listed in `site/LICENSES.md`.
 
 ```bash
-cd site && npm install && npm run build      # sync-docs → astro build → postbuild (≈2 s)
-python3 validate.py                          # 77 static checks on dist/
-python3 -m http.server 4322 --directory dist # http://127.0.0.1:4322/
-PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright /opt/data/.venv/bin/python e2e_check.py  # 72 checks
+python3 site/serve.py                       # http://127.0.0.1:4322/proofwright/
+python3 site/validate.py                    # 55 static checks on dist/
+PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright \
+  /opt/data/.venv/bin/python site/e2e_check.py   # 44 browser checks (self-hosts dist under /proofwright/)
 ```
 
-`site/README.md` holds the design tokens, type system and deployment notes (`SITE_URL` / `BASE_PATH`);
-`site/VALIDATION.md` records the checks (77 static, 72 browser, Mosaic visual 16/16 hard gates on all 16
-routes). The site deploys to GitHub Pages from `.github/workflows/pages.yml`.
+`site/VALIDATION.md` records the checks (55 static, 44 browser — theme toggle, 367-square filter,
+refund plate steps, bench verdict, greeting click cycle + Enter + mobile, docs routes, zero failed
+requests/JS errors); `site/README.md` has the structure and preview notes.
 
 ## How Hermes shaped the design
 
@@ -253,7 +264,8 @@ from Hermes' source (`docs/hermes-deep-teardown.md`, with file:line citations):
 - **Hermes Agent (Nous Research)** — development assistant used to build this fleet repo and
   reverse-engineered for the operating rules in `docs/hermes-deep-teardown.md`; **not** part of the
   runtime.
-- **Astro + Mosaic + Playwright** — the static site in `site/` and its validation checks.
+- **Astro + Playwright** — the static site in `site/` (built with Astro, deployed as static files) and
+  its validation checks (`site/validate.py`, `site/e2e_check.py`).
 
 No other AI coding tools were used; every model call in the fleet goes through the configured
 OpenAI-compatible endpoint (see `.env.example`).

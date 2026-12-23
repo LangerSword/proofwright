@@ -1,6 +1,2 @@
-# Dependencies and build cache are ignored. dist/ is committed on purpose so the site can be
-# previewed or deployed from the repository without a build step.
 node_modules/
 .astro/
-*.log
-.DS_Store

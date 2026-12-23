@@ -23,8 +23,8 @@ reports, docs fixes, tests, new mutators, new roles, site improvements.
 
 ## Development setup
 
-Requirements: **Node ≥ 22.18** (runs TypeScript directly), npm, git. Python 3 is only needed for the site
-validators; Playwright and Mosaic are only needed for the browser checks.
+Requirements: **Node ≥ 22.18** (runs TypeScript directly), npm, git. Python 3 is needed for the site
+validators; Playwright is needed for the browser checks.
 
 ```bash
 cd fleet
@@ -44,17 +44,19 @@ Fleet tests that need the sibling `../target-testbed` checkout skip automaticall
 
 ### Site changes
 
+The site is a committed static build in `site/dist/` (no build step in CI; `pages.yml` deploys it
+as-is under the `/proofwright/` prefix):
+
 ```bash
-cd site && npm install
-npm run build                 # sync-docs → astro build → postbuild
-python3 validate.py           # 77 static checks
-python3 -m http.server 4322 --directory dist
-PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright /opt/data/.venv/bin/python e2e_check.py
+python3 site/serve.py                       # http://127.0.0.1:4322/proofwright/
+python3 site/validate.py                    # 55 static checks
+PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright \
+  /opt/data/.venv/bin/python site/e2e_check.py   # 44 browser checks
 ```
 
-`site/dist/` is committed so the site can be previewed without a build — rebuild it whenever you change
-the site or a doc it syncs (`site/scripts/sync-docs.mjs`). If you edit the root README, remember it is
-rendered as the "Project README" docs page.
+If you change anything in `site/dist/`, keep every root-absolute URL prefixed with `/proofwright/` and
+run both checkers before opening a PR. `site/README.md` lists the pages and the interactive bits
+(theme toggle, 367-square matrix, bench, dawn greeting); `site/VALIDATION.md` is the check record.
 
 ## Making a change
 
