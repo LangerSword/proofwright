@@ -54,7 +54,7 @@ def serve() -> tuple[Server, str]:
 def main() -> int:
     srv, BASE = serve()
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(executable_path=__import__('os').environ.get('BROWSER_BIN'))
         ctx = browser.new_context(viewport={'width': 1440, 'height': 900})
         pg = ctx.new_page()
         bad: list[tuple[int, str]] = []
@@ -87,8 +87,7 @@ def main() -> int:
         check(h1 == 'Tests that catch bugs while you sleep', 'home hero headline', h1)
         pg.evaluate('document.fonts.ready')
         pg.wait_for_timeout(300)
-        check(pg.evaluate("""document.fonts.check('16px "Pirata One"') && document.fonts.check('16px "Pacifico"')"""),
-              'dawn fonts (Pirata One + Pacifico) loaded')
+        check(pg.evaluate("getComputedStyle(document.querySelector('.greeting')).fontFamily.includes('Oswald') && getComputedStyle(document.querySelector('.gw')).fontFamily.includes('Georgia')"), 'original dawn type pairing')
         nav = pg.evaluate("[...document.querySelectorAll('.site-header a')].map(a => a.getAttribute('href'))")
         check('/proofwright/bench/' in nav and '/proofwright/receipts/' in nav and '/proofwright/docs/' in nav,
               'header links use /proofwright prefix', str(nav[:6]))
@@ -110,6 +109,7 @@ def main() -> int:
         # ---- 367-square matrix + legend filter
         pg.evaluate('window.scrollTo(0, 1700)')
         pg.wait_for_timeout(500)
+        pg.click('#chapters [aria-controls=results]')
         sq = pg.query_selector_all('.matrix i')
         check(len(sq) == 367, 'matrix renders 367 squares', str(len(sq)))
         legends = pg.query_selector_all('.legend button')
@@ -125,6 +125,7 @@ def main() -> int:
         check(len(pg.query_selector_all('.matrix i.dim')) == 0, 'clicking again restores all squares')
 
         # ---- refund plate: one change, start to finish
+        pg.click('#chapters [aria-controls=method]')
         steps = pg.query_selector_all('.step')
         check(len(steps) == 4, 'refund example has four steps', str(len(steps)))
         steps[0].click()
@@ -246,10 +247,13 @@ def main() -> int:
         pg.wait_for_timeout(350)
         tilt = pg.evaluate("({tx:document.querySelector('.hero-window').style.getPropertyValue('--tx'), ty:document.querySelector('.hero-window').style.getPropertyValue('--ty')})")
         check(tilt['tx'] != '' and tilt['ty'] != '' and (abs(float(tilt['tx'].replace('deg', ''))) > 0 or abs(float(tilt['ty'].replace('deg', ''))) > 0), 'hero window tilts with the pointer', str(tilt))
-        h = pg.evaluate('document.documentElement.scrollHeight')
-        for y in range(0, h, 600):
-            pg.evaluate(f'window.scrollTo(0, {y})')
-            pg.wait_for_timeout(120)
+        for panel in ['method', 'install', 'results']:
+            pg.click(f'#chapters [aria-controls={panel}]')
+            pg.wait_for_selector(f'#{panel}', state='visible')
+            h = pg.evaluate('document.documentElement.scrollHeight')
+            for y in range(0, h, 500):
+                pg.evaluate(f'window.scrollTo({{top:{y},behavior:"instant"}})')
+                pg.wait_for_timeout(130)
         pg.wait_for_timeout(900)
         rev = pg.evaluate("({total: document.querySelectorAll('.pw-reveal').length, shown: document.querySelectorAll('.pw-reveal.pw-in').length})")
         check(rev['total'] >= 10 and rev['total'] == rev['shown'], 'scroll reveals all resolve visible', str(rev))

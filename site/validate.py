@@ -212,10 +212,10 @@ check(all(x in bench for x in ('id="inject"', 'id="readout"', 'id="c-verdict"', 
 check('id="greetWord"' in home and 'class="gw"' in home, 'dawn greeting is a button (greetWord)', '')
 words = ['dev!', 'tester!', 'reviewer!', 'operator!', 'sleeper!']
 check(all(f"'{w}'" in home for w in words), 'greeting cycles the five Proofwright words', '')
-check('Good morning,' in home and 'The night shift is over.' in home, 'dawn footer copy present')
+check('Good morning,' in home and 'Drag a sticker or tap it to flip it.' in home, 'dawn footer copy present')
 check('prefers-reduced-motion: reduce' in home, 'greeting animation respects reduced motion')
 check('greetWord' in home and 'addEventListener' in home, 'greeting click handler shipped inline')
-base_css = next(DIST.glob('_astro/Base.*.css')).read_text()
+base_css = (DIST / re.search(r'href="/proofwright/(_astro/Base\.[^"/]+\.css)"', home).group(1)).read_text()
 check('.greeting .gw' in base_css and '.greeting .gw.pop' in base_css, 'greeting button styles + pop animation in Base CSS')
 check('.closing.boing .sticker' in base_css, 'sticker hop animation in Base CSS')
 check(base_css.count('.greeting em') == 0, 'old <em> selector replaced by button selector')
