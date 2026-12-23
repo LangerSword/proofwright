@@ -355,9 +355,27 @@ Transcript: <code>evidence/crash-test.txt</code>.</li>
 <li><strong>Demo video kit</strong> — <code>evidence/video/README.md</code> (director’s-cut shot list, VO, recording setup),
 <code>evidence/video/stat-slam.html</code> (12 self-contained motion cards with the real numbers, built to
 record fullscreen), <code>evidence/video/cues/</code> (numbered real log excerpts ready to <code>cat</code> on camera).</li>
+<li><strong>Morning handover (Best Morning Report bonus)</strong> — the one-page report at <code>site/dist/morning-report/</code>
+(<code>/morning-report/</code> in the built site), its screenshot <code>evidence/morning-handover.png</code>, the
+phone-readable text <code>evidence/morning-handover.md</code>, and the full generated reports in
+<code>runs-shift-1/reports/night-shift-1.md</code> + <code>runs-shift-2/reports/night-shift-2.md</code>.</li>
 <li><code>/opt/data/night-proof/DESIGN.md</code> — the full design, scoring map, demo storyboard, and risks.</li>
 <li><code>docs/audit-independent.md</code> + <code>docs/verification-report.md</code> — the adversarial review that found the
 orphan-branch cloud bug, the hardening done in response, and the final verification state.</li>
+</ul>
+<h2 id="tools-used-for-the-hackathons-list-other-ai-coding-tools-rule">Tools used (for the hackathon’s “list other AI coding tools” rule)</h2>
+<ul>
+<li><strong>Tirion (Sonar)</strong> — the only agent that writes code inside Proofwright; it authored every test PR
+the fleet merged (264 units, 1,757 tests) through <code>tirion --prompt @file --format result-json</code>.</li>
+<li><strong>Omega (Future AGI)</strong> — runs the five-role workflow, checkpoints, supervisors and nightly schedule.</li>
+<li><strong>SonarQube Cloud</strong> — scans every PR via GitHub Actions; the fleet’s Gatekeeper blocks any merge
+until the PR quality gate is OK, and <code>main</code> branch protection requires the <code>test + sonar</code> check.</li>
+<li><strong>Hermes Agent (Nous Research)</strong> — used as the development assistant while building this fleet repo
+(the repo’s code was written with it; it is <strong>not</strong> part of the runtime) and reverse-engineered for
+the agent operating rules documented in <code>docs/hermes-deep-teardown.md</code>.</li>
+<li><strong>Astro + Mosaic + Playwright</strong> — the static site in <code>site/</code> and its validation checks.</li>
+<li>No other AI coding tools were used; every model call in the fleet goes through the configured
+OpenAI-compatible endpoint (see <code>.env.example</code>).</li>
 </ul>
 <h2 id="limits--what-to-know">Limits / what to know</h2>
 <ul>

@@ -262,9 +262,27 @@ engineered from Hermes' source (`docs/hermes-deep-teardown.md`, with file:line c
 - **Demo video kit** — `evidence/video/README.md` (director's-cut shot list, VO, recording setup),
   `evidence/video/stat-slam.html` (12 self-contained motion cards with the real numbers, built to
   record fullscreen), `evidence/video/cues/` (numbered real log excerpts ready to `cat` on camera).
+- **Morning handover (Best Morning Report bonus)** — the one-page report at `site/dist/morning-report/`
+  (`/morning-report/` in the built site), its screenshot `evidence/morning-handover.png`, the
+  phone-readable text `evidence/morning-handover.md`, and the full generated reports in
+  `runs-shift-1/reports/night-shift-1.md` + `runs-shift-2/reports/night-shift-2.md`.
 - `/opt/data/night-proof/DESIGN.md` — the full design, scoring map, demo storyboard, and risks.
 - `docs/audit-independent.md` + `docs/verification-report.md` — the adversarial review that found the
   orphan-branch cloud bug, the hardening done in response, and the final verification state.
+
+## Tools used (for the hackathon's "list other AI coding tools" rule)
+
+- **Tirion (Sonar)** — the only agent that writes code inside Proofwright; it authored every test PR
+  the fleet merged (264 units, 1,757 tests) through `tirion --prompt @file --format result-json`.
+- **Omega (Future AGI)** — runs the five-role workflow, checkpoints, supervisors and nightly schedule.
+- **SonarQube Cloud** — scans every PR via GitHub Actions; the fleet's Gatekeeper blocks any merge
+  until the PR quality gate is OK, and `main` branch protection requires the `test + sonar` check.
+- **Hermes Agent (Nous Research)** — used as the development assistant while building this fleet repo
+  (the repo's code was written with it; it is **not** part of the runtime) and reverse-engineered for
+  the agent operating rules documented in `docs/hermes-deep-teardown.md`.
+- **Astro + Mosaic + Playwright** — the static site in `site/` and its validation checks.
+- No other AI coding tools were used; every model call in the fleet goes through the configured
+  OpenAI-compatible endpoint (see `.env.example`).
 
 ## Limits / what to know
 

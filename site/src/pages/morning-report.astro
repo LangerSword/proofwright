@@ -1,0 +1,183 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../lib/url";
+
+const stats = [
+  { n: "6 h 40 m", k: "unattended", l: "night-shift-1 · 22:12 → 07:42 IST" },
+  { n: "264", k: "merged", l: "PR #1 … #283 · each after SonarQube PR gate OK" },
+  { n: "1,757", k: "tests written", l: "by Tirion · target now 1,920 tests / 281 files" },
+  { n: "646", k: "mutants killed", l: "of 754 injected · 0 invalid runs" },
+  { n: "103", k: "need you", l: "83 no-action pre-screen · 20 human triage" },
+  { n: "0", k: "rejected", l: "parked honestly, never smuggled in" },
+];
+
+const needsYou = [
+  {
+    what: "17 weak tests parked after 3 passes",
+    detail:
+      "Each one has a mutant that survived three honest attempts — a weak test, or an equivalent mutant no test can kill. Examples: np-src-strings-words-L8-L15 (mut-c27e842c48, line 12 <= → <), np-src-formatters-accountmask-L3-L3 (<= → < line 3), np-src-geometry-triangle-L12-L12 (3/3 survived).",
+    action: "Read the surviving mutant in the unit's checkpoint; decide weak test vs equivalent. Do not merge.",
+  },
+  {
+    what: "2 author sessions failed",
+    detail:
+      "Tirion sessions ended with an error after the 22:03 UTC endpoint regression (all 172 affected sessions were parked, not merged).",
+    action: "Re-run: node src/cli.ts run <unitId> --mode live",
+  },
+  {
+    what: "1 SonarQube gate timeout",
+    detail:
+      "The PR gate did not report inside the 10-minute window (np-src-dates-dateclamp-L17-L22's first attempt).",
+    action: "Re-run the unit; the other timed-out units merged on retry.",
+  },
+  {
+    what: "83 pre-screened as no mutable site",
+    detail:
+      "Nothing on the covered lines a test could kill (relational, logical or boolean-literal flip). Parked before an author pass.",
+    action: "No action needed — this is the honest tail of the queue.",
+  },
+];
+---
+
+<Base
+  title="Morning Handover — Proofwright"
+  description="The handover your Proofwright agents left at 07:42 IST: 264 PRs merged after mutation proof and the SonarQube PR gate, 1,757 tests, 103 parked with reasons, 0 rejected — and what went wrong."
+>
+  <section class="band-paper page-top handover">
+    <div class="wrap">
+      <span class="eyebrow-sq">The handover · Night Shift 22–23 Dec 2026 · 07:42 IST</span>
+      <h1>Your agents left you a<br />morning report.</h1>
+      <p class="lede">
+        Six hours forty minutes unattended, then a 4-hour fan-out epoch. Here is what merged, what
+        needs you (about 12 minutes), and what went wrong — in about two minutes of reading. Written
+        by the Reporter from durable state at window close, not from a screen's memory.
+      </p>
+
+      <div class="stat-strip" data-slot="inventory">
+        {stats.map((s) => (
+          <div class="stat">
+            <div class="stat-top"><span class="n">{s.n}</span><span class="k">{s.k}</span></div>
+            <span class="l">{s.l}</span>
+          </div>
+        ))}
+      </div>
+
+      <div class="grid2">
+        <article class="card">
+          <span class="micro">01 · What got done</span>
+          <h2>264 units proven, nothing merged on a guess</h2>
+          <ul>
+            <li><b>Shift 1 — 6 h 40 m alone:</b> 367 units attempted → 102 PRs merged, 265 parked needs-human, 0 rejected. Survived two live SIGKILLs; the second resumed at checkpoint superstep 4.</li>
+            <li><b>Shift 2 — 4 h at <code>--parallel 4</code>:</b> the 181 leftover units re-tried → 161 merged, 20 needs-human. Four worktrees, branches and PRs at once.</li>
+            <li><b>Target <code>main</code> after the night:</b> 1,920 tests in 281 files pass, <code>tsc</code> clean, SonarQube main gate OK — Security A (0), Reliability A (0), Maintainability A (0), coverage 93.3 % (was 53.4 % before).</li>
+            <li><b>The gate held at the platform too:</b> branch protection on <code>main</code> requires the <code>test + sonar</code> check; an early merge probe was refused with HTTP 405 until CI went green.</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <span class="micro">02 · What went wrong</span>
+          <h2>The honest part</h2>
+          <ul>
+            <li><b>22:03 UTC — endpoint regression:</b> the model endpoint began rejecting parallel tool-call blocks. 172 Tirion author sessions ended with HTTP 400; every one was parked needs-human, none merged. Fix: a loopback proxy that interleaves each call with its own output, verified on PR #113 — then shift 2 merged 161 more.</li>
+            <li><b>A test imported with a <code>.ts</code> suffix</b> and failed CI <code>tsc</code>; parked, then fixed with an Author prompt rule.</li>
+            <li><b>The first cloud PR gate 404'd</b> for 720 s before the CI-based Sonar scan indexed the project; parked, then fixed by switching to the Actions scan.</li>
+            <li><b>The gate caught us:</b> cleanup PR #285 dropped Sonar <code>new_coverage</code> to 78.2 % (gate wants ≥ 80 %). PR #286 added 12 edge-branch tests → new coverage 100 %, gate OK.</li>
+            <li><b>One SonarQube upload error</b> and one gate timeout — both parked, both merged on retry.</li>
+          </ul>
+        </article>
+      </div>
+
+      <section class="needs" aria-labelledby="needs-title">
+        <span class="micro">03 · What needs you</span>
+        <h2 id="needs-title">Four buckets, about 12 minutes</h2>
+        <div class="needs-grid">
+          {needsYou.map((n, i) => (
+            <article class="need">
+              <span class="num">{String(i + 1).padStart(2, "0")}</span>
+              <h3>{n.what}</h3>
+              <p>{n.detail}</p>
+              <p class="act"><span>Do:</span> {n.action}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <div class="grid2">
+        <article class="card quote">
+          <span class="micro">04 · One for the playbook</span>
+          <h2>A passing test is easy. A test that can’t fail is the quiet risk.</h2>
+          <p>
+            When a test survives a real mutant after three attempts, Proofwright does not call it
+            rejected and does not merge it. It parks the unit with the surviving mutant beside it —
+            for example <code>np-src-strings-words-L8-L15</code>, where <code>mut-c27e842c48</code>
+            (<code>&lt;=</code> → <code>&lt;</code>, line 12) survived all three passes. The run
+            finished with <b>103 parked · 0 rejected</b> — every one named, none smuggled in.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="micro">05 · Verify it yourself</span>
+          <h2>Two commands and three links</h2>
+          <pre class="cmd">grep "Needs you" runs-shift-1/reports/night-shift-1.md
+node src/cli.ts inspect --root runs-shift-1</pre>
+          <ul class="links">
+            <li><a href="https://github.com/LangerSword/proofwright/blob/main/runs-shift-1/reports/night-shift-1.md">Full morning report · night-shift-1</a></li>
+            <li><a href="https://github.com/LangerSword/proofwright/blob/main/runs-shift-2/reports/night-shift-2.md">Full morning report · night-shift-2</a></li>
+            <li><a href="https://github.com/LangerSword/proofwright-target/pull/254">The video’s unit · PR #254</a></li>
+            <li><a href="https://sonarcloud.io/project/overview?id=langersword_proofwright-target">SonarQube Cloud · Passed · A/A/A · 93.3 %</a></li>
+            <li><a href="https://github.com/LangerSword/proofwright/blob/main/docs/real-data.json">docs/real-data.json — every number on this page</a></li>
+            <li><a href={url("receipts/")}>The receipts page</a> · <a href={url("bench/")}>Put a mutant on trial</a></li>
+          </ul>
+        </article>
+      </div>
+
+      <p class="foot">
+        Proofwright · five agents on Omega · tests written by Tirion · every merge gated by SonarQube
+        Cloud. Full logs in <code>runs-shift-1/</code> and <code>runs-shift-2/</code>, morning report
+        generated at window close.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .handover { padding-bottom: clamp(56px, 7vw, 110px); }
+  .handover h1 { font-family: "Oswald Variable", "Arial Narrow", sans-serif; font-weight: 300; font-size: clamp(40px, 6vw, 78px); line-height: 0.98; letter-spacing: -0.015em; margin: 14px 0 18px; }
+  .handover .lede { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.45; color: var(--muted); max-width: 72ch; margin-bottom: 26px; }
+  .handover .stat-strip { margin-bottom: 34px; }
+  .handover .stat .n { font-family: "Oswald Variable", "Arial Narrow", sans-serif; font-weight: 300; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 28px 0; }
+  .card { background: var(--paper2); border: 1px solid var(--line); border-radius: 3px; padding: 24px 26px; }
+  .card .micro { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 10px; }
+  .card h2 { font-family: "Oswald Variable", "Arial Narrow", sans-serif; font-weight: 400; font-size: clamp(22px, 2vw, 28px); line-height: 1.08; margin-bottom: 12px; }
+  .card p, .card li { font-size: 15.5px; line-height: 1.55; color: var(--ink); }
+  .card ul { list-style: none; display: grid; gap: 9px; }
+  .card li { padding-left: 16px; position: relative; }
+  .card li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 6px; height: 6px; background: var(--blue); border-radius: 50%; }
+  .card code, .foot code, .card pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; }
+  .card pre.cmd { background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--blue); padding: 12px 14px; margin: 4px 0 12px; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .card.quote { background: var(--blue); color: var(--on-blue); border-color: var(--blue); }
+  .card.quote .micro { color: var(--yellow, #ffd84d); }
+  .card.quote p, .card.quote h2 { color: var(--on-blue); }
+  .card.quote code { color: var(--yellow, #ffd84d); }
+  .links { list-style: none; display: grid; gap: 7px; }
+  .links li { padding-left: 16px; }
+  .links a { color: var(--blue); text-decoration: underline; text-underline-offset: 3px; }
+  .needs { margin: 34px 0 6px; }
+  .needs .micro { display: block; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+  .needs h2 { font-family: "Oswald Variable", "Arial Narrow", sans-serif; font-weight: 400; font-size: clamp(24px, 2.4vw, 32px); margin-bottom: 16px; }
+  .needs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .need { background: var(--paper2); border: 1px solid var(--line); border-radius: 3px; padding: 20px 22px; display: grid; grid-template-columns: 42px 1fr; column-gap: 8px; }
+  .need .num { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; color: var(--blue); padding-top: 3px; }
+  .need h3 { font-family: "Mona Sans Variable", Arial, sans-serif; font-weight: 700; font-size: 17px; margin-bottom: 6px; }
+  .need p { grid-column: 2; font-size: 15px; line-height: 1.5; color: var(--ink); margin-bottom: 8px; }
+  .need .act { color: var(--ink); }
+  .need .act span { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--blue); margin-right: 6px; }
+  .foot { margin-top: 34px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+  @media (max-width: 780px) {
+    .grid2, .needs-grid { grid-template-columns: 1fr; }
+    .card { padding: 18px; }
+    .need p code, .card p code, .card li code { display: inline-block; max-width: 100%; overflow-wrap: anywhere; }
+    .links a { display: inline-block; }
+  }
+</style>

@@ -256,6 +256,10 @@ engineered from Hermes' source (`docs/hermes-deep-teardown.md`, with file:line c
 - **Demo video kit** — `evidence/video/README.md` (director's-cut shot list, VO, recording setup),
   `evidence/video/stat-slam.html` (12 self-contained motion cards with the real numbers, built to
   record fullscreen), `evidence/video/cues/` (numbered real log excerpts ready to `cat` on camera).
+- **Morning handover (Best Morning Report bonus)** — the one-page report at `site/dist/morning-report/`
+  (`/morning-report/` in the built site), its screenshot `evidence/morning-handover.png`, the
+  phone-readable text `evidence/morning-handover.md`, and the full generated reports in
+  `runs-shift-1/reports/night-shift-1.md` + `runs-shift-2/reports/night-shift-2.md`.
 - `/opt/data/night-proof/DESIGN.md` — the full design, scoring map, demo storyboard, and risks.
 - `docs/audit-independent.md` + `docs/verification-report.md` — the adversarial review that found the
   orphan-branch cloud bug, the hardening done in response, and the final verification state.
