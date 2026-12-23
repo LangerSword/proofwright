@@ -157,7 +157,7 @@ def main() -> int:
         pg.click('#greetWord')  # back to dev for a clean state
         pg.wait_for_timeout(120)
         mr_link = pg.evaluate("document.querySelector('.closing a').getAttribute('href')")
-        check(mr_link == '/proofwright/docs/morning-report-sample/', 'dawn footer links to the morning report', mr_link)
+        check(mr_link == '/proofwright/morning-report/', 'dawn footer links to the morning report', mr_link)
         check(pg.request.get(BASE + mr_link[len('/proofwright/'):]).status == 200, 'morning report link returns 200')
 
         # ---- hidden state sanity: only 4 stickers, arrived class on view

@@ -229,8 +229,8 @@ check('proofwright.theme' in home, 'theme choice persisted in localStorage')
 check(DOC_SLUGS and all(f'/proofwright/docs/{s}/' in (DIST / 'docs/index.html').read_text() for s in DOC_SLUGS),
       'docs index links all 10 documents', str([s for s in DOC_SLUGS if f'/proofwright/docs/{s}/' not in (DIST / 'docs/index.html').read_text()]) or 'ok')
 mr = (DIST / 'morning-report/index.html').read_text()
-check('Your agents left you a<br />morning report.' in mr or 'Your agents left you a' in mr, 'morning-report route restored')
-check('/proofwright/_astro/Base.hOJ5iiqu.css' in mr and (DIST / '_astro/Base.hOJ5iiqu.css').exists(), 'morning-report keeps its own stylesheet')
+check('<h1>Morning report</h1>' in mr and 'id="ledger"' in mr, 'morning-report route restored')
+check('/proofwright/morning-report/dashboard.css' in mr and (DIST / 'morning-report/dashboard.css').exists(), 'morning-report keeps its own stylesheet')
 check('href="/proofwright/docs/"' in mr and 'href="/proofwright/bench/"' in mr, 'morning-report links use the prefixed routes')
 
 # ---------------------------------------------------------------- footer
