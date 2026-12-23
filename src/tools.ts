@@ -327,9 +327,12 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
       }
 
       const storePath = join(runsRoot(), "subagent-sessions.json");
+      // One supervisor id per unit+pass: a single process may not run two active supervisors under
+      // the same id, and shift --parallel has several author sessions in flight at once.
+      const supervisorId = `proofwright-author-${unitId}-p${pass}`;
       const supervisor = new SubagentSupervisor({
         store: new FileSubagentSessionStore(storePath),
-        supervisorId: "proofwright-author"
+        supervisorId
       });
       try {
         // A previous process may have died holding a "running" session; mark those failed first.
@@ -390,7 +393,7 @@ export function createRoleTools(options: RoleToolOptions = {}): ToolDefinition[]
           metadata: { unitId, pass, role: "author" },
           parent: { agentId: "author", workflowNodeId: "author_tests" }
         });
-        note(`author ${unitId} pass ${pass}: Tirion session ${session.id} started under supervisor proofwright-author`);
+        note(`author ${unitId} pass ${pass}: Tirion session ${session.id} started under supervisor ${supervisorId}`);
         const finished = await supervisor.wait(session.id);
         const cli = parseCliJson(finished);
         if (finished.status !== "succeeded" || cli?.ok !== true) {
