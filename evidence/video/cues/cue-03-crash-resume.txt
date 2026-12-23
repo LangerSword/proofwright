@@ -1,0 +1,20 @@
+ 2488 | [nf] author np-src-geometry-vector-L26-L29 pass 1: Tirion exited 0, wrote test/proofwright/np-src-geometry-vector-L26-L29.pass1.test.ts
+ 2489 | [nf] checkpoint np-src-geometry-vector-L26-L29: after_superstep @ superstep 3, next [plan_mutants]
+ 2490 | [nf] checkpoint np-src-geometry-vector-L26-L29: after_superstep @ superstep 4, next [adversary]
+ 2491 | [crash-demo-2] 2026-12-22T19:32:13Z SIGKILL -> pids: 7408  (unit np-src-geometry-vector-L26-L29 at superstep 4)
+ 2492 | [nf] model: live — https://inference-api.nousresearch.com/v1 · deepseek/deepseek-v4.1-flash-1214
+ 2493 | [nf] state root: /opt/data/night-proof/fleet/runs-shift-1
+      |   … shift process killed; 0 alive 3 s later …
+ 2559 | [nf] shift night-shift-1: skip np-src-geometry-polygon-L26-L29 — merged (already done)
+ 2560 | [nf] shift night-shift-1: skip np-src-geometry-polygon-L33-L36 — merged (already done)
+ 2561 | [nf] shift night-shift-1: unit np-src-geometry-vector-L26-L29 — resuming from checkpoint
+ 2562 | [nf] u np-src-geometry-vector-L26-L29: resuming from after_superstep checkpoint at superstep 4 (workflow run workflow_run_4965606d-38cc-4eae-b298-4671dffbdbc1)
+ 2563 | [nf] checkpoint np-src-geometry-vector-L26-L29: after_superstep @ superstep 5, next [probe]
+ 2564 | [nf] probe np-src-geometry-vector-L26-L29 pass 1: baseline test survived (exit 0)
+ 2565 | [nf] probe np-src-geometry-vector-L26-L29 pass 1: mutant 1/1 mut-935bc8fb8a ===→!== line 27 → KILLED (test exit 1)
+ 2566 | [nf] probe np-src-geometry-vector-L26-L29 pass 1: verdict proven (1/1 valid killed, 0 invalid, 1 sites)
+ 2567 | [nf] checkpoint np-src-geometry-vector-L26-L29: after_superstep @ superstep 6, next [gatekeeper]
+ 2568 | [nf] checkpoint np-src-geometry-vector-L26-L29: after_superstep @ superstep 7, next [gate_check]
+ 2569 | [crash-demo-2] relaunched shift pid=21940 (alive before was 0)
+ 2570 | [nf] gate np-src-geometry-vector-L26-L29: OK (proof complete; SonarQube PR gate OK)
+ 2571 | [nf] checkpoint np-src-geometry-vector-L26-L29: after_superstep @ superstep 8, next [merge_pr]

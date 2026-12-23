@@ -1,0 +1,59 @@
+ 4943 | [nf] shift night-shift-2: unit np-src-validators-port-L21-L21 — fresh start
+ 4944 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 0, next [scout]
+ 4945 | [nf] probe np-src-validators-password-L15-L15 pass 1: mutant 2/3 mut-83fba68cc8 >=→> line 15 → KILLED (test exit 1)
+ 4946 | [nf] probe np-src-validators-card-L16-L16 pass 3: baseline test survived (exit 0)
+ 4947 | [nf] gate np-src-validators-opacity-L30-L30: OK (proof complete; SonarQube PR gate OK)
+ 4948 | [nf] checkpoint np-src-validators-opacity-L30-L30: after_superstep @ superstep 8, next [merge_pr]
+ 4949 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 1, next [author]
+ 4950 | [nf] merge np-src-validators-opacity-L30-L30: PR #281 merged on GitHub (branch proofwright/np-src-validators-opacity-L30-L30)
+ 4951 | [nf] checkpoint np-src-validators-opacity-L30-L30: after_superstep @ superstep 9, next [reporter]
+ 4952 | [nf] probe np-src-validators-password-L15-L15 pass 1: mutant 3/3 mut-08d941500f &&→|| line 15 → KILLED (test exit 1)
+ 4953 | [nf] probe np-src-validators-password-L15-L15 pass 1: verdict proven (3/3 valid killed, 0 invalid, 3 sites)
+ 4954 | [nf] checkpoint np-src-validators-password-L15-L15: after_superstep @ superstep 6, next [gatekeeper]
+ 4955 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 2, next [author_tests]
+ 4956 | [nf] probe np-src-validators-card-L16-L16 pass 3: mutant 1/1 mut-fbd876702c >→>= line 16 → SURVIVED (test exit 0)
+ 4957 | [nf] probe np-src-validators-card-L16-L16 pass 3: verdict vacuous (0/1 valid killed, 0 invalid, 1 sites)
+ 4958 | [nf] checkpoint np-src-validators-card-L16-L16: after_superstep @ superstep 16, next [reject_unit]
+ 4959 | [nf] close np-src-validators-card-L16-L16: needs-human — 1/1 valid mutant(s) survived after 3 pass(es) — weak test or equivalent mutant; parked for human triage
+ 4960 | [nf] checkpoint np-src-validators-card-L16-L16: after_superstep @ superstep 17, next [reporter]
+ 4961 | [nf] checkpoint np-src-validators-opacity-L30-L30: after_superstep @ superstep 10, next [chronicle]
+ 4962 | [nf] chronicle np-src-validators-opacity-L30-L30: report line appended
+ 4963 | [nf] checkpoint np-src-validators-opacity-L30-L30: after_superstep @ superstep 11, next [final]
+ 4964 | [nf] checkpoint np-src-validators-opacity-L30-L30: after_superstep @ superstep 12, next []
+ 4965 | [nf] checkpoint np-src-validators-opacity-L30-L30: finished @ superstep 12, next []
+ 4966 | [nf] checkpoint np-src-validators-card-L16-L16: after_superstep @ superstep 18, next [chronicle]
+ 4967 | [nf] chronicle np-src-validators-card-L16-L16: report line appended
+ 4968 | [nf] checkpoint np-src-validators-card-L16-L16: after_superstep @ superstep 19, next [final]
+ 4969 | [nf] checkpoint np-src-validators-card-L16-L16: after_superstep @ superstep 20, next []
+ 4970 | [nf] checkpoint np-src-validators-card-L16-L16: finished @ superstep 20, next []
+ 4971 | [nf] author np-src-validators-port-L21-L21 pass 1: Tirion session subagent_session_133f00fa-9139-426d-b21d-bb046d1da35f started under supervisor proofwright-author-np-src-validators-port-L21-L21-p1
+ 4972 | [nf] checkpoint np-src-validators-password-L15-L15: after_superstep @ superstep 7, next [gate_check]
+ 4973 | [nf] gate np-src-validators-password-L15-L15: OK (proof complete; SonarQube PR gate OK)
+ 4974 | [nf] checkpoint np-src-validators-password-L15-L15: after_superstep @ superstep 8, next [merge_pr]
+ 4975 | [nf] merge np-src-validators-password-L15-L15: PR #282 merged on GitHub (branch proofwright/np-src-validators-password-L15-L15)
+ 4976 | [nf] checkpoint np-src-validators-password-L15-L15: after_superstep @ superstep 9, next [reporter]
+ 4977 | [nf] checkpoint np-src-validators-password-L15-L15: after_superstep @ superstep 10, next [chronicle]
+ 4978 | [nf] chronicle np-src-validators-password-L15-L15: report line appended
+ 4979 | [nf] checkpoint np-src-validators-password-L15-L15: after_superstep @ superstep 11, next [final]
+ 4980 | [nf] checkpoint np-src-validators-password-L15-L15: after_superstep @ superstep 12, next []
+ 4981 | [nf] checkpoint np-src-validators-password-L15-L15: finished @ superstep 12, next []
+ 4982 | [nf] pr np-src-validators-port-L21-L21: #283 (opened) on proofwright/np-src-validators-port-L21-L21
+ 4983 | [nf] author np-src-validators-port-L21-L21 pass 1: Tirion exited 0, wrote test/proofwright/np-src-validators-port-L21-L21.pass1.test.ts
+ 4984 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 3, next [plan_mutants]
+ 4985 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 4, next [adversary]
+ 4986 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 5, next [probe]
+ 4987 | [nf] probe np-src-validators-port-L21-L21 pass 1: baseline test survived (exit 0)
+ 4988 | [nf] probe np-src-validators-port-L21-L21 pass 1: mutant 1/3 mut-fc16a05e74 >→>= line 21 → KILLED (test exit 1)
+ 4989 | [nf] probe np-src-validators-port-L21-L21 pass 1: mutant 2/3 mut-34f0120beb <→<= line 21 → KILLED (test exit 1)
+ 4990 | [nf] probe np-src-validators-port-L21-L21 pass 1: mutant 3/3 mut-efb4352180 &&→|| line 21 → KILLED (test exit 1)
+ 4991 | [nf] probe np-src-validators-port-L21-L21 pass 1: verdict proven (3/3 valid killed, 0 invalid, 3 sites)
+ 4992 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 6, next [gatekeeper]
+ 4993 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 7, next [gate_check]
+ 4994 | [nf] gate np-src-validators-port-L21-L21: OK (proof complete; SonarQube PR gate OK)
+ 4995 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 8, next [merge_pr]
+ 4996 | [nf] merge np-src-validators-port-L21-L21: PR #283 merged on GitHub (branch proofwright/np-src-validators-port-L21-L21)
+ 4997 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 9, next [reporter]
+ 4998 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 10, next [chronicle]
+ 4999 | [nf] chronicle np-src-validators-port-L21-L21: report line appended
+ 5000 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 11, next [final]
+ 5001 | [nf] checkpoint np-src-validators-port-L21-L21: after_superstep @ superstep 12, next []

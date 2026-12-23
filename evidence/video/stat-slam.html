@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Proofwright — night shift slam</title>
+<style>
+  @font-face { font-family: "Oswald"; src: url("fonts/oswald.woff2") format("woff2"); font-weight: 200 700; font-display: swap; }
+  @font-face { font-family: "Mona"; src: url("fonts/mona.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+  :root {
+    --blue: #0000f2; --deep: #000092; --paper: #f2f2f2; --paper2: #fdfdfd; --ink: #1a1a1a;
+    --muted: #56565f; --onblue: #f2f2f2; --dim: #d5dbff; --yellow: #ffd84d; --neon: #ff4fd8;
+    --ok: #b8ffcf; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #04040a; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: "Mona", Arial, sans-serif; color: var(--ink); }
+  #stage { position: relative; width: min(100vw, 177.78vh); height: min(56.25vw, 100vh); overflow: hidden; }
+  .slide {
+    position: absolute; inset: 0; padding: 5.2% 5.6% 11%;
+    display: flex; flex-direction: column; justify-content: center; gap: 2.2vh;
+    opacity: 0; transform: translateY(18px) scale(0.995); transition: opacity .42s ease, transform .42s cubic-bezier(.22,.61,.36,1);
+    pointer-events: none;
+  }
+  .slide.on { opacity: 1; transform: none; }
+  .t-blue { background: var(--blue); color: var(--onblue); }
+  .t-blue::after, .t-paper::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background-image: radial-gradient(rgba(255,255,255,.10) 1px, transparent 1.4px);
+    background-size: 7px 7px; opacity: .55;
+  }
+  .t-paper { background: var(--paper); color: var(--ink); }
+  .t-paper::after { background-image: radial-gradient(rgba(0,0,146,.12) 1px, transparent 1.4px); opacity: .35; }
+  .slide > * { position: relative; z-index: 1; }
+  .kicker { font-family: var(--mono); font-size: 1.55vh; letter-spacing: .16em; text-transform: uppercase; opacity: .82; }
+  .t-blue .kicker { color: var(--dim); }
+  .t-paper .kicker { color: var(--deep); }
+  .huge { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 300; font-size: 15.5vh; line-height: .92; letter-spacing: -.015em; }
+  .mega { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 300; font-size: 28vh; line-height: .86; letter-spacing: -.02em; }
+  .mid { font-family: "Oswald", "Arial Narrow", sans-serif; font-weight: 300; font-size: 9vh; line-height: 1.0; }
+  .sub { font-size: 2.75vh; line-height: 1.35; max-width: 86%; font-weight: 500; letter-spacing: -.01em; }
+  .small { font-size: 2.05vh; line-height: 1.45; max-width: 88%; font-weight: 500; opacity: .92; }
+  .mono { font-family: var(--mono); font-size: 2.1vh; line-height: 1.4; background: rgba(0,0,0,.16); padding: 1.2vh 1.6vh; border-left: 3px solid var(--yellow); max-width: 94%; overflow-wrap: anywhere; }
+  .t-paper .mono { background: rgba(0,0,146,.07); border-left-color: var(--blue); color: var(--deep); }
+  .roles { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2vh 1.4vh; margin: 1vh 0 .4vh; }
+  .role { font-family: "Oswald", sans-serif; font-weight: 400; font-size: 3.2vh; letter-spacing: .02em; text-transform: uppercase; padding: .8vh 1.6vh; border: 1.5px solid rgba(242,242,242,.42); border-radius: 999px; background: rgba(0,0,146,.28); }
+  .t-paper .role { border-color: rgba(0,0,146,.32); background: #fff; color: var(--deep); }
+  .role.hot { background: var(--yellow); color: #111; border-color: var(--yellow); }
+  .arrow { font-family: var(--mono); font-size: 2.6vh; opacity: .75; }
+  .row { display: flex; gap: 3vh; flex-wrap: wrap; align-items: baseline; }
+  .mini { font-family: var(--mono); font-size: 2vh; letter-spacing: .02em; opacity: .92; }
+  .links { font-family: var(--mono); font-size: 2.3vh; line-height: 1.7; }
+  .pill { display: inline-block; font-family: var(--mono); font-size: 1.7vh; letter-spacing: .12em; text-transform: uppercase; padding: .7vh 1.4vh; border-radius: 999px; background: var(--yellow); color: #111; margin-right: 1vh; }
+  .t-blue .accent { color: var(--yellow); }
+  .t-paper .accent { color: var(--blue); }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 5; font-family: var(--mono); }
+  #hud .brand { position: absolute; top: 3.2%; left: 3.4%; font-size: 1.5vh; letter-spacing: .18em; text-transform: uppercase; color: #fff; opacity: .88; mix-blend-mode: difference; }
+  #hud .count { position: absolute; top: 3.2%; right: 3.4%; font-size: 1.5vh; letter-spacing: .14em; color: #fff; opacity: .88; mix-blend-mode: difference; }
+  #bar { position: absolute; top: 0; left: 0; height: 4px; width: 0; background: var(--yellow); z-index: 6; transition: width .12s linear; }
+  #caption { position: absolute; left: 0; right: 0; bottom: 0; padding: 1.4vh 3.4vw 2.2vh; z-index: 6; background: linear-gradient(transparent, rgba(4,4,10,.78) 40%); }
+  #caption p { font-family: "Mona", sans-serif; font-weight: 600; font-size: 2.25vh; line-height: 1.3; color: #fff; max-width: 84vw; text-shadow: 0 1px 2px rgba(0,0,0,.5); }
+  .grain { position: absolute; inset: -50%; z-index: 4; pointer-events: none; opacity: .05; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)'/></svg>"); animation: grain 1.2s steps(3) infinite; }
+  @keyframes grain { 0% { transform: translate(0,0); } 33% { transform: translate(-2%,1%); } 66% { transform: translate(1%,-2%); } 100% { transform: translate(0,0); } }
+  @media (prefers-reduced-motion: reduce) { .slide { transition: none; } .grain { animation: none; } }
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Proofwright night shift stat cards for the demo video"></div>
+<div id="hud"><div class="brand">Proofwright ● Night Shift</div><div class="count" id="count"></div></div>
+<div id="bar"></div>
+<div id="caption"><p id="cap"></p></div>
+<script>
+  const S = [
+    { theme: "blue", dur: 3200, cap: "One night. Five agents. Zero unproven merges.",
+      html: `<div class="kicker">WeMakeDevs Night Shift 2026 · Sonar × Future AGI</div>
+             <div class="huge" style="font-size:19vh;letter-spacing:.01em">PROOF<span class="accent">WRIGHT</span></div>
+             <div class="sub">Tests that earn their merge. A five-agent night crew writes tests for uncovered code — and merges one only when it kills a real injected mutant.</div>
+             <div class="row" style="margin-top:1.2vh"><span class="mini">264 PRs</span><span class="mini">1,757 tests</span><span class="mini">646 mutants killed</span><span class="mini">0 rejected</span></div>` },
+    { theme: "paper", dur: 3400, cap: "Coverage counts lines. Proof checks the test fails when the code is broken.",
+      html: `<div class="kicker">The problem</div>
+             <div class="huge">A passing test<br/>can prove <span class="accent">nothing.</span></div>
+             <div class="sub">Coverage counts lines. Proof asks one question: when the code is broken, does the test fail?</div>` },
+    { theme: "blue", dur: 3800, cap: "Omega runs the supersteps. Tirion writes the tests. SonarQube is the only door to main.",
+      html: `<div class="kicker">The crew · running on Omega</div>
+             <div class="roles"><span class="role">Scout</span><span class="arrow">→</span><span class="role hot">Author · Tirion</span><span class="arrow">→</span><span class="role">Adversary</span><span class="arrow">→</span><span class="role">Gatekeeper</span><span class="arrow">→</span><span class="role">Reporter</span></div>
+             <div class="small">Five-role <b>defineWorkflow</b> graph · loop edge, max 3 passes · per-superstep and per-mutant checkpoints · durable nightly schedule · SIGKILL-resumable.</div>` },
+    { theme: "paper", dur: 3400, cap: "The window held for six hours forty. Nobody touched it.",
+      html: `<div class="kicker">Night 1 · night-shift-1 · 22:12 → 07:42 IST</div>
+             <div class="mega">6 h 40 m</div>
+             <div class="row"><span class="mini">unattended</span><span class="mini">367 units</span><span class="mini">102 merged</span><span class="mini">2 live SIGKILL resumes</span></div>
+             <div class="small">Bounded window, checkpointed every superstep and every mutant, morning report written at close.</div>` },
+    { theme: "blue", dur: 3400, cap: "Four units at once. Each with its own worktree, branch and pull request.",
+      html: `<div class="kicker">Night 2 · night-shift-2 · 05:31 → 09:31 IST</div>
+             <div class="mega">--parallel 4</div>
+             <div class="row"><span class="mini">own worktree</span><span class="mini">own branch</span><span class="mini">own PR</span><span class="mini">4 h</span></div>
+             <div class="small">181 units re-tried after the proxy fix → <b>161 merged</b> · unique supervisor id per unit+pass · lock-free state.</div>` },
+    { theme: "paper", dur: 3600, n: 264, cap: "264 pull requests. Not one merged without proof and a green gate.",
+      html: `<div class="kicker">The night's work</div>
+             <div class="row" style="align-items:flex-end;gap:2.4vh"><div class="mega accent" data-count="264">264</div><div class="mid" style="padding-bottom:2.4vh">units<br/>proven &amp; merged</div></div>
+             <div class="small">PR #1 … #283 · every merge after the <b>SonarQube Cloud PR gate</b> reported OK · one <code>test/proofwright/*.test.ts</code> per PR.</div>` },
+    { theme: "blue", dur: 3400, n: 1757, cap: "1,757 tests. The target goes from 163 tests to 1,920 passing.",
+      html: `<div class="kicker">Tirion wrote them</div>
+             <div class="row" style="align-items:flex-end;gap:2.4vh"><div class="mega" data-count="1757">1757</div><div class="mid" style="padding-bottom:2.4vh">tests written<br/>by Tirion</div></div>
+             <div class="small">target <code>main</code>: <b>1,920 tests pass</b> in 281 files · <code>tsc</code> clean · SonarQube main gate OK.</div>` },
+    { theme: "paper", dur: 3400, n: 646, cap: "754 real bugs injected into the covered lines. 646 killed by the tests. 0 invalid runs.",
+      html: `<div class="kicker">The adversary</div>
+             <div class="row" style="align-items:flex-end;gap:2.4vh"><div class="mega" data-count="646">646</div><div class="mid accent" style="padding-bottom:2.4vh">/ 754<br/>mutants killed</div></div>
+             <div class="small">0 invalid runs · 359 Tirion author passes · median pass <b>44.3 s</b> · any valid survivor bounces the test, then parks it.</div>` },
+    { theme: "blue", dur: 3800, n: 103, cap: "What didn't pass was parked, named and reported. 0 rejected. 0 smuggled in.",
+      html: `<div class="kicker">The honesty clause</div>
+             <div class="row" style="align-items:flex-end;gap:2.4vh"><div class="mega" data-count="103">103</div><div class="mid" style="padding-bottom:2.4vh">parked<br/>needs-human</div></div>
+             <div class="small"><b>0 rejected.</b> 83 no mutable site · 17 weak test after 3 passes · 2 author-session failures · 1 gate timeout.</div>` },
+    { theme: "paper", dur: 4200, cap: "We killed it mid-workflow. It resumed from the checkpoint and merged the PR.",
+      html: `<div class="kicker">Pull the plug · live · 19:32:13Z</div>
+             <div class="huge" style="font-size:11.5vh">SIGKILL <span class="accent">@ superstep 4</span></div>
+             <div class="mono">[crash-demo-2] SIGKILL -&gt; pids: 7408 (np-src-geometry-vector-L26-L29 at superstep 4)<br/>resuming from after_superstep checkpoint at superstep 4</div>
+             <div class="small">same root relaunched · 0 alive 3 s after the kill · finished probe → gate → <b>PR #56 merged</b>.</div>` },
+    { theme: "blue", dur: 3800, n: 405, cap: "The gate isn't a promise. Branch protection enforces it — an early merge was refused with a 405.",
+      html: `<div class="kicker">The gate · SonarQube Cloud</div>
+             <div class="row" style="align-items:flex-end;gap:2.4vh"><div class="mega accent" data-count="405">405</div><div class="mid" style="padding-bottom:2.4vh">refused<br/>before green</div></div>
+             <div class="mono">Required status check "test + sonar" is expected.</div>
+             <div class="small">branch protection on <code>main</code>: PR required + <code>test + sonar</code> check required · probe PR #284 merged only after CI + SonarQube passed.</div>` },
+    { theme: "paper", dur: 4600, cap: "Proofwright — tests that earn their merge.",
+      html: `<div class="kicker">Proofwright · fit for your repo</div>
+             <div class="huge">Proof,<br/>not <span class="accent">promises.</span></div>
+             <div class="links">github.com/LangerSword/proofwright<br/>sonarcloud.io · langersword_proofwright-target</div>
+             <div class="row"><span class="mini">264 PRs</span><span class="mini">1,757 tests</span><span class="mini">646 mutants killed</span><span class="mini">103 parked</span><span class="mini">0 rejected</span></div>` }
+  ];
+
+  const stage = document.getElementById("stage");
+  const bar = document.getElementById("bar");
+  const countEl = document.getElementById("count");
+  const cap = document.getElementById("cap");
+  const q = new URLSearchParams(location.search);
+  const fixedSlide = q.has("slide") ? Math.max(0, Math.min(S.length - 1, Number(q.get("slide")) - 1)) : null;
+  const frozen = q.get("pause") === "1" || fixedSlide !== null;
+  let i = fixedSlide ?? 0, paused = frozen, t0 = performance.now(), raf = 0, countRaf = 0;
+  const els = S.map((s) => {
+    const el = document.createElement("section");
+    el.className = `slide t-${s.theme}`;
+    el.innerHTML = s.html;
+    stage.appendChild(el);
+    return el;
+  });
+
+  function animateCounts(slideEl, s) {
+    cancelAnimationFrame(countRaf);
+    if (!s.n) return;
+    const node = slideEl.querySelector("[data-count]");
+    if (!node) return;
+    if (frozen) { node.textContent = String(s.n); return; }
+    const t = performance.now(), dur = 900;
+    const step = (now) => {
+      const p = Math.min(1, (now - t) / dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      node.textContent = String(Math.round(s.n * e));
+      if (p < 1) countRaf = requestAnimationFrame(step);
+    };
+    countRaf = requestAnimationFrame(step);
+  }
+  function show(idx, at = 0) {
+    i = idx;
+    els.forEach((el, k) => el.classList.toggle("on", k === idx));
+    cap.textContent = S[idx].cap;
+    countEl.textContent = String(idx + 1).padStart(2, "0") + " / " + String(S.length).padStart(2, "0");
+    animateCounts(els[idx], S[idx]);
+    t0 = performance.now() - at;
+  }
+  function loop(now) {
+    if (!paused) {
+      const d = S[i].dur;
+      const p = Math.min(1, (now - t0) / d);
+      bar.style.width = (p * 100).toFixed(2) + "%";
+      if (p >= 1) {
+        if (i === S.length - 1) { paused = true; bar.style.width = "100%"; }
+        else show(i + 1);
+      }
+    }
+    raf = requestAnimationFrame(loop);
+  }
+  addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight") { paused = true; show(Math.min(S.length - 1, i + 1)); }
+    else if (e.key === "ArrowLeft") { paused = true; show(Math.max(0, i - 1)); }
+    else if (e.key === " ") { paused = !paused; t0 = performance.now() - (parseFloat(bar.style.width) / 100) * S[i].dur; e.preventDefault(); }
+    else if (e.key.toLowerCase() === "r") { paused = false; show(0); }
+  });
+  show(i, fixedSlide !== null ? S[i].dur - 1 : 0);
+  if (frozen) bar.style.width = fixedSlide !== null ? "100%" : "0%";
+  raf = requestAnimationFrame(loop);
+</script>
+</body>
+</html>

@@ -1,0 +1,5 @@
+branch protection on main.
+  required checks: ['test + sonar'] | enforce_admins: True | PR required: True | force pushes: False | deletions: False
+probe PR #284: early merge attempt -> 405 {"message":"Required status check \"test + sonar\" is expected."}
+probe PR #284: checks: [('test + sonar', 'completed', 'success')]
+probe PR #284: merge after check -> 200 {"merged": true, "sha": "dca4d8278c2aa6546d7eb19d87defcbdd627c9e1"}

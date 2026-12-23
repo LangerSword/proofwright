@@ -259,6 +259,9 @@ engineered from Hermes' source (`docs/hermes-deep-teardown.md`, with file:line c
 - `node scripts/crash-test.ts` → `CRASH-RESUME OK` (SIGKILL before mutant 2/3 resumes at mutant 2 and
   does not re-run recorded mutants; SIGKILL mid-author re-runs the interrupted pass and completes).
   Transcript: `evidence/crash-test.txt`.
+- **Demo video kit** — `evidence/video/README.md` (director's-cut shot list, VO, recording setup),
+  `evidence/video/stat-slam.html` (12 self-contained motion cards with the real numbers, built to
+  record fullscreen), `evidence/video/cues/` (numbered real log excerpts ready to `cat` on camera).
 - `/opt/data/night-proof/DESIGN.md` — the full design, scoring map, demo storyboard, and risks.
 - `docs/audit-independent.md` + `docs/verification-report.md` — the adversarial review that found the
   orphan-branch cloud bug, the hardening done in response, and the final verification state.
