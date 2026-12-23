@@ -1,5 +1,7 @@
 # Proofwright — coverage you can trust by morning
 
+**Live site:** https://langersword.github.io/proofwright/ · **Morning handover:** https://langersword.github.io/proofwright/morning-report/ · **Bench:** https://langersword.github.io/proofwright/bench/
+
 **Proofwright** is a five-agent night-shift fleet that writes tests for uncovered code and only
 keeps the ones **proven to bite**: every candidate test is run against a real bug (a mutant) injected
 into the newly covered lines. A test that still passes while the code is broken is bounced back or
