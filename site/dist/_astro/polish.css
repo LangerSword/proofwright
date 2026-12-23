@@ -1,0 +1,97 @@
+/* Proofwright — dawn polish layer (loaded after the base styles on every page) */
+
+/* 1 ─ full-bleed: drop the max-width sheet so there are no side gutters / frame lines */
+.sheet{max-width:none;margin:0}
+html{scroll-behavior:smooth}
+body{overflow-x:clip}
+
+/* 2 ─ scroll progress hairline */
+.pw-progress{position:fixed;inset:0 0 auto 0;height:3px;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#0000f2 0%,#5f6bff 45%,#ff7a4d 100%);z-index:200;pointer-events:none;box-shadow:0 0 14px rgba(0,0,242,.35);will-change:transform}
+html[data-theme=dark] .pw-progress{background:linear-gradient(90deg,#8f9bff 0%,#ffe9a8 60%,#ff8a63 100%);box-shadow:0 0 14px rgba(143,155,255,.45)}
+
+/* 3 ─ header polish */
+.site-header.solid{box-shadow:0 1px 0 rgba(0,0,146,.12),0 16px 36px -26px rgba(0,0,146,.45)}
+html[data-theme=dark] .site-header.solid{box-shadow:0 1px 0 rgba(255,255,255,.09),0 16px 36px -26px rgba(0,0,0,.65)}
+.site-header .nav-link{position:relative}
+.site-header .nav-link::after{content:"";position:absolute;left:2px;right:2px;bottom:6px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .28s var(--ease);opacity:.8;pointer-events:none}
+.site-header .nav-link:hover::after,.site-header .nav-link:focus-visible::after{transform:scaleX(1)}
+
+/* 4 ─ buttons & pills: lift, press, glossy sweep */
+.cta,.btn,.announce-btn,.hero-link{transition:transform .2s var(--ease),background .2s var(--ease),color .2s var(--ease),box-shadow .25s var(--ease)}
+.btn:hover,.cta:hover,.announce-btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(0,0,140,.55)}
+.btn:active,.cta:active,.announce-btn:active{transform:translateY(0) scale(.975)}
+.cta{position:relative;overflow:hidden}
+.cta::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 20%,rgba(255,255,255,.35) 50%,transparent 80%);translate:-120% 0;transition:translate .55s var(--ease);pointer-events:none}
+.cta:hover::after{translate:120% 0}
+
+/* 5 ─ hero: cursor spotlight, twinkling sparkles, floating window, pointer tilt */
+.mast::after{content:"";position:absolute;inset:0;z-index:0;background:radial-gradient(560px 400px at var(--hero-x,50%) var(--hero-y,36%),rgba(255,255,255,.16),rgba(255,255,255,0) 68%);pointer-events:none;transition:opacity .35s var(--ease)}
+.mast>*{position:relative;z-index:1}
+.mast>.sky{position:absolute;z-index:-1}
+.mast .sky .spark{animation:spark-twinkle 3.4s ease-in-out infinite alternate}
+.mast .sky .spark:nth-of-type(2n){animation-duration:4.1s;animation-delay:.7s}
+.mast .sky .spark:nth-of-type(3n){animation-duration:2.8s;animation-delay:1.3s}
+@keyframes spark-twinkle{0%{opacity:.35;scale:.82}100%{opacity:1;scale:1.12}}
+.mast .sky{transition:translate .5s cubic-bezier(.22,.61,.36,1);will-change:translate}
+.hero-window{animation:window-float 7.6s ease-in-out infinite alternate;transform:perspective(1400px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg));transition:transform .35s cubic-bezier(.22,.61,.36,1);will-change:transform}
+@keyframes window-float{from{translate:0 0}to{translate:0 -9px}}
+.hero-window .win-app{box-shadow:0 40px 90px -40px rgba(0,4,80,.65),0 0 0 1px rgba(255,255,255,.12)}
+
+/* 6 ─ scroll reveals (only when JS adds .pw-reveal; no-JS stays visible) */
+.pw-reveal{opacity:0;translate:0 22px;scale:.985;transition:opacity .7s cubic-bezier(.22,.61,.36,1),translate .7s cubic-bezier(.22,.61,.36,1),scale .7s cubic-bezier(.22,.61,.36,1);transition-delay:var(--pd,0ms)}
+.pw-reveal.pw-in{opacity:1;translate:0 0;scale:1}
+
+/* 7 ─ matrix hover + legend polish */
+.matrix i:not(.dim):hover{transform:scale(1.55);position:relative;z-index:2}
+.legend button{transition:opacity .25s var(--ease),transform .25s var(--ease)}
+.legend button:hover{transform:translateX(3px)}
+
+/* 8 ─ refund plate: cursor glare + subtle lift */
+.plate::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(300px 220px at var(--px,80%) var(--py,10%),rgba(255,255,255,.2),rgba(255,255,255,0) 70%);opacity:0;transition:opacity .3s var(--ease)}
+.plate:hover::after{opacity:1}
+.plate>*{position:relative;z-index:1}
+
+/* 9 ─ cards, stats, docs, faq micro-motion */
+.stat{transition:transform .28s var(--ease),box-shadow .3s var(--ease),border-color .25s var(--ease)}
+.stat:hover{transform:translateY(-3px);box-shadow:0 16px 32px -24px rgba(0,0,146,.4)}
+.doc-card{transition:translate .28s var(--ease),padding-left .28s var(--ease)}
+.doc-card:hover{translate:6px 0}
+.faq summary{transition:padding-left .28s var(--ease),color .2s var(--ease)}
+.faq summary:hover{padding-left:8px}
+.faq details[open] .faq-a,.faq details[open]>p,.faq details[open]>div{animation:faq-open .34s cubic-bezier(.22,.61,.36,1) both}
+@keyframes faq-open{from{opacity:0;translate:0 -6px}to{opacity:1;translate:0 0}}
+
+/* 10 ─ dawn footer: sunrise aurora, idle sticker bob, hover scale, letter wave, accessible sr-only */
+.dawn{position:relative;background:linear-gradient(180deg,#dfe8ff 0%,#f6ecdc 34%,#fff3dc 100%)}
+html[data-theme=dark] .dawn{background:linear-gradient(180deg,#201d49 0%,#19173a 36%,#17152c 100%)}
+.dawn::before{content:"";position:absolute;inset:-22% -12% auto -12%;height:76%;pointer-events:none;z-index:0;background:radial-gradient(42% 58% at 24% 26%,rgba(255,186,112,.5),rgba(255,186,112,0) 70%),radial-gradient(40% 52% at 78% 18%,rgba(255,124,120,.34),rgba(255,124,120,0) 72%),radial-gradient(56% 62% at 50% 0%,rgba(146,164,255,.55),rgba(146,164,255,0) 74%);filter:blur(2px);animation:dawn-aurora 17s ease-in-out infinite alternate}
+html[data-theme=dark] .dawn::before{background:radial-gradient(42% 58% at 24% 26%,rgba(255,150,110,.22),transparent 70%),radial-gradient(40% 52% at 78% 18%,rgba(150,120,255,.3),transparent 72%),radial-gradient(56% 62% at 50% 0%,rgba(110,130,255,.35),transparent 74%)}
+@keyframes dawn-aurora{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(2%,1.5%,0) scale(1.06)}}
+.dawn .closing{position:relative;z-index:1}
+.closing .sticker{animation:sticker-bob 5.4s ease-in-out infinite alternate;transition:scale .28s cubic-bezier(.34,1.56,.64,1);will-change:translate}
+.closing .sticker.sun{animation-duration:4.6s;animation-delay:-1.2s}
+.closing .sticker.coffee{animation-duration:5.9s;animation-delay:-2.4s}
+.closing .sticker.check{animation-duration:5s;animation-delay:-3.1s}
+@keyframes sticker-bob{from{translate:0 0}to{translate:0 -8px}}
+.closing .sticker:hover{scale:1.07}
+.greet-ch{display:inline-block;transition:translate .35s cubic-bezier(.34,1.56,.64,1),rotate .35s cubic-bezier(.34,1.56,.64,1);color:inherit}
+.greeting .greet-ch{color:inherit}
+.greet-ch:hover{translate:0 -.06em;rotate:-4deg}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* 11 ─ cross-document page transitions where supported */
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:pw-vt-out .26s cubic-bezier(.4,0,1,1) both}
+::view-transition-new(root){animation:pw-vt-in .42s cubic-bezier(.22,.61,.36,1) both}
+@keyframes pw-vt-out{to{opacity:0;transform:translateY(-5px)}}
+@keyframes pw-vt-in{from{opacity:0;transform:translateY(9px)}}
+
+/* 12 ─ reduced motion: keep the content, drop the choreography */
+@media (prefers-reduced-motion: reduce){
+  .pw-reveal{opacity:1!important;translate:none!important;scale:none!important}
+  .mast .sky .spark,.hero-window,.closing .sticker,.dawn::before,.faq details[open]>*{animation:none!important}
+  .hero-window{transform:none!important}
+  .greet-ch{transition:none!important}
+  ::view-transition-old(root),::view-transition-new(root){animation:none!important}
+  .pw-progress{display:none}
+}

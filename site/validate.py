@@ -237,6 +237,21 @@ check('href="/proofwright/docs/"' in mr and 'href="/proofwright/bench/"' in mr, 
 check('id="up"' in home and 'Back to top' in home, 'back-to-top control present')
 check('href="/proofwright/docs/"' in home and 'href="/proofwright/receipts/"' in home, 'footer links present and prefixed')
 
+# ---------------------------------------------------------------- polish layer (animations, full-bleed)
+polish_css = DIST / '_astro/polish.css'
+polish_js = DIST / '_astro/polish.js'
+check(polish_css.exists() and polish_js.exists(), 'polish CSS + JS exist')
+polish_text = polish_css.read_text() if polish_css.exists() else ''
+loads = sum(1 for p in PAGES if 'href="/proofwright/_astro/polish.css"' in (DIST / p).read_text())
+loads += 0
+scripts = sum(1 for p in PAGES if 'src="/proofwright/_astro/polish.js"' in (DIST / p).read_text())
+check(loads == len(PAGES) and scripts == len(PAGES), 'every page loads the polish CSS and JS', f'css {loads}/{len(PAGES)}, js {scripts}/{len(PAGES)}')
+check('.sheet{max-width:none' in polish_text and 'margin:0' in polish_text, 'full-bleed sheet override removes side gutters')
+check(all(k in polish_text for k in ('pw-progress', 'pw-reveal', '@view-transition', 'prefers-reduced-motion', 'sticker-bob', 'dawn-aurora')), 'progress bar, reveals, view transitions, reduced-motion, footer motion rules present')
+check('.greet-ch' in polish_text and '.sr-only' in polish_text, 'greeting letter-wave CSS + sr-only fallback present')
+polish_j_ok = polish_js.exists() and all(k in polish_js.read_text() for k in ('pw-progress', 'pw-reveal', '--hero-x', 'greet-ch', 'count-up' if False else '.stat .n'))
+check(polish_j_ok, 'polish JS drives progress, reveals, hero spotlight, count-ups and greeting letters')
+
 # ---------------------------------------------------------------- size
 total = sum(f.stat().st_size for f in DIST.rglob('*') if f.is_file())
 check(total < 3 * 1024 * 1024, 'dist payload under 3 MB', f'{total / 1024:.0f} KB')

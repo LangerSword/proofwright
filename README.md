@@ -180,7 +180,7 @@ versus ~30 merges/hour sequential.
 | `runs-shift-1/`, `runs-shift-2/` | full working state roots: JSONL event log, checkpoints, queue, state, morning reports |
 | `evidence/` | crash rehearsal transcript, live crash-resume demos, morning handover (md + png), video kit |
 | `scripts/` | `crash-test.ts` (pull-the-plug rehearsal) and checkpoint/session inspection helpers |
-| `site/` | the product site — static build in `dist/` (17 pages), `validate.py` (55 checks), `e2e_check.py` (44 browser checks), `serve.py` (see below) |
+| `site/` | the product site — static build in `dist/` (17 pages) + polish layer (`polish.css` / `polish.js`), `validate.py` (61 checks), `e2e_check.py` (55 browser checks), `serve.py` (see below) |
 | `fixtures/`, `demo/` | candidate test files for keyless fixture mode and the demo |
 | `../target-testbed` | the downstream sample repo (separate git repo, pushed to `LangerSword/proofwright-target`) |
 
@@ -205,16 +205,25 @@ word and hopping the four stickers, with `prefers-reduced-motion` respected. Fou
 Fontsource families (Oswald Variable, Mona Sans Variable, Pacifico, Pirata One) and original
 1-bit halftone art + sticker SVGs are listed in `site/LICENSES.md`.
 
+A small **polish layer** (`site/dist/_astro/polish.css` + `polish.js`, loaded on every page after the
+base styles) removes the old 1568px `.sheet` frame (full-bleed, no side gutters), adds a 3px gradient
+scroll-progress hairline, a cursor spotlight + sky parallax + 3D tilt on the hero window, an animated
+refund-plate glare, staggered scroll reveals, count-ups on the real stat numbers, a hover letter-wave
+on "Good morning,", idle bobbing stickers that still hop on click, an animated sunrise aurora in the
+dawn footer, shine sweeps on CTAs, and cross-document view transitions — all switched off under
+`prefers-reduced-motion: reduce`.
+
 ```bash
 python3 site/serve.py                       # http://127.0.0.1:4322/proofwright/
-python3 site/validate.py                    # 55 static checks on dist/
+python3 site/validate.py                    # 61 static checks on dist/
 PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright \
-  /opt/data/.venv/bin/python site/e2e_check.py   # 44 browser checks (self-hosts dist under /proofwright/)
+  /opt/data/.venv/bin/python site/e2e_check.py   # 55 browser checks (self-hosts dist under /proofwright/)
 ```
 
-`site/VALIDATION.md` records the checks (55 static, 44 browser — theme toggle, 367-square filter,
-refund plate steps, bench verdict, greeting click cycle + Enter + mobile, docs routes, zero failed
-requests/JS errors); `site/README.md` has the structure and preview notes.
+`site/VALIDATION.md` records the checks (61 static, 55 browser — theme toggle, 367-square filter,
+refund plate steps, bench verdict, greeting click cycle + letter wave + Enter + mobile, full-bleed at
+2200px, progress hairline, hero spotlight/tilt, reveals, count-ups, reduced motion, docs routes, zero
+failed requests/JS errors); `site/README.md` has the structure and preview notes.
 
 ## How Hermes shaped the design
 

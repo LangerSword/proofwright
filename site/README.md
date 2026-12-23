@@ -25,14 +25,19 @@ https://langersword.github.io/proofwright/ from the committed static build in `d
   **Pirata One** (the blackletter "Good morning," line) — see `LICENSES.md`.
 - Original 1-bit halftone art (`dist/art/*.png`), sticker SVGs, `engraving.webp`, favicons, PWA
   icons, `og.png` (1200×630), `manifest.webmanifest`, `robots.txt`.
+- **Polish layer** (`dist/_astro/polish.css`, `dist/_astro/polish.js`, loaded on all 17 pages):
+  full-bleed `.sheet` override (no side gutters), scroll-progress hairline, hero cursor spotlight +
+  sky parallax + window tilt, refund-plate glare, staggered scroll reveals, stat count-ups, greeting
+  letter-wave hover (with `sr-only` copy), idle sticker bob + click hop, sunrise aurora, CTA shine
+  sweeps, document view transitions — all disabled under `prefers-reduced-motion: reduce`.
 
 ## Layout
 
 ```
 site/
-  dist/            the deployed static site (17 pages, 68 files, ~1.8 MB), committed
-  validate.py      55 static checks (paths, prefix, links, fonts, content truth, greeting, theme)
-  e2e_check.py     44 headless-Chromium checks (serves dist under /proofwright/ on a random port)
+  dist/            the deployed static site (17 pages, ~1.9 MB), committed
+  validate.py      61 static checks (paths, prefix, links, fonts, content truth, greeting, theme, polish)
+  e2e_check.py     55 headless-Chromium checks (serves dist under /proofwright/ on a random port)
   serve.py         tiny local preview server on http://127.0.0.1:4322/proofwright/
   README.md        this file
   VALIDATION.md    validation record
@@ -51,7 +56,7 @@ submission form keeps working under the new design.
 
 ```bash
 python3 site/serve.py                       # http://127.0.0.1:4322/proofwright/
-python3 site/validate.py                    # 55/55 static checks
+python3 site/validate.py                    # 61/61 static checks
 PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright \
-  /opt/data/.venv/bin/python site/e2e_check.py   # 44/44 browser checks
+  /opt/data/.venv/bin/python site/e2e_check.py   # 55/55 browser checks
 ```

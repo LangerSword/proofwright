@@ -49,9 +49,9 @@ as-is under the `/proofwright/` prefix):
 
 ```bash
 python3 site/serve.py                       # http://127.0.0.1:4322/proofwright/
-python3 site/validate.py                    # 55 static checks
+python3 site/validate.py                    # 61 static checks
 PLAYWRIGHT_BROWSERS_PATH=/opt/data/.cache/ms-playwright \
-  /opt/data/.venv/bin/python site/e2e_check.py   # 44 browser checks
+  /opt/data/.venv/bin/python site/e2e_check.py   # 55 browser checks
 ```
 
 If you change anything in `site/dist/`, keep every root-absolute URL prefixed with `/proofwright/` and
