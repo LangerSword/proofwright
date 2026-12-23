@@ -23,6 +23,11 @@
 <section id="ledger"><div class="flex"><h2>Coverage gaps</h2><button id="download" disabled>Export CSV ↓</button></div>
 <div class="filters"><button data-filter="Review">Review · 103</button><button data-filter="Merged">Merged · 264</button><button data-filter="All">All · 367</button><input type="search" id="query" placeholder="Find a file or PR number" aria-label="Search within the selected outcome"></div>
 <p id="hint" aria-live="polite">Loading the archived records…</p><ul id="list"></ul><div class="bar"><output id="count"></output><button id="reset">Clear filters</button><div><button id="before" disabled>← Prev</button><button id="next" disabled>Next →</button></div></div></section>
-<noscript>Enable JavaScript to filter individual records, or open the original shift reports below.</noscript></main>
+<noscript>Enable JavaScript to filter individual records, or open the original shift reports below.</noscript>
+<section id="summary" aria-labelledby="summary-title">
+<h2 id="summary-title">Shift summary</h2>
+<p>Proofwright covered <strong>264 of 367 gaps</strong> and added <strong>1,757 tests</strong>. Across all attempts, the tests caught 646 of 754 injected bugs.</p>
+<p>Of the 103 gaps left for review, <strong>start with the 17 where a mutation survived three attempts</strong>. For 83 gaps, Proofwright found no supported mutation. Test generation failed twice and SonarQube timed out once.</p>
+</section></main>
 <footer><p>102 merges in shift one, 161 in shift two and one successful retry (<a href="https://github.com/LangerSword/proofwright-target/pull/113">#113</a>). Later merges are excluded. The mutation count includes earlier failed attempts.</p>
 <a href="https://github.com/LangerSword/proofwright/blob/main/runs-shift-1/reports/night-shift-1.md">Shift one ↗</a><a href="https://github.com/LangerSword/proofwright/blob/main/runs-shift-2/reports/night-shift-2.md">Shift two ↗</a><a href="/proofwright/receipts/">Evidence →</a></footer></body></html>
